@@ -637,9 +637,9 @@ async function renderAppIconCanvas(phClass, size, scheme = 'dark') {
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext('2d');
-  const black = tokenColor('--color-black', '#131410');
-  const white = tokenColor('--color-white', '#FFFFF9');
-  const lightGray = tokenColor('--color-light-gray', '#DEDFD8');
+  const black = tokenColor('--color-black', '#1A1B17');
+  const white = tokenColor('--color-white', '#FFFFFF');
+  const lightGray = tokenColor('--color-light-gray', '#E8E9E2');
   const dark = scheme !== 'light';
   const radius = size * 0.125;
 

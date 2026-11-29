@@ -38,7 +38,7 @@ img.img-placeholder,
    The doubled class outranks component backgrounds such as chat card media. */
 .img-placeholder--dither,
 .img-placeholder.img-placeholder--dither {
-  --img-dither-level: 0.54; /* Gray */
+  --img-dither-level: 0.58; /* Gray */
   --img-dither-cell: 1px;
   --img-dither-tone: 1.4;
   --img-dither-k: calc((1 - var(--img-dither-level)) / (1 + var(--img-dither-level)));
