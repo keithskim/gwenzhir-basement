@@ -140,6 +140,7 @@
   --font-size-3xs: 0.5rem;
   --font-size-2xs: 0.625rem;
   --font-size-xs:  0.75rem;
+  --font-size-hxs: 0.875rem;
   --font-size-s:   1rem;
   --font-size-m:   1.5rem;
   --font-size-l:   2.25rem;
@@ -149,6 +150,7 @@
   --line-height-3xs: 0.875rem;
   --line-height-2xs: 1.125rem;
   --line-height-xs:  1.25rem;
+  --line-height-hxs: 1.375rem;
   --line-height-s:   1.5rem;
   --line-height-m:   2rem;
   --line-height-l:   2.75rem;
