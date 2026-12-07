@@ -1116,7 +1116,7 @@ html.is-sidebar-locked {
   overflow: visible;
 }
 
-#typography .sample-box > :where(.font-size-sample, .type-h1, .type-h2, .type-h3, .type-h4, .type-paragraph, .type-paragraph--m, .type-caption, .type-quote, .type-quote--m, .type-mono, .type-serif, .type-emoji, .link-sample, .control-row) {
+#typography .sample-box > :where(.font-size-sample, .type-h1, .type-h2, .type-h2-5, .type-h3, .type-h3-5, .type-h4, .type-paragraph, .type-paragraph--m, .type-caption, .type-quote, .type-quote--m, .type-mono, .type-serif, .type-emoji, .link-sample, .control-row) {
   grid-column: 1 / -1;
 }
 
@@ -1626,7 +1626,9 @@ html.is-dark .swatch-face--gray-extra-dark-a { border-color: var(--theme-border)
 .font-size-sample--xs  { font-size: var(--font-size-xs);  line-height: var(--line-height-xs); }
 .font-size-sample--hxs { font-size: var(--font-size-hxs); line-height: var(--line-height-hxs); }
 .font-size-sample--s   { font-size: var(--font-size-s);   line-height: var(--line-height-s); }
+.font-size-sample--hs  { font-size: var(--font-size-hs);  line-height: var(--line-height-hs); }
 .font-size-sample--m   { font-size: var(--font-size-m);   line-height: var(--line-height-m); }
+.font-size-sample--hl  { font-size: var(--font-size-hl);  line-height: var(--line-height-hl); }
 .font-size-sample--l   { font-size: var(--font-size-l);   line-height: var(--line-height-l); }
 .font-size-sample--xl  { font-size: var(--font-size-xl);  line-height: var(--line-height-xl); }
 .font-size-sample--2xl { font-size: var(--font-size-2xl); line-height: var(--line-height-2xl); }
@@ -1639,7 +1641,9 @@ html.is-dark .swatch-face--gray-extra-dark-a { border-color: var(--theme-border)
 #typography .sample-box--size-xs  { padding-block: var(--spacing-xs); }
 #typography .sample-box--size-hxs { padding-block: var(--spacing-xs); }
 #typography .sample-box--size-s   { padding-block: var(--spacing-xs); }
+#typography .sample-box--size-hs  { padding-block: var(--spacing-xs); }
 #typography .sample-box--size-m   { padding-block: var(--spacing-s); }
+#typography .sample-box--size-hl  { padding-block: var(--spacing-s); }
 #typography .sample-box--size-l   { padding-block: var(--spacing-s); }
 #typography .sample-box--size-xl  { padding-block: var(--spacing-m); }
 #typography .sample-box--size-2xl { padding-block: var(--spacing-m); }

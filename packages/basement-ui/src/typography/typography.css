@@ -13,10 +13,24 @@
   color: var(--theme-fg);
 }
 
+.type-h2-5 {
+  font-size: var(--font-size-hl);
+  line-height: var(--line-height-hl);
+  letter-spacing: -0.015em;
+  color: var(--theme-fg);
+}
+
 .type-h3 {
   font-size: var(--font-size-m);
   line-height: var(--line-height-m);
   letter-spacing: -0.01em;
+  color: var(--theme-fg);
+}
+
+.type-h3-5 {
+  font-size: var(--font-size-hs);
+  line-height: var(--line-height-hs);
+  letter-spacing: -0.005em;
   color: var(--theme-fg);
 }
 
