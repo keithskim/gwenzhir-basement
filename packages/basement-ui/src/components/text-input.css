@@ -235,3 +235,14 @@
 .text-input-group .text-input + .btn {
   margin-inline-start: -0.0625rem;
 }
+
+/* Touch phones zoom a focused field under 16px. Fine pointers keep the compact size. */
+@media (pointer: coarse) {
+  .input,
+  .textarea,
+  .text-input .input,
+  .datetime-input {
+    font-size: var(--input-touch-size, 1rem);
+    line-height: var(--line-height-s);
+  }
+}

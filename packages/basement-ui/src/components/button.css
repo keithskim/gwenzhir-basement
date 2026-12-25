@@ -202,7 +202,7 @@ html.is-dark .btn[data-theme-toggle] .ph-sun {
 /* Pinned filled action — opaque, above page chrome. */
 .btn--float {
   position: fixed;
-  z-index: 1200;
+  z-index: var(--z-button-float, 1300);
   inset-block-end: var(--spacing-s);
   inset-inline-end: var(--spacing-s);
   box-shadow: var(--shadow-m);

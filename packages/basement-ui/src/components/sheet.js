@@ -29,8 +29,12 @@
  * another open or close interrupts it; unmount only after close() resolves true.
  * With reduced motion they resolve at once. data-sheet-state on the host reads
  * opening, open, closing, or closed, and a basement-sheet event carries the same
- * value in detail.state. A host mounted with is-sheet-open still slides in where
- * @starting-style is supported, but only open() moves focus and sets inert.
+ * value in detail.state. A host mounted with is-sheet-open still slides in:
+ * CSS holds the closed pose until open() runs, and open() moves focus and sets inert.
+ * Variants on the host: sheet-host--responsive (sheet below 44rem, centered
+ * dialog at and above), sheet-host--drawer (end-edge modal drawer),
+ * sheet-host--full (full-page sheet). Heading: sheet-heading--start.
+ * Body: sheet-body--sections.
  */
 (function () {
   function hostFor(el) {
@@ -200,6 +204,19 @@
     document.body.appendChild(host);
   }
 
+  function closeFloats(host) {
+    if (window.BasementFloat && typeof window.BasementFloat.closeWithin === 'function') {
+      window.BasementFloat.closeWithin(host);
+    }
+  }
+
+  function commitClosedPose(host) {
+    host.classList.remove('is-sheet-ready');
+    host.classList.add('is-sheet-preparing');
+    host.classList.remove('is-sheet-open');
+    void host.offsetHeight;
+  }
+
   function unpark(host) {
     var marker = host && host.__basementSheetPark;
     host.__basementSheetPark = null;
@@ -220,10 +237,13 @@
     if (host.hasAttribute('data-basement-sheet-inert')) releaseInert(host, 'data-basement-sheet-inert');
     setExitInert(host, false);
     host.__basementSheetOpener = document.activeElement;
-    park(host);
     /* Commit the closed pose first, so a host just mounted or moved still slides up. */
+    commitClosedPose(host);
+    park(host);
     void host.offsetHeight;
+    host.classList.remove('is-sheet-preparing');
     host.classList.add('is-sheet-open');
+    host.classList.add('is-sheet-ready');
     setState(host, 'opening');
     syncAria(host);
     syncInert(host, true);
@@ -243,7 +263,9 @@
       return host.__basementSheetMotion ? host.__basementSheetClosing : Promise.resolve(true);
     }
     host.__basementSheetActive = false;
+    closeFloats(host);
     host.classList.remove('is-sheet-open');
+    host.classList.remove('is-sheet-ready');
     setState(host, 'closing');
     setExitInert(host, true);
     syncAria(host);
@@ -251,6 +273,7 @@
     host.__basementSheetClosing = afterMotion(host).then(function (done) {
       if (!done) return false;
       setExitInert(host, false);
+      host.classList.remove('is-sheet-preparing');
       unpark(host);
       setState(host, 'closed');
       return true;
@@ -333,7 +356,12 @@
         host.setAttribute('data-sheet-state', host.classList.contains('is-sheet-open') ? 'open' : 'closed');
       }
       syncAria(host);
-      if (host.classList.contains('is-sheet-open')) syncInert(host, true);
+      if (host.classList.contains('is-sheet-open') && !isStatic(host) && !host.__basementSheetActive) {
+        open(host);
+      } else if (host.classList.contains('is-sheet-open')) {
+        host.classList.add('is-sheet-ready');
+        syncInert(host, true);
+      }
 
       var backdrop = host.querySelector(':scope > .sheet-backdrop');
       if (backdrop && !backdrop.__basementSheetBackdrop) {
@@ -348,6 +376,15 @@
 
   function init(root) {
     wire(root || document);
+  }
+
+  function observeLateMounts() {
+    if (window.__basementSheetObserve || typeof MutationObserver !== 'function') return;
+    window.__basementSheetObserve = true;
+    var observer = new MutationObserver(function () {
+      wire(document);
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
   }
 
   if (!window.__basementSheetEsc) {
@@ -372,8 +409,10 @@
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       init(document);
+      observeLateMounts();
     });
   } else {
     init(document);
+    observeLateMounts();
   }
 })();

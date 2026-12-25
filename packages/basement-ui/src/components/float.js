@@ -95,7 +95,7 @@
       if (top < box.top) top = box.top;
       panel.style.top = top + 'px';
       panel.style.left = left + 'px';
-      panel.style.zIndex = '1000';
+      panel.style.zIndex = 'var(--z-float, 1200)';
       panel.style.visibility = '';
       return;
     }
@@ -136,7 +136,7 @@
     left = Math.max(box.left, left);
     panel.style.top = top + 'px';
     panel.style.left = left + 'px';
-    panel.style.zIndex = '1000';
+    panel.style.zIndex = 'var(--z-float, 1200)';
     panel.style.visibility = '';
   }
 
@@ -247,6 +247,16 @@
     Array.from(openFloatPanels).forEach(close);
   }
 
+  /* Close popups whose anchor sits inside a modal that is leaving. */
+  function closeWithin(root) {
+    if (!root) return;
+    Array.from(openFloatPanels).forEach(function (panel) {
+      var state = floatState.get(panel);
+      if (!state || !state.anchor) return;
+      if (root === state.anchor || root.contains(state.anchor)) close(panel);
+    });
+  }
+
   document.addEventListener('pointerdown', function (event) {
     if (!openFloatPanels.size) return;
     var panels = Array.from(openFloatPanels);
@@ -279,6 +289,7 @@
     open: open,
     close: close,
     closeAll: closeAll,
+    closeWithin: closeWithin,
     place: place,
   };
 })();

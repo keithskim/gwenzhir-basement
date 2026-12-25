@@ -345,3 +345,56 @@
 .table-stack .table ~ .table {
   margin-top: var(--spacing-m);
 }
+
+/* Shared column grid — sibling tables with the same roles line up.
+   .col-narrow stays content-sized and is not part of this scheme. */
+.table--columns {
+  table-layout: fixed;
+  width: 100%;
+  min-width: calc(6rem + var(--table-col-date) + var(--table-col-status) + var(--table-col-amount));
+}
+
+.table--columns th,
+.table--columns td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table--columns .col-flex {
+  width: auto;
+  min-width: 6rem;
+  white-space: normal;
+}
+
+.table-wrap:has(> .table--columns) {
+  overflow-x: auto;
+}
+
+.table--columns .col-date {
+  width: var(--table-col-date);
+}
+
+.table--columns .col-amount,
+.table--columns th.col-amount,
+.table--columns td.col-amount {
+  width: var(--table-col-amount);
+  text-align: right;
+}
+
+.table--columns .col-status {
+  width: var(--table-col-status);
+}
+
+.table--columns .col-meta {
+  width: var(--table-col-meta);
+}
+
+.table--columns .col-fixed {
+  width: var(--table-col-fixed);
+}
+
+/* An empty cell in a kept column still occupies that column. */
+.table--columns .col-keep {
+  width: var(--table-col-fixed);
+}
