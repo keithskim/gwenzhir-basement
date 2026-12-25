@@ -18,6 +18,17 @@ body {
   line-break: strict;
 }
 
+/* Hairline rule. Spans a column grid when the parent is one. */
+.divider {
+  display: block;
+  width: 100%;
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-top: var(--hairline) solid var(--theme-border);
+  grid-column: 1 / -1;
+}
+
 /* Placeholder photo — library gray, high contrast, faint on Gray L. */
 img.img-placeholder,
 .img-placeholder > img {
