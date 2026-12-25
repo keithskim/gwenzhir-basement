@@ -1,6 +1,6 @@
 # Basement UI
 
-Design system and component library for Gwenzhir projects.
+CSS-first design system for Gwenzhir projects: tokens, typography, components, layout patterns, and optional vanilla JavaScript helpers. When to build on this package, and when to request an expansion, is in the [repository README](../../README.md).
 
 ## Contents
 
@@ -193,7 +193,7 @@ Area fills use the translucent tokens so they layer over tinted rows, chips, and
 
 ## Intended use
 
-Import tokens and components into any Gwenzhir app or internal tool. Do not add application-specific logic here — this package has no opinion about routing, auth, or data fetching.
+Import tokens and components into any Gwenzhir app or internal tool. Build on the existing primitives when they cover the UI. Request an expansion of this package when a shared, project-agnostic primitive is missing. Application logic stays in the app: this package has no opinion about routing, auth, or data fetching. Chat, activity, and similar surfaces are presentation chrome; the app owns delivery.
 
 The default look is grayscale and sans-serif. Importing the library sets the page background, foreground, and `--font-base-family` (Inter, then Pretendard, then `sans-serif`). Accent is black in light mode and white in dark mode. Apps do not add CSS or retoken to stay on that default. Affirm, warn, destructive, graph hues, serif, and mono are opt-in on the element that needs them.
 
