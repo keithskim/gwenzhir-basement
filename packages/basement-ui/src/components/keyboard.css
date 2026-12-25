@@ -18,7 +18,9 @@
   .filter-rule-remove,
   .chat-room,
   .chat-room-main,
-  .activity-item
+  .activity-item,
+  .list-row,
+  .content-row-main
 ):focus-visible {
   outline: max(0.125rem, var(--hairline)) solid var(--color-light-gray-a);
   outline-offset: -0.125rem;

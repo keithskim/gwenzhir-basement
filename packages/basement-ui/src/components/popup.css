@@ -9,6 +9,7 @@
 /* Portaled float panels — escape overflow clipping; JS sets top/left */
 .datetime-popup.is-float-open,
 .tooltip-content.is-float-open,
+.popover-panel.is-float-open,
 .menu.is-float-open {
   position: fixed;
   inset: auto;
@@ -21,7 +22,8 @@
 }
 
 /* Menus are flex columns; datetime must stay block or the day grid collapses. */
-.menu.is-float-open {
+.menu.is-float-open,
+.popover-panel.is-float-open {
   display: flex;
 }
 
