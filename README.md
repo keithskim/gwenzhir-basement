@@ -28,13 +28,13 @@ A few rules already in the library: translucent tokens fill areas that sit over 
 |---|---|
 | [`packages/basement-ui`](packages/basement-ui) | Tokens, base styles, typography, icon utilities, components, patterns, optional scripts, vendored fonts and Phosphor icons, and the live reference |
 
-The live reference is `packages/basement-ui/index.html`. It covers foundation (colors, typography, measure, layout, icons, graphics), controls, navigation, overlays, feedback, chat chrome, visualization, and patterns such as App frame, Mockup, Edge fade, Float, and Keyboard. Component markup, subset exports, and script load order are in the [package README](packages/basement-ui/README.md).
+The live reference is `packages/basement-ui/index.html`. It covers foundation (colors, typography, measure, layout, icons, graphics), controls, navigation, overlays, feedback, chat chrome, visualization, and patterns such as Page, Layout, App frame, Mockup, Edge fade, Float, and Keyboard. Component markup, subset exports, and script load order are in the [package README](packages/basement-ui/README.md).
 
 This repository contains the design system. Product apps live elsewhere.
 
 ## When to build on this library
 
-Build on Basement UI when a project needs the shared Gwenzhir look, or UI that already exists on the reference page: tokens, type, controls, navigation, overlays, tables, chat and activity chrome, or the app frame.
+Build on Basement UI when a project needs the shared Gwenzhir look, or UI that already exists on the reference page: tokens, type, the page column grid, controls, navigation, overlays, tables, chat and activity chrome, or the app frame.
 
 Use the existing tokens and components. Keep routing, authentication, data fetching, and product behavior in the app. Chat, activity, and similar surfaces are presentation chrome; the app owns delivery. Dialog popup preferences, filter remove and clear, and suggestion copy are for the app to persist or wire.
 

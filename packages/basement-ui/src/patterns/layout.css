@@ -1,0 +1,97 @@
+/* Stack, cluster, and toolbar — dense page arrangements that are not the App frame. */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--spacing-s);
+  min-width: 0;
+}
+
+.stack--xs { gap: var(--spacing-xs); }
+.stack--m { gap: var(--spacing-m); }
+.stack--l { gap: var(--spacing-l); }
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+
+.cluster--s { gap: var(--spacing-s); }
+.cluster--m { gap: var(--spacing-m); }
+
+.cluster--end {
+  justify-content: flex-end;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.toolbar-title {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-base-family);
+  font-weight: var(--font-base-weight);
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-s);
+  color: var(--theme-fg);
+}
+
+.toolbar-meta {
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+  color: var(--theme-fg-secondary);
+}
+
+.toolbar-spacer {
+  flex: 1 1 0.5rem;
+  min-width: 0.5rem;
+}
+
+.toolbar-actions,
+.toolbar-start,
+.toolbar-end {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+
+.toolbar-end {
+  margin-inline-start: auto;
+}
+
+.toolbar--bar {
+  padding: var(--spacing-s);
+  border-bottom: var(--hairline) solid var(--theme-border);
+  background: var(--theme-surface);
+}
+
+.toolbar--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--theme-bg);
+}
+
+.toolbar .text-input {
+  width: 12rem;
+  max-width: 100%;
+}
+
+@media (max-width: 37.5rem) {
+  .toolbar .text-input {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+}

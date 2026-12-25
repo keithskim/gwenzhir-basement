@@ -1,25 +1,4 @@
-/* ── Page grid ── */
-.page {
-  display: grid;
-  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-  gap: var(--column-gap);
-  padding: var(--page-padding-block) var(--column-gap);
-  min-height: 100vh;
-  max-width: var(--viewport-max);
-  width: 100%;
-  margin-left: 0;
-  margin-right: auto;
-  position: relative;
-  box-sizing: border-box;
-  align-items: start;
-}
-
-/* Page is a Panel host for the nav drawer; keep grid (not Panel’s flex host). */
-.page.panel-host {
-  display: grid;
-  overflow: visible;
-}
-
+/* ── Reference page chrome on the published .page grid ── */
 .column-overlay {
   position: absolute;
   inset: 0;
@@ -39,42 +18,6 @@
   background: var(--color-red);
   opacity: 0.15;
   border-radius: var(--border-radius-s);
-}
-
-/* ── Sidebar (page layout via Panel) ── */
-.page > .panel.sidebar {
-  --panel-width: auto;
-  --panel-min-width: 0;
-  --panel-max-width: none;
-  grid-column: 1 / span var(--sidebar-columns);
-  position: fixed;
-  top: var(--page-padding-block);
-  left: var(--column-gap);
-  width: calc(
-    (
-      (min(100vw, var(--viewport-max)) - 2 * var(--column-gap) - (var(--columns) - 1) * var(--column-gap))
-      / var(--columns)
-      * var(--sidebar-panel-columns)
-    )
-    + (var(--sidebar-panel-columns) - 1) * var(--column-gap)
-  );
-  height: calc(100vh - var(--page-padding-block) * 2);
-  z-index: 2;
-  background: transparent;
-  border-inline-end: 0;
-  padding: 0;
-  overflow: hidden;
-}
-
-@media (min-width: 44rem) {
-  .page > .panel.sidebar {
-    padding-inline-end: var(--spacing-s);
-    box-sizing: border-box;
-  }
-
-  .page > .panel.sidebar .sidebar-footer {
-    margin-top: auto;
-  }
 }
 
 /* ── Sidebar toggle (narrow viewport) ── */
@@ -97,71 +40,26 @@
   display: inline-flex;
 }
 
-/* Page backdrop: fixed; translucent blur comes from Panel */
-.page > .panel-backdrop {
-  position: fixed;
-  z-index: 3;
-}
-
 html.is-sidebar-locked {
   overflow: hidden;
 }
 
-/*
- * Docs nav drawer matches layout breakpoint (below 44rem), not Panel’s 37.5rem.
- * Open state still comes from BasementPanel (.is-open).
- */
 @media (max-width: 43.9375rem) {
   .page .panel-toggle--left.sidebar-toggle {
     display: inline-flex;
   }
-
-  .page > .panel.sidebar.panel--drawer {
-    grid-column: 1;
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: auto;
-    z-index: 4;
-    width: var(--panel-drawer-width) !important;
-    max-width: none;
-    min-width: 0;
-    height: 100vh;
-    height: 100dvh;
-    padding: var(--page-padding-block) var(--column-gap);
-    box-sizing: border-box;
-    background: var(--theme-bg);
-    border-inline-end: 0;
-    transform: translateX(-100%);
-    transition: transform 0.22s ease;
-    overflow: hidden;
-  }
-
-  .page > .panel.sidebar.panel--drawer.is-open {
-    transform: none;
-    box-shadow: var(--shadow-l);
-  }
-
-  .page > .panel.sidebar.panel--drawer .sidebar-footer {
-    margin-top: auto;
-    padding-bottom: var(--spacing-m);
-  }
 }
 
 /* ── Content ── */
-.content {
-  grid-column: calc(var(--sidebar-columns) + 1) / -1;
-  position: relative;
-  z-index: 0;
-  min-width: 0;
+.page-main {
   overflow-x: clip;
 }
 
-.content > .section {
+.page-main > .section {
   display: none;
 }
 
-.content > .section.is-active {
+.page-main > .section.is-active {
   display: grid;
   grid-template-columns: repeat(var(--content-columns), minmax(0, 1fr));
   gap: var(--column-gap);
@@ -1026,20 +924,7 @@ html.is-sidebar-locked {
   margin-top: calc(-1 * var(--spacing-xs));
 }
 
-/* ── Column-snapped rows ── */
-.col-row {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: subgrid;
-  row-gap: var(--spacing-s);
-}
-
-.col-row--5 > * { grid-column: span 1; min-width: 0; }
-
-.col-row--6 > * { grid-column: span 1; min-width: 0; }
-
-.col-row--7 > * { grid-column: span 1; min-width: 0; }
-
+/* Icon catalog rows: two columns until the wide band. */
 #icons .col-row--icons > *,
 #icons .col-row--icon-sizes > *,
 #app-icon .col-row--icons > * {
@@ -1053,38 +938,6 @@ html.is-sidebar-locked {
   #app-icon .col-row--icons > * {
     grid-column: span 1;
   }
-}
-
-.col-row--fill-2 > * { grid-column: span 1; min-width: 0; }
-
-@media (min-width: 40rem) {
-  .col-row--fill-2 > * { grid-column: span 2; }
-}
-
-@media (min-width: 80rem) {
-  .col-row--fill-2 > * { grid-column: span 3; }
-}
-
-@media (min-width: 120rem) {
-  .col-row--fill-2 > * { grid-column: span 4; }
-}
-
-.col-row--equal > * {
-  grid-column: span 1;
-  min-width: 0;
-}
-
-.col-row--fill-4 > * { grid-column: span 1; min-width: 0; }
-
-@media (min-width: 80rem) {
-  .col-row--fill-4 > :nth-child(1) { grid-column: span 2; }
-  .col-row--fill-4 > :nth-child(2) { grid-column: span 2; }
-  .col-row--fill-4 > :nth-child(3) { grid-column: span 1; }
-  .col-row--fill-4 > :nth-child(4) { grid-column: span 1; }
-}
-
-@media (min-width: 120rem) {
-  .col-row--fill-4 > * { grid-column: span 2; }
 }
 
 /* ── Sample box ──
@@ -1688,10 +1541,69 @@ html.is-dark .swatch-face--gray-extra-dark-a { border-color: var(--theme-border)
   overflow: hidden;
 }
 
-.divider {
+/* ── Layout demos ── */
+#layout .sample-box > .layout-page-demo,
+#layout .sample-box > .layout-grid-demo,
+#layout .sample-box > .layout-stack-demo,
+#layout .sample-box > .cluster,
+#layout .sample-box > .toolbar {
   grid-column: 1 / -1;
-  border: none;
-  border-top: 1px solid var(--theme-border);
+  margin-inline: var(--chart-inset);
+  min-width: 0;
+}
+
+.layout-page-demo {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: var(--spacing-xs);
+  min-height: 7rem;
+}
+
+.layout-page-demo-side,
+.layout-page-demo-cell,
+.layout-demo-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 2rem;
+  padding: var(--spacing-xs);
+  overflow: hidden;
+  border: var(--hairline) solid var(--theme-border);
+  border-radius: var(--border-radius-s);
+  background: var(--theme-bg-subtle);
+  color: var(--theme-fg-secondary);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+  text-align: center;
+}
+
+@media (max-width: 43.9375rem) {
+  .layout-page-demo {
+    grid-template-columns: 1fr;
+  }
+
+  .layout-demo-cell,
+  .layout-page-demo-cell,
+  .layout-page-demo-side {
+    padding-inline: 0.125rem;
+    font-size: var(--font-size-2xs);
+    line-height: var(--line-height-2xs);
+  }
+}
+
+.layout-page-demo-main {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--spacing-xs);
+}
+
+.layout-grid-demo {
+  row-gap: var(--spacing-s);
+}
+
+.layout-stack-demo {
+  max-width: 16rem;
 }
 
 /* ── Components ── */

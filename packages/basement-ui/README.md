@@ -5,11 +5,11 @@ CSS-first design system for Gwenzhir projects: tokens, typography, components, l
 ## Contents
 
 - `src/tokens/` — Design tokens (colors, typography, measure, layout)
-- `src/base/` — Reset and base element styles
+- `src/base/` — Reset, base element styles, and the hairline divider
 - `src/typography/` — Heading, body, caption, mono, serif, emoji, link, and tabular-numeral styles
 - `src/icons/` — Phosphor icon size utilities
 - `src/components/` — Reusable UI component styles and optional JS helpers
-- `src/patterns/` — Composition patterns (App frame, Edge fade) built on tokens and components
+- `src/patterns/` — Composition patterns (Page, Layout, App frame, Edge fade) built on tokens and components
 - `src/index.css` — Full library entry (imports all of the above)
 - `reference/` — Reference page chrome (sidebar, demos, dev toggles); not part of the published package
 - `index.html` — Live token and component reference
@@ -43,6 +43,8 @@ Or import subsets via package exports:
 
 ```html
 <link rel="stylesheet" href="path/to/basement-ui/src/tokens/tokens.css">
+<link rel="stylesheet" href="path/to/basement-ui/src/base/base.css">
+<link rel="stylesheet" href="path/to/basement-ui/src/patterns/index.css">
 <link rel="stylesheet" href="path/to/basement-ui/src/components/index.css">
 ```
 
@@ -167,6 +169,12 @@ function usePresentedSheet(open: boolean) {
 **Nav bar** — Horizontal product chrome (`.navbar`): `.navbar-brand` (Phosphor mark + name), `.navbar-nav` items, optional Dropdown + Menu per item, and `.navbar-end` for icon-only search and notifications plus the account cluster. `.navbar--compact` tightens bar and item padding; its start inset matches a left Panel sidebar so brand and items line up.
 
 **Footer** — Quiet page-end row (`.footer`): `.footer-copy` then `.footer-nav` links, sitting together. 2XS, secondary color. `.footer--border` adds a hairline on top; `.footer--between` puts copy on the start and links on the end. Links have no underline; they pick up the theme foreground on hover. CSS only.
+
+**Page** — `.page` is the column grid: 7 / 9 / 11 / 13 columns at the narrow, medium, wide, and extra-wide bands, with a 1rem gap and page padding. Below 44rem a `.panel.sidebar` is an overlay and `.page-main` uses every column; from medium up the sidebar reserves 2 columns. `.page.panel-host` keeps the grid when the page is also a Panel host. `.page-grid` inside `.page-main` uses the content column count; `.page-grid--full` uses the page column count when there is no sidebar. `.col-row` is a subgrid row. `.col-row--equal` gives each child one column. `.col-row--fill-2` grows each child from one column to four as the viewport widens. `.col-row--fill-4` splits four children across the row. `.col-row--span-2` / `--span-3` / `--span-4` set a fixed span. `.col-row--5` / `--6` / `--7` are one-column spans for token rows.
+
+**Layout** — `.stack` is a vertical column (gap S; `.stack--xs` / `--m` / `--l`). `.cluster` is a wrapping row (gap XS; `.cluster--s` / `--m`; `.cluster--end` packs to the end). `.toolbar` is a wrapping title and action row: `.toolbar-title`, `.toolbar-meta`, `.toolbar-spacer`, `.toolbar-start`, `.toolbar-end`, and `.toolbar-actions`. `.toolbar--bar` adds surface and a hairline. `.toolbar--sticky` pins the row in a scrolling pane. A search field in the toolbar is 12rem wide and goes full width below 37.5rem.
+
+**Divider** — `.divider` is a hairline rule on `--theme-border`. It spans a column grid when the parent is one. CSS only.
 
 **Tabs** — `.tabs` / `.tab`. Default hugs its pages. `.tabs--full` is the full-width type: equal pages fill the available width. Default uses XS type to match Filter and Button. `.tabs--s` uses S type.
 

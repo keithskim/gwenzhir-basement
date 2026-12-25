@@ -139,7 +139,7 @@
     </div>
   </aside>
 
-    <main class="content">
+    <main class="page-main">
 
     <!-- ── Home ── -->
     <section class="section is-active" id="home">
@@ -2145,6 +2145,91 @@
               <div class="viewport-lane-track">
                 <div class="viewport-lane-fill viewport-lane-fill--extra-wide" aria-hidden="true"></div>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Page</h3>
+        <p class="type-paragraph">`.page` is the column grid. Put a `.panel.sidebar` in the reserved columns and `.page-main` in the rest. Inside the main region, `.page-grid` uses the content column count. Add `.page-grid--full` when the page has no sidebar.</p>
+        <div class="box sample-box">
+          <div class="layout-page-demo" aria-hidden="true">
+            <div class="layout-page-demo-side">Sidebar</div>
+            <div class="layout-page-demo-main">
+              <div class="layout-page-demo-cell"></div>
+              <div class="layout-page-demo-cell"></div>
+              <div class="layout-page-demo-cell"></div>
+              <div class="layout-page-demo-cell"></div>
+              <div class="layout-page-demo-cell"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Column rows</h3>
+        <p class="type-paragraph">`.col-row` snaps children to a parent column grid. `.col-row--equal` gives each child one column. `.col-row--fill-2` grows each child from one column to two, three, then four as the viewport widens. `.col-row--span-2` through `--span-4` set a fixed span. The numbers in the demo are those column spans.</p>
+        <div class="box sample-box">
+          <div class="page-grid layout-grid-demo">
+            <div class="col-row col-row--equal">
+              <div class="layout-demo-cell" aria-label="Equal">1</div>
+              <div class="layout-demo-cell" aria-label="Equal">1</div>
+              <div class="layout-demo-cell" aria-label="Equal">1</div>
+            </div>
+            <div class="col-row col-row--fill-2">
+              <div class="layout-demo-cell" aria-label="Fill 2">2</div>
+              <div class="layout-demo-cell" aria-label="Fill 2">2</div>
+              <div class="layout-demo-cell" aria-label="Fill 2">2</div>
+            </div>
+            <div class="col-row col-row--span-2">
+              <div class="layout-demo-cell" aria-label="Span 2">2</div>
+              <div class="layout-demo-cell" aria-label="Span 2">2</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Stack</h3>
+        <p class="type-paragraph">`.stack` is a vertical column. Gap defaults to S. Use `.stack--xs`, `.stack--m`, or `.stack--l` to change it.</p>
+        <div class="box sample-box">
+          <div class="stack layout-stack-demo">
+            <div class="layout-demo-cell">First</div>
+            <div class="layout-demo-cell">Second</div>
+            <div class="layout-demo-cell">Third</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Cluster</h3>
+        <p class="type-paragraph">`.cluster` is a wrapping row. Gap defaults to XS. `.cluster--end` packs items to the end.</p>
+        <div class="box sample-box">
+          <div class="cluster">
+            <button type="button" class="btn btn--xs btn--default">Filter</button>
+            <button type="button" class="btn btn--xs btn--subtle">Export</button>
+            <button type="button" class="btn btn--xs btn--ghost">Reset</button>
+            <span class="tag tag--xs">12 selected</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Toolbar</h3>
+        <p class="type-paragraph">`.toolbar` is a wrapping title and action row for a list or pane. `.toolbar-spacer` or `.toolbar-end` pushes actions to the end. `.toolbar--bar` adds surface and a hairline. `.toolbar--sticky` pins the row while the pane scrolls.</p>
+        <div class="box sample-box">
+          <div class="toolbar toolbar--bar">
+            <h3 class="toolbar-title">Projects</h3>
+            <span class="toolbar-meta">24</span>
+            <span class="toolbar-spacer"></span>
+            <div class="text-input">
+              <i class="ph ph-magnifying-glass text-input-icon" aria-hidden="true"></i>
+              <input class="input" type="search" placeholder="Search" aria-label="Search projects">
+            </div>
+            <div class="toolbar-actions">
+              <button type="button" class="btn btn--xs btn--default">Filter</button>
+              <button type="button" class="btn btn--xs btn--accent">New</button>
             </div>
           </div>
         </div>

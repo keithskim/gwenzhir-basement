@@ -50,5 +50,7 @@
 @import url('./components/panel.css');
 @import url('./patterns/edge-fade.css');
 @import url('./patterns/app-frame.css');
+@import url('./patterns/page.css');
+@import url('./patterns/layout.css');
 @import url('./components/keyboard.css');
 @import url('./components/mockup.css');
