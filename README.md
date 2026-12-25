@@ -12,6 +12,16 @@ Basement UI gives Gwenzhir apps and internal tools one look and one set of UI pr
 
 The library has no build step. Apps link CSS and optional scripts from this repository.
 
+## Design approach
+
+Basement UI is CSS-first. Color, type, measure, and layout live as custom properties in `src/tokens/tokens.css`. Base styles, typography, components, and patterns consume those tokens. There is no compile step: apps link the stylesheets, and optional vanilla scripts add behavior CSS cannot cover.
+
+The default surface is grayscale and sans-serif (Inter over Pretendard, weight 500). Light mode is black on white; dark mode is white on black via `html.is-dark`. Accent follows the theme foreground. Affirm, warn, destructive, graph hues, serif, and mono stay opt-in on the element that needs them. Importing the library is enough to stay on that default.
+
+Components are classed HTML. Patterns such as App frame compose those components. The live reference page is the catalog: Foundation tokens, then the components and patterns built on them.
+
+A few rules already in the library: translucent tokens fill areas that sit over tinted rows, chips, and hover states; opaque surfaces such as the page, panels, and tooltips occlude what is behind them. Keyboard focus rings are inset by default so overflow parents do not clip them; buttons, inputs, and toggles sit flush to the control. Sheets, toasts, spinners, and similar motion respect `prefers-reduced-motion`. Body text uses `word-break: keep-all` and `line-break: strict` for mixed Korean and Latin.
+
 ## What exists now
 
 | Path | What it is |
