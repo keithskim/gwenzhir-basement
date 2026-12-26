@@ -3797,11 +3797,7 @@ html.is-dark .swatch-face--gray-extra-dark-a { border-color: var(--theme-border)
   flex: 1 1 100%;
 }
 
-/* The sample box already closes a bare list. */
-#settings-list .sample-box:has(> .settings-list) {
-  padding-block: 0;
-}
-
+/* A bare list no longer draws its own outer rules, so the sample box keeps its padding. */
 #settings-list .sample-box > .settings-list {
   border-block: 0;
 }
