@@ -337,17 +337,7 @@ html.is-dark .sidebar-item--fixed[aria-expanded='true'] {
   background: var(--sidebar-item-selected-bg);
 }
 
-.sidebar-stack {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-
-.sidebar-stack-pane[hidden] {
-  display: none;
-}
-
-/* Two-level lists share one column. The track slides; the panel stays put. */
+/* Two-level lists share one column. The track slides; the panel and footer stay put. */
 .sidebar-levels {
   flex: 1 1 auto;
   min-height: 0;
@@ -367,6 +357,10 @@ html.is-dark .sidebar-item--fixed[aria-expanded='true'] {
   min-height: 0;
   margin-top: 0;
   box-sizing: border-box;
+}
+
+.sidebar-track > .sidebar-nav[hidden] {
+  display: none;
 }
 
 .sidebar[data-level='2'] .sidebar-track {
@@ -440,8 +434,4 @@ html.is-dark .sidebar-item--fixed[aria-expanded='true'] {
   flex-shrink: 0;
   gap: var(--spacing-xs);
   margin-inline-start: auto;
-}
-
-.sidebar[data-level='2'] > .sidebar-footer {
-  display: none;
 }

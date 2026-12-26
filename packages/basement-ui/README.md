@@ -61,7 +61,6 @@ Optional IIFE helpers expose `window.Basement*` APIs. Load order matters for flo
 <script src="path/to/basement-ui/src/components/composer.js" defer></script>
 <script src="path/to/basement-ui/src/components/messages.js" defer></script>
 <script src="path/to/basement-ui/src/components/panel.js" defer></script>
-<script src="path/to/basement-ui/src/components/sidebar-stack.js" defer></script>
 <script src="path/to/basement-ui/src/components/sidebar-levels.js" defer></script>
 <script src="path/to/basement-ui/src/components/dialog.js" defer></script>
 <script src="path/to/basement-ui/src/components/sheet.js" defer></script>
@@ -87,8 +86,7 @@ Optional IIFE helpers expose `window.Basement*` APIs. Load order matters for flo
 | `composer.js` | `BasementComposer` | Grows the chat composer field with its text where `field-sizing` is unsupported |
 | `messages.js` | `BasementMessages` | Opt-in follow-latest on `.chat-log[data-follow-latest]`; keeps `--keyboard-inset` from the visual viewport |
 | `panel.js` | `BasementPanel` | Left/right panels: resize, and one hide/show that works docked or as a drawer; one drawer open at a time per host; late mounts; closed drawers and blurred overlay UI are skipped in the tab order |
-| `sidebar-stack.js` | `BasementSidebarStack` | Drill-in child lists; Back restores focus to the parent item |
-| `sidebar-levels.js` | `BasementSidebarLevels` | Two lists in one column; `show(root, id)` shows a list, `show(root, 'root')` goes back |
+| `sidebar-levels.js` | `BasementSidebarLevels` | A full list and its child lists in one column; `data-sidebar-drill` opens one and `data-sidebar-back` returns; `show(root, id)` and `show(root, 'root')` do the same from code |
 | `dialog.js` | `BasementDialog` | Centered modal; blurry overlay by default; plain panel option leaves the page clear and clickable; Guide type with Tabs, a rich body, and Close on the heading; Popup type for a one-time notice with close and Don’t show again; `data-overlay-dismiss` is `both` (default), `escape`, `backdrop`, or `none`; `data-dialog-static` keeps a sample from closing; inside `.overlay-root` the host covers that box; overlay UI is not focusable; a host inserted after load is wired automatically; `close()` releases only the inert this dialog set and hides popups it opened |
 | `sheet.js` | `BasementSheet` | Bottom panel; content height by default, `.sheet--half` for half the page or root, `.sheet--fixed` for one footprint across steps; scrolling body with pinned actions; same dismiss attribute; `data-sheet-static` keeps a sample from closing; `open()` / `close()` return Promises that settle when the slide ends; host variants `sheet-host--responsive`, `sheet-host--drawer`, and `sheet-host--full` use the same lifecycle |
 | `toast.js` | `BasementToast` | Transient status at the bottom center of the page, or of `.overlay-root`; inside `.chat` it stays in the room; `data-toast-duration` in ms, `0` stays until closed |
@@ -175,7 +173,7 @@ function usePresentedSheet(open: boolean) {
 
 **Profile** — `.profile-item` pairs Avatar with a name and an optional second-line `.profile-item-meta`. Sizes `.profile-item--xs` / `--s` / `--m` / `--l` (default XS) change padding only; Avatar size is independent. With meta or a Tag, use a larger Avatar by default. A Tag on the meta line keeps the same line height as plain meta.
 
-**Sidebar** — Vertical nav (`.sidebar` / `.sidebar-nav`). `[data-sidebar-stack]` swaps a parent list for a child list; hidden items leave the tab order; Back restores focus to the parent item. `[data-sidebar-levels]` keeps two lists in one column: the full list slides aside for destinations within a page. Lists use `[data-sidebar-list]`. `BasementSidebarLevels.show(root, id)` shows that list; `show(root, 'root')` and header Back (`[data-sidebar-back]`) return to the full list without changing the page. `data-level` lives on the root. The `basement-sidebar-levels` event reports the list id. The app owns the current page and child selection. Offscreen lists and header controls use `inert`. Hide and show come from `.panel--collapsible` (see Panel): a round 2XS caret-left `.panel-close` in the title row, and a matching caret-right `.panel-toggle` before the page title. Add `.panel--drawer` and a `.panel-backdrop` so the same buttons work it as a drawer on a narrow host. A hidden list is inert. Wrap a `.sidebar-item` trigger in Dropdown for sub-menus; the Menu portals above the sidebar clip. `.sidebar-item--fixed` is a child of `.sidebar` (not the scrolling nav): it sits below the list at the bottom, with Default button surface and border. `.sidebar-profile` is a pinned `.box` wrapping a Profile item; place it above the nav (after the title) so it stays put while the list scrolls. XS snaps to item icons and labels; S / M / L keep Profile spacing. Load `edge-fade.js` so the nav fades at clipped edges.
+**Sidebar** — Vertical nav (`.sidebar` / `.sidebar-nav`). `[data-sidebar-levels]` keeps a full list and any number of child lists in one column: the full list slides aside for destinations within a page. Lists use `[data-sidebar-list="id"]`, and the full list is `root`. An item with `[data-sidebar-drill="id"]` opens that list; it can be a link, and the app or the browser still follows it. `[data-sidebar-back]` returns to the full list, on the item that opened it, without changing the page. `BasementSidebarLevels.show(root, id)` and `show(root, 'root')` do the same from code; pass `{ focus: false }` to leave focus alone. `.sidebar-footer` is a child of `.sidebar`, after `.sidebar-levels`: it stays in place and usable at every level, and long lists scroll above it. `data-level` lives on the root. Drill and Back clicks send `basement-sidebar-levels` with the list id in `detail.id`; `show` does not. The app owns the current page and child selection. Offscreen lists and header controls use `inert`. Hide and show come from `.panel--collapsible` (see Panel): a round 2XS caret-left `.panel-close` in the title row, and a matching caret-right `.panel-toggle` before the page title. Add `.panel--drawer` and a `.panel-backdrop` so the same buttons work it as a drawer on a narrow host. A hidden list is inert. Wrap a `.sidebar-item` trigger in Dropdown for sub-menus; the Menu portals above the sidebar clip. `.sidebar-item--fixed` is a child of `.sidebar` (not the scrolling nav): it sits below the list at the bottom, with Default button surface and border. `.sidebar-profile` is a pinned `.box` wrapping a Profile item; place it above the nav (after the title) so it stays put while the list scrolls. XS snaps to item icons and labels; S / M / L keep Profile spacing. Load `edge-fade.js` so the nav fades at clipped edges.
 
 **Menu** — Compact action list (`.menu` / `.menu-item`), or organized variant `.menu--mega` with `.menu-grid--2` / `--3`, `.menu-section` headings, and items that can take a short description, icon, external mark, or an avatar and username (My menu). Open either from a Dropdown. Menu and Sidebar items share their row, slots, and hover in `item.css`; if you import component files one by one, load it before `menu.css` and `sidebar.css`.
 
@@ -254,6 +252,48 @@ function usePresentedSheet(open: boolean) {
 **Tabular numerals** — add `.tnum` on the base face for equal-width digits (amounts, ISO dates, counts). Prefer this over Mono for dense numeric UI.
 
 **Typefaces** — Base text is Inter over Pretendard at weight 500. Pretendard Hangul loads slightly larger (`size-adjust: 103%`) so it optically matches Inter Latin/numerals in mixed runs. Serif is Source Han Serif at 600 (`type-serif`), loaded slightly smaller than Sans (`size-adjust: 94%`). Mono is Roboto Mono over Pretendard (`type-mono`), slightly smaller (`size-adjust: 97%`) with letter spacing −0.01em. Emoji is Noto Emoji (`type-emoji`): monochrome and tintable with text color. `.type-emoji` sets `font-variant-emoji: text`; avoid `U+FE0F` in content (use `U+FE0E` or bare codepoints) or browsers will prefer system color emoji. Noto Emoji is also listed after each family so emoji codepoints resolve there via unicode-range subsets. Load `vendor/source-han/fonts.css` in every project so the faces resolve; it declares faces with absolute CDN URLs and `font-display: block` (no nested `@import`, no fallback flash). Preload Inter and Pretendard WOFF2s in `<head>` when possible. Icons are Solar Linear (default) and Bold (`ph-fill`), vendored at `vendor/solar/`. Existing `ph` / `ph-*` class names still work. The CSS covers the catalog and in-repo names in `scripts/icon-map.json`, not the previous full Phosphor font. Linear stroke-width is 1.8 on a 24×24 canvas. Regenerate with `npm run generate:icons`.
+
+### Moving from Sidebar stack
+
+Sidebar stack (`sidebar-stack.js`, `BasementSidebarStack`, `data-sidebar-stack`) is gone. Sidebar levels does the same job, with a slide. Load `sidebar-levels.js` instead and change the markup.
+
+Before:
+
+```html
+<aside class="sidebar">
+  <nav class="sidebar-nav sidebar-stack" data-sidebar-stack>
+    <div class="sidebar-stack-pane" data-stack-pane="root">
+      <button type="button" class="sidebar-item" data-sidebar-drill="mail">Mail</button>
+    </div>
+    <div class="sidebar-stack-pane" data-stack-pane="mail" hidden>
+      <button type="button" class="sidebar-item" data-sidebar-back>Back</button>
+      <button type="button" class="sidebar-item">Archive</button>
+    </div>
+  </nav>
+</aside>
+```
+
+After:
+
+```html
+<aside class="sidebar" data-sidebar-levels data-level="1">
+  <div class="sidebar-levels">
+    <div class="sidebar-track">
+      <nav class="sidebar-nav" data-sidebar-list="root" aria-label="Pages">
+        <button type="button" class="sidebar-item" data-sidebar-drill="mail">Mail</button>
+      </nav>
+      <nav class="sidebar-nav" data-sidebar-list="mail" aria-label="Mail">
+        <button type="button" class="sidebar-item" data-sidebar-back>Back</button>
+        <button type="button" class="sidebar-item">Archive</button>
+      </nav>
+    </div>
+  </div>
+</aside>
+```
+
+- `data-sidebar-drill` and `data-sidebar-back` keep their names. Back can stay in the child list, or move to `.sidebar-heading` in the title row so it takes the title’s place.
+- `BasementSidebarStack.show(stack, id, focusEl)` becomes `BasementSidebarLevels.show(root, id, { focus })`, where `root` is the `.sidebar`.
+- To start on a child list, set `data-level="2"` and put `hidden` on the other child lists.
 
 ### Palette audit
 

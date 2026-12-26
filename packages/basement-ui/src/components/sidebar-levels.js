@@ -12,12 +12,19 @@
  *     </div>
  *     <div class="sidebar-levels">
  *       <div class="sidebar-track">
- *         <nav class="sidebar-nav" data-sidebar-list="root">…</nav>
+ *         <nav class="sidebar-nav" data-sidebar-list="root">
+ *           <a href="/projects" class="sidebar-item" data-sidebar-drill="projects">Projects</a>
+ *         </nav>
  *         <nav class="sidebar-nav" data-sidebar-list="projects">…</nav>
+ *         <nav class="sidebar-nav" data-sidebar-list="team">…</nav>
  *       </div>
  *     </div>
+ *     <div class="sidebar-footer">…</div>
  *   </aside>
  *
+ * The footer sits outside the lists, so it stays in place and usable at every level.
+ * Any number of child lists share the second level. data-sidebar-drill="id" opens one, and
+ * data-sidebar-back returns to the item that opened it. Both send basement-sidebar-levels.
  * show(root, id, { focus }) shows that list. show(root, 'root') goes back.
  */
 (function () {
@@ -32,18 +39,30 @@
     return root.querySelector('[data-sidebar-list="' + id + '"]');
   }
 
-  function currentList(root) {
-    if (!root) return 'root';
-    if (root.getAttribute('data-level') === '2') {
-      var child = root.querySelector('[data-sidebar-list]:not([data-sidebar-list="root"])');
-      return (child && child.getAttribute('data-sidebar-list')) || 'root';
-    }
-    return 'root';
+  function childLists(root) {
+    return Array.prototype.slice.call(
+      root.querySelectorAll('[data-sidebar-list]:not([data-sidebar-list="root"])'),
+    );
   }
 
-  function focusActive(list) {
+  /* The child list that is not hidden is the one on the second level. */
+  function currentList(root) {
+    if (!root || root.getAttribute('data-level') !== '2') return 'root';
+    var lists = childLists(root);
+    var child = lists.filter(function (list) {
+      return !list.hidden;
+    })[0] || lists[0];
+    return (child && child.getAttribute('data-sidebar-list')) || 'root';
+  }
+
+  function openerFor(root, id) {
+    return root.querySelector('[data-sidebar-list="root"] [data-sidebar-drill="' + id + '"]');
+  }
+
+  function focusActive(list, opener) {
     if (!list) return;
     var item =
+      opener ||
       list.querySelector('.sidebar-item.is-active, .sidebar-item[aria-current="page"]') ||
       list.querySelector('a.sidebar-item, button.sidebar-item');
     if (!item || typeof item.focus !== 'function') return;
@@ -54,16 +73,18 @@
     }
   }
 
-  function applyInert(root, id) {
+  /* Going back leaves the last child list in place, so it can slide out. */
+  function applyLists(root, id) {
     var title = root.querySelector('.sidebar-heading-title');
     var back = root.querySelector('[data-sidebar-back]');
-    var footer = root.querySelector(':scope > .sidebar-footer');
     var isRoot = id === 'root';
     setInert(title, !isRoot);
     setInert(back, isRoot);
-    setInert(footer, !isRoot);
-    root.querySelectorAll('[data-sidebar-list]').forEach(function (list) {
-      setInert(list, list.getAttribute('data-sidebar-list') !== id);
+    setInert(listEl(root, 'root'), !isRoot);
+    childLists(root).forEach(function (list) {
+      var current = list.getAttribute('data-sidebar-list') === id;
+      setInert(list, !current);
+      if (!isRoot) list.hidden = !current;
     });
   }
 
@@ -82,10 +103,10 @@
     var target = id === 'root' ? listEl(root, 'root') : listEl(root, id);
     if (id !== 'root' && !target) return;
     var focus = !options || options.focus !== false;
-    var level = id === 'root' ? 1 : 2;
-    root.setAttribute('data-level', String(level));
-    applyInert(root, id);
-    if (focus) focusActive(target || listEl(root, 'root'));
+    var opener = id === 'root' ? openerFor(root, currentList(root)) : null;
+    root.setAttribute('data-level', id === 'root' ? '1' : '2');
+    applyLists(root, id);
+    if (focus) focusActive(target, opener);
   }
 
   function wire(root) {
@@ -94,14 +115,24 @@
     if (!root.getAttribute('data-level')) {
       show(root, 'root', { focus: false });
     } else {
-      applyInert(root, currentList(root));
+      applyLists(root, currentList(root));
     }
     root.addEventListener('click', function (event) {
       var back = event.target.closest('[data-sidebar-back]');
-      if (!back || !root.contains(back)) return;
-      event.preventDefault();
-      show(root, 'root');
-      emit(root, 'root');
+      if (back && root.contains(back)) {
+        event.preventDefault();
+        show(root, 'root');
+        emit(root, 'root');
+        return;
+      }
+      /* A drill item may be a link. The app or the browser still follows it. */
+      var drill = event.target.closest('[data-sidebar-drill]');
+      if (!drill || !root.contains(drill)) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      var id = drill.getAttribute('data-sidebar-drill');
+      if (!listEl(root, id)) return;
+      show(root, id);
+      emit(root, id);
     });
   }
 
@@ -114,7 +145,7 @@
     init(root);
     var scope = root && root.querySelectorAll ? root : document;
     scope.querySelectorAll('[data-sidebar-levels]').forEach(function (el) {
-      applyInert(el, currentList(el));
+      applyLists(el, currentList(el));
     });
   }
 

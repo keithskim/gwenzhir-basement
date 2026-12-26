@@ -9704,7 +9704,7 @@ console.log(label);</code></pre>
     <!-- ── Sidebar ── -->
     <section class="section section--component" id="sidebar">
       <h2 class="section-label">Sidebar</h2>
-      <p class="type-paragraph">Vertical nav for tools: a title, grouped items, and optional dropdowns that open a Menu beside the list so the panel is not clipped by the sidebar. A child list can replace the parent list (drill-in); Back restores focus to the item that opened it. Two levels share one column: the full list slides aside for destinations within a page, and Back returns to the full list without changing the page. A fixed item sits below the list at the bottom of the sidebar, shaped like a button. My profile pins a Profile item in a Box above the menu groups (after the title). XS snaps to the items; larger sizes keep Profile spacing. The list fades at the clipped edges instead of hard-cutting.</p>
+      <p class="type-paragraph">Vertical nav for tools: a title, grouped items, and optional dropdowns that open a Menu beside the list so the panel is not clipped by the sidebar. Two levels share one column: the full list slides aside for destinations within a page, and Back returns to the full list, on the item that opened it, without changing the page. A fixed item sits below the list at the bottom of the sidebar, shaped like a button. My profile pins a Profile item in a Box above the menu groups (after the title). XS snaps to the items; larger sizes keep Profile spacing. The list fades at the clipped edges instead of hard-cutting.</p>
 
       <div class="border-group">
         <h3 class="subsection-label">Types</h3>
@@ -10326,40 +10326,8 @@ console.log(label);</code></pre>
       </div>
 
       <div class="border-group">
-        <h3 class="subsection-label">Drill-in</h3>
-        <p class="type-paragraph">A child list hides the parent items from the tab order. Back restores focus to the item that opened it. The app owns the route and the selected item.</p>
-        <div class="type-sample-list type-sample-list--types">
-          <div class="type-sample-item">
-            <div class="box sample-box">
-              <div class="sidebar-demo">
-                <aside class="sidebar">
-                  <button type="button" class="sidebar-title is-active">Mail</button>
-                  <nav class="sidebar-nav sidebar-stack" data-sidebar-stack>
-                    <div class="sidebar-stack-pane" data-stack-pane="root">
-                      <button type="button" class="sidebar-item is-active">Inbox</button>
-                      <button type="button" class="sidebar-item" data-sidebar-drill="archive">Archive</button>
-                      <button type="button" class="sidebar-item">Drafts</button>
-                    </div>
-                    <div class="sidebar-stack-pane" data-stack-pane="archive" hidden>
-                      <button type="button" class="sidebar-item" data-sidebar-back>Back to mail</button>
-                      <button type="button" class="sidebar-item">This month</button>
-                      <button type="button" class="sidebar-item">Last quarter</button>
-                    </div>
-                  </nav>
-                </aside>
-              </div>
-            </div>
-            <div class="sample-meta">
-              <span class="sample-meta-label">Child list</span>
-              <span class="sample-meta-detail">Replaces parent items · Back restores focus</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="border-group">
         <h3 class="subsection-label">Two levels</h3>
-        <p class="type-paragraph">The second list uses the same column. Back returns to the full list without changing the page or its address. Hide stays in the title row; Show is a matching round caret before the page title. Hide and Show slide the list and the page together. When the example is narrow, the same buttons open and close the sidebar as a drawer. The app owns the current page and child selection.</p>
+        <p class="type-paragraph">Any item can open its own second list in the same column. Back returns to the item that opened it, without changing the page or its address. Items in the list that is out of view leave the tab order. The footer stays in place at every level, and long lists scroll above it. Hide stays in the title row; Show is a matching round caret before the page title. Hide and Show slide the list and the page together. When the example is narrow, the same buttons open and close the sidebar as a drawer. The app owns the current page and child selection.</p>
         <div class="box box--resizable pattern-stage pattern-stage--levels" data-box-min-width="16rem" data-box-max-width="100%" style="width: 100%;">
           <div class="panel-host panel-host--demo" data-sidebar-demo>
             <aside class="panel panel--left panel--drawer panel--collapsible sidebar" id="sidebarLevelsDemo" data-sidebar-levels data-level="1" style="--panel-width: 14.5rem;">
@@ -10390,7 +10358,7 @@ console.log(label);</code></pre>
                         <i class="ph ph-folder sidebar-item-icon" aria-hidden="true"></i>
                         <span class="sidebar-item-label">Projects</span>
                       </a>
-                      <a href="/sidebar?page=team" class="sidebar-item">
+                      <a href="/sidebar?page=team" class="sidebar-item" data-sidebar-drill="team">
                         <i class="ph ph-users sidebar-item-icon" aria-hidden="true"></i>
                         <span class="sidebar-item-label">Team</span>
                         <span class="sidebar-item-tags">
@@ -10416,6 +10384,20 @@ console.log(label);</code></pre>
                       </a>
                     </div>
                   </nav>
+                  <nav class="sidebar-nav sidebar-nav--flush" data-sidebar-list="team" aria-label="Team" hidden>
+                    <div class="sidebar-group">
+                      <div class="sidebar-group-label sidebar-page">
+                        <i class="ph ph-users" aria-hidden="true"></i>
+                        <span>Team</span>
+                      </div>
+                      <a href="/sidebar?page=team&amp;child=members" class="sidebar-item">
+                        <span class="sidebar-item-label">Members</span>
+                      </a>
+                      <a href="/sidebar?page=team&amp;child=roles" class="sidebar-item">
+                        <span class="sidebar-item-label">Roles</span>
+                      </a>
+                    </div>
+                  </nav>
                 </div>
               </div>
               <div class="sidebar-footer">
@@ -10438,7 +10420,7 @@ console.log(label);</code></pre>
         </div>
         <div class="sample-meta">
           <span class="sample-meta-label">Within a page</span>
-          <span class="sample-meta-detail">Slide in the column · Hide moves the page with the list · Drawer when narrow</span>
+          <span class="sample-meta-detail">Lists slide in the column · Footer stays put · Drawer when narrow</span>
         </div>
       </div>
 
@@ -10698,16 +10680,11 @@ console.log(label);</code></pre>
                     <h1 class="sidebar-title">Mail</h1>
                     <button type="button" class="btn btn--2xs btn--default btn--icon btn--round panel-close" aria-label="Hide mail"><i class="ph ph-caret-left" aria-hidden="true"></i></button>
                   </div>
-                  <nav class="sidebar-nav sidebar-nav--flush sidebar-stack" data-sidebar-stack>
-                    <div class="sidebar-stack-pane" data-stack-pane="root">
+                  <nav class="sidebar-nav sidebar-nav--flush">
+                    <div class="sidebar-group">
                       <button type="button" class="sidebar-item is-active">Inbox</button>
-                      <button type="button" class="sidebar-item" data-sidebar-drill="archive">Archive</button>
+                      <button type="button" class="sidebar-item">Archive</button>
                       <button type="button" class="sidebar-item">Drafts</button>
-                    </div>
-                    <div class="sidebar-stack-pane" data-stack-pane="archive" hidden>
-                      <button type="button" class="sidebar-item" data-sidebar-back>Back to mail</button>
-                      <button type="button" class="sidebar-item">This month</button>
-                      <button type="button" class="sidebar-item">Last quarter</button>
                     </div>
                   </nav>
                 </aside>
@@ -14359,7 +14336,6 @@ console.log(label);</code></pre>
   <script src="src/components/composer.js" defer></script>
   <script src="src/components/messages.js" defer></script>
   <script src="src/components/panel.js" defer></script>
-  <script src="src/components/sidebar-stack.js" defer></script>
   <script src="src/components/sidebar-levels.js" defer></script>
   <script src="src/components/dialog.js" defer></script>
   <script src="src/components/sheet.js" defer></script>

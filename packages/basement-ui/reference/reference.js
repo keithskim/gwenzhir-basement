@@ -890,14 +890,9 @@ navigateToSection(initialSection, { replace: true });
   if (!demo || !root) return;
 
   const PAGES = {
-    inbox: { label: 'Inbox', children: false },
-    projects: { label: 'Projects', children: true },
-    team: { label: 'Team', children: false },
-  };
-  const CHILDREN = {
-    overview: 'Overview',
-    archive: 'Archive',
-    settings: 'Settings',
+    inbox: { label: 'Inbox' },
+    projects: { label: 'Projects', children: { overview: 'Overview', archive: 'Archive', settings: 'Settings' } },
+    team: { label: 'Team', children: { members: 'Members', roles: 'Roles' } },
   };
   const lastChild = {};
   let browsingPages = false;
@@ -906,7 +901,7 @@ navigateToSection(initialSection, { replace: true });
     const params = new URLSearchParams(window.location.search);
     const page = PAGES[params.get('page')] ? params.get('page') : 'inbox';
     const childParam = params.get('child');
-    const child = PAGES[page]?.children && CHILDREN[childParam] ? childParam : null;
+    const child = PAGES[page].children?.[childParam] ? childParam : null;
     return { page, child };
   }
 
@@ -951,12 +946,12 @@ navigateToSection(initialSection, { replace: true });
       item => paramFromHref(item, 'page') === page,
     );
     setCurrent(
-      [...root.querySelectorAll('[data-sidebar-list="projects"] .sidebar-item[href]')],
-      item => !!child && paramFromHref(item, 'child') === child,
+      [...root.querySelectorAll('[data-sidebar-list]:not([data-sidebar-list="root"]) .sidebar-item[href]')],
+      item => !!child && paramFromHref(item, 'page') === page && paramFromHref(item, 'child') === child,
     );
     const documentEl = demo.querySelector('[data-sidebar-document]');
     const locationEl = demo.querySelector('[data-sidebar-location]');
-    const documentLabel = child ? CHILDREN[child] : pageMeta.label;
+    const documentLabel = child ? pageMeta.children[child] : pageMeta.label;
     if (documentEl) documentEl.textContent = documentLabel;
     if (history) writeUrl(page, child, { replace });
     if (locationEl) {
@@ -989,12 +984,12 @@ navigateToSection(initialSection, { replace: true });
       if (!pageMeta.children) window.BasementPanel?.close(root);
       return;
     }
-    const childLink = event.target.closest('[data-sidebar-list="projects"] .sidebar-item[href]');
+    const childLink = event.target.closest('[data-sidebar-list] .sidebar-item[href]');
     if (childLink && root.contains(childLink)) {
       event.preventDefault();
       browsingPages = false;
       const child = paramFromHref(childLink, 'child');
-      paint('projects', child, { focus: true, history: true });
+      paint(paramFromHref(childLink, 'page'), child, { focus: true, history: true });
       window.BasementPanel?.close(root);
     }
   });
