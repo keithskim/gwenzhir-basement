@@ -17,6 +17,7 @@
   --panel-width: 14.5rem;
   --panel-min-width: 9rem;
   --panel-max-width: 24rem;
+  --panel-used-width: clamp(var(--panel-min-width), var(--panel-width), var(--panel-max-width));
   --panel-drawer-at: var(--panel-drawer-at-left);
   --panel-drawer-width: min(20rem, 85cqw);
   --panel-resize-handle-size: 0.75rem;
@@ -65,6 +66,10 @@
   margin: 0 calc(var(--spacing-s) * -1);
   padding: var(--spacing-s);
   flex-shrink: 0;
+}
+
+.panel-title-row--top {
+  align-items: flex-start;
 }
 
 .panel--right > .panel-title-row,
@@ -267,8 +272,9 @@
   }
 }
 
-/* Docked collapse: width goes to the main pane. Drawer mode ignores this. */
-.panel.is-collapsed {
+/* Docked collapse: width goes to the main pane. Drawer mode ignores this.
+   A docked sidebar keeps its width and uses a negative start margin instead. */
+.panel.is-collapsed:not(.sidebar) {
   --panel-width: 0px;
   width: 0 !important;
   min-width: 0 !important;
@@ -280,6 +286,73 @@
   pointer-events: none;
 }
 
+/* Opt-in docked hide/show. Drawer hide stays on the later hide/show work. */
+.panel--collapsible > .panel-title-row .panel-close {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-self: flex-start;
+}
+
+.panel-host:has(> .panel--collapsible) > .panel-host-main {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  align-content: start;
+  column-gap: 0;
+  row-gap: var(--spacing-xs);
+}
+
+.panel-host:has(> .panel--collapsible) > .panel-host-main > .panel-toggle {
+  display: inline-flex;
+  grid-column: 1;
+  grid-row: 1;
+  box-sizing: border-box;
+  width: 0;
+  min-width: 0;
+  padding: 0;
+  border-width: 0;
+  margin-inline-end: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    width 0.24s ease-in-out,
+    padding 0.24s ease-in-out,
+    border-width 0.24s ease-in-out,
+    margin-inline-end 0.24s ease-in-out,
+    opacity 0.24s ease-in-out,
+    visibility 0s linear 0.24s;
+}
+
+.panel-host:has(> .panel--collapsible) > .panel-host-main > .panel-toggle ~ * {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.panel-host:has(> .panel--collapsible) > .panel-host-main > .panel-toggle ~ * ~ * {
+  grid-column: 1 / -1;
+  grid-row: auto;
+}
+
+.panel-host:has(> .panel--collapsible.is-collapsed) > .panel-host-main > .panel-toggle {
+  width: var(--btn-size);
+  padding: var(--btn-pad-block);
+  border-width: var(--hairline);
+  margin-inline-end: var(--spacing-s);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    width 0.24s ease-in-out,
+    padding 0.24s ease-in-out,
+    border-width 0.24s ease-in-out,
+    margin-inline-end 0.24s ease-in-out,
+    opacity 0.24s ease-in-out,
+    visibility 0s linear 0s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .panel--drawer,
   .panel--left.panel--drawer,
@@ -287,7 +360,9 @@
   .panel--right.panel--drawer,
   .panel--right.panel--drawer.is-open,
   .panel-backdrop,
-  .panel-resize-handle::after {
+  .panel-resize-handle::after,
+  .panel-host:has(> .panel--collapsible) > .panel-host-main > .panel-toggle,
+  .panel-host:has(> .panel--collapsible.is-collapsed) > .panel-host-main > .panel-toggle {
     transition: none;
   }
 }

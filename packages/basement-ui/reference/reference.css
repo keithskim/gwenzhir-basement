@@ -20,23 +20,23 @@
   border-radius: var(--border-radius-s);
 }
 
-/* ── Sidebar toggle (narrow viewport) ── */
-.sidebar-toggle {
+/* ── Reference app menu (narrow viewport) ── */
+.page > .sidebar-toggle {
   position: fixed;
   top: var(--page-padding-block);
   right: var(--column-gap);
   z-index: 5;
 }
 
-.sidebar-toggle .sidebar-toggle-icon--close {
+.page > .sidebar-toggle .sidebar-toggle-icon--close {
   display: none;
 }
 
-.page:has(#appSidebar.is-open) .sidebar-toggle .sidebar-toggle-icon--open {
+.page:has(#appSidebar.is-open) > .sidebar-toggle .sidebar-toggle-icon--open {
   display: none;
 }
 
-.page:has(#appSidebar.is-open) .sidebar-toggle .sidebar-toggle-icon--close {
+.page:has(#appSidebar.is-open) > .sidebar-toggle .sidebar-toggle-icon--close {
   display: inline-flex;
 }
 
@@ -2618,6 +2618,29 @@ html.is-dark .swatch-face--gray-extra-dark-a { border-color: var(--theme-border)
 }
 
 .sidebar-demo--items .sidebar {
+  min-height: 0;
+}
+
+#sidebar .pattern-stage--levels {
+  height: 22rem;
+  padding: 0;
+  overflow: hidden;
+}
+
+#sidebar .pattern-stage--levels .panel-host--demo {
+  height: 100%;
+  width: 100%;
+}
+
+#sidebar .pattern-stage--levels .panel-host-main {
+  flex: 1;
+  min-width: 0;
+  row-gap: var(--spacing-xs);
+  padding: var(--spacing-s);
+  background: var(--theme-bg);
+}
+
+#sidebar .pattern-stage--levels .sidebar-levels {
   min-height: 0;
 }
 

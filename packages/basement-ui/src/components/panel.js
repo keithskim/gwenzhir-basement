@@ -11,6 +11,9 @@
  *     <main>
  *       <button type="button" class="panel-toggle panel-toggle--left" data-panel-toggle="nav">…</button>
  *     </main>
+ *
+ * Add panel--collapsible to opt a docked panel into hide/show: panel-close
+ * collapses, data-panel-toggle expands. Drawer mode is unchanged.
  *     <aside id="detail" class="panel panel--right panel--drawer panel--resizable">…</aside>
  *     <div class="panel-backdrop" aria-hidden="true"></div>
  *   </div>
@@ -76,16 +79,26 @@
     return Math.max(min, Math.min(max, widthPx));
   }
 
+  function isDockedCollapsible(panel) {
+    return !!(
+      panel &&
+      panel.classList.contains('panel--collapsible') &&
+      !(panel.classList.contains('panel--drawer') && isDrawerWidth(panel))
+    );
+  }
+
   function syncToggleAria(panel) {
     var id = panel.id;
     if (!id) return;
-    var open = panel.classList.contains('is-open');
+    var expanded = isDockedCollapsible(panel)
+      ? !panel.classList.contains('is-collapsed')
+      : panel.classList.contains('is-open');
     document.querySelectorAll('[data-panel-toggle]').forEach(function (btn) {
       var target = btn.getAttribute('data-panel-toggle') || btn.getAttribute('aria-controls');
       if (!target) return;
       target = target.replace(/^#/, '');
       if (target !== id) return;
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
     });
   }
 
@@ -250,28 +263,90 @@
     syncHostOpen(hostFor(panel));
   }
 
-  function setCollapsed(panel, on) {
-    if (!panel) return;
-    if (panel.classList.contains('panel--drawer') && isDrawerWidth(panel)) return;
-    panel.classList.toggle('is-collapsed', !!on);
-    if (on) {
-      panel.setAttribute('inert', '');
-      var active = document.activeElement;
-      if (active && panel.contains(active)) {
-        var expandBtn = document.querySelector('[data-panel-expand="' + (panel.id || '') + '"]');
-        if (expandBtn) expandBtn.focus();
-        else if (typeof active.blur === 'function') active.blur();
-      }
-    } else {
-      panel.removeAttribute('inert');
+  function collapseControl(panel, attr) {
+    if (!panel || !panel.id) return null;
+    var id = panel.id;
+    return document.querySelector('[' + attr + '="' + id + '"]');
+  }
+
+  function expandControl(panel) {
+    var expand = collapseControl(panel, 'data-panel-expand');
+    if (expand) return expand;
+    if (!panel || !panel.id || !panel.classList.contains('panel--collapsible')) return null;
+    return document.querySelector('[data-panel-toggle="' + panel.id + '"]');
+  }
+
+  function hideControl(panel) {
+    if (!panel) return null;
+    var collapse =
+      collapseControl(panel, 'data-panel-collapse') || panel.querySelector('[data-panel-collapse]');
+    if (collapse) return collapse;
+    if (panel.classList.contains('panel--collapsible')) return panel.querySelector('.panel-close');
+    return null;
+  }
+
+  function focusControl(el) {
+    if (!el || typeof el.focus !== 'function') return;
+    try {
+      el.focus({ preventScroll: true });
+    } catch (err) {
+      el.focus();
     }
+  }
+
+  function syncCollapseAria(panel, collapsed) {
     document.querySelectorAll('[data-panel-collapse], [data-panel-expand]').forEach(function (btn) {
       var target = btn.getAttribute('data-panel-collapse') || btn.getAttribute('data-panel-expand') || '';
       target = target.replace(/^#/, '');
       if (panel.id && target !== panel.id) return;
       if (!panel.id && btn.getAttribute('data-panel-collapse') !== '' && btn.getAttribute('data-panel-expand') !== '') return;
-      btn.setAttribute('aria-expanded', on ? 'false' : 'true');
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
     });
+    if (panel.classList.contains('panel--collapsible')) {
+      var closeBtn = panel.querySelector('.panel-close');
+      if (closeBtn) closeBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      syncToggleAria(panel);
+    }
+    var expand = expandControl(panel);
+    if (!expand) return;
+    if (collapsed) {
+      expand.removeAttribute('inert');
+      expand.removeAttribute('aria-hidden');
+    } else {
+      expand.setAttribute('inert', '');
+      expand.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function applyCollapsed(panel, on) {
+    panel.classList.toggle('is-collapsed', !!on);
+    if (on) {
+      panel.setAttribute('inert', '');
+      panel.setAttribute('aria-hidden', 'true');
+    } else {
+      panel.removeAttribute('inert');
+      panel.removeAttribute('aria-hidden');
+    }
+    syncCollapseAria(panel, on);
+  }
+
+  function setCollapsed(panel, on) {
+    if (!panel) return;
+    if (panel.classList.contains('panel--drawer') && isDrawerWidth(panel)) return;
+    var want = !!on;
+    applyCollapsed(panel, want);
+    if (want) {
+      var active = document.activeElement;
+      var expand = expandControl(panel);
+      if (active && panel.contains(active)) {
+        if (expand) focusControl(expand);
+        else if (typeof active.blur === 'function') active.blur();
+      } else if (panel.classList.contains('sidebar')) {
+        focusControl(expand);
+      }
+    } else if (panel.classList.contains('sidebar')) {
+      focusControl(hideControl(panel));
+    }
   }
 
   function toggleCollapse(panel) {
@@ -505,11 +580,43 @@
     });
   }
 
+  function wireCollapsible(panel) {
+    if (!panel || !panel.classList.contains('panel--collapsible')) return;
+    var id = panel.id;
+
+    panel.querySelectorAll('.panel-close').forEach(function (btn) {
+      if (btn.__basementPanelClose) return;
+      btn.__basementPanelClose = true;
+      btn.addEventListener('click', function () {
+        if (isDockedCollapsible(panel)) setCollapsed(panel, true);
+        else close(panel);
+      });
+    });
+
+    if (!id) return;
+    document.querySelectorAll('[data-panel-toggle]').forEach(function (btn) {
+      var target = btn.getAttribute('data-panel-toggle') || btn.getAttribute('aria-controls') || '';
+      target = target.replace(/^#/, '');
+      if (target !== id) return;
+      if (!btn.getAttribute('aria-controls')) btn.setAttribute('aria-controls', id);
+      if (btn.__basementPanelToggle === id) return;
+      btn.__basementPanelToggle = id;
+      btn.addEventListener('click', function () {
+        var live = document.getElementById(id);
+        if (!live) return;
+        if (isDockedCollapsible(live)) setCollapsed(live, false);
+        else toggle(live);
+      });
+    });
+    syncToggleAria(panel);
+  }
+
   function wire(panel) {
     if (!panel) return;
     wireResize(panel);
     wireDrawer(panel);
     wireCollapse(panel);
+    wireCollapsible(panel);
     wireNavFade(panel);
   }
 
@@ -559,6 +666,9 @@
     scope.querySelectorAll('.panel').forEach(function (panel) {
       wire(panel);
       track(panel);
+      if (panel.classList.contains('sidebar')) {
+        syncCollapseAria(panel, panel.classList.contains('is-collapsed'));
+      }
     });
     document.querySelectorAll('[data-panel-expand]').forEach(function (btn) {
       if (btn.__basementPanelExpand) return;
