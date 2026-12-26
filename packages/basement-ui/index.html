@@ -9375,7 +9375,7 @@ console.log(label);</code></pre>
         <p class="type-paragraph">The second list uses the same column. Back returns to the full list without changing the page or its address. Hide stays in the title row; Show is a matching round caret before the page title. Hide and Show slide the list and the page together. The app owns the current page and child selection.</p>
         <div class="box pattern-stage pattern-stage--levels" style="width: 100%;">
           <div class="panel-host panel-host--demo" data-sidebar-demo>
-            <aside class="panel panel--left sidebar" id="sidebarLevelsDemo" data-sidebar-levels data-level="1" style="--panel-width: 14.5rem;">
+            <aside class="panel panel--left panel--collapsible sidebar" id="sidebarLevelsDemo" data-sidebar-levels data-level="1" style="--panel-width: 14.5rem;">
               <div class="panel-title-row panel-title-row--top">
                 <div class="sidebar-heading">
                   <div class="sidebar-heading-title">
@@ -9386,7 +9386,7 @@ console.log(label);</code></pre>
                     <span class="sidebar-item-label">Workspace</span>
                   </button>
                 </div>
-                <button type="button" class="btn btn--2xs btn--default btn--icon btn--round sidebar-toggle" data-panel-collapse="sidebarLevelsDemo" aria-label="Hide sidebar" aria-expanded="true">
+                <button type="button" class="btn btn--2xs btn--default btn--icon btn--round panel-close" aria-label="Hide sidebar" aria-expanded="true">
                   <i class="ph ph-caret-left" aria-hidden="true"></i>
                 </button>
               </div>
@@ -9439,12 +9439,10 @@ console.log(label);</code></pre>
               </div>
             </aside>
             <div class="panel-host-main">
-              <div class="sidebar-page-head">
-                <button type="button" class="btn btn--2xs btn--default btn--icon btn--round sidebar-toggle" data-panel-expand="sidebarLevelsDemo" aria-label="Show sidebar" aria-expanded="false" inert aria-hidden="true">
-                  <i class="ph ph-caret-right" aria-hidden="true"></i>
-                </button>
-                <h2 class="sheet-title" data-sidebar-document>Inbox</h2>
-              </div>
+              <button type="button" class="btn btn--2xs btn--default btn--icon btn--round panel-toggle panel-toggle--left" data-panel-toggle="sidebarLevelsDemo" aria-label="Show sidebar" aria-expanded="false" inert aria-hidden="true">
+                <i class="ph ph-caret-right" aria-hidden="true"></i>
+              </button>
+              <h2 class="sheet-title" data-sidebar-document>Inbox</h2>
               <p class="type-caption" data-sidebar-location style="margin: 0;">/sidebar?page=inbox</p>
             </div>
           </div>

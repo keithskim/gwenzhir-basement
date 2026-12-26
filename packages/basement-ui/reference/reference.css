@@ -2635,9 +2635,7 @@ html.is-dark .swatch-face--gray-extra-dark-a { border-color: var(--theme-border)
 #sidebar .pattern-stage--levels .panel-host-main {
   flex: 1;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-xs);
+  row-gap: var(--spacing-xs);
   padding: var(--spacing-s);
   background: var(--theme-bg);
 }

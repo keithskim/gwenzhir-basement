@@ -529,33 +529,6 @@ html.is-dark .sidebar-item--fixed[aria-expanded='true'] {
   margin-inline-start: auto;
 }
 
-/* Round caret: hide in the title row, show before the page title. */
-.sidebar-toggle {
-  flex: 0 0 auto;
-}
-
-.panel-title-row > .sidebar-toggle {
-  align-self: flex-start;
-}
-
-.sidebar-page-head {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-s);
-  min-width: 0;
-}
-
-.sidebar-page-head .sidebar-toggle {
-  display: inline-flex;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.panel-host:has(> .sidebar.is-collapsed) .sidebar-page-head > .sidebar-toggle {
-  visibility: visible;
-  pointer-events: auto;
-}
-
 .sidebar.is-collapsed {
   margin-inline-start: calc(-1 * var(--panel-used-width));
   pointer-events: none;
