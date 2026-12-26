@@ -86,9 +86,6 @@ for (const file of files) {
 if (failures.length) {
   console.error(`CSS check failed (${failures.length} problems in ${files.length} files):\n`);
   for (const failure of failures) console.error(`  ${failure}`);
-  if (failures.some(failure => failure.includes('typography/typography.css'))) {
-    console.error('\nKnown issue: packages/basement-ui/src/typography/typography.css has an extra `}` near line 73.');
-  }
   process.exit(1);
 }
 
