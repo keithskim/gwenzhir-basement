@@ -71,6 +71,7 @@
  */
 @media (max-width: 43.9375rem) {
   .page > .panel.sidebar.panel--drawer {
+    --panel-mode: drawer;
     grid-column: 1;
     position: fixed;
     top: 0;

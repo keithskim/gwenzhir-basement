@@ -1057,7 +1057,7 @@ navigateToSection(initialSection, { replace: true });
 
   function drawerMarkup() {
     return (
-      '<aside class="panel panel--left panel--drawer" id="lifecycleDrawer" style="--panel-width: 10rem; --panel-drawer-at: 80rem;">' +
+      '<aside class="panel panel--left panel--drawer" id="lifecycleDrawer" style="--panel-width: 10rem;">' +
         '<div class="panel-title-row">' +
           '<h2 class="sidebar-title">Drawer</h2>' +
           '<button type="button" class="btn btn--subtle btn--icon btn--xs panel-close" aria-label="Close panel"><i class="ph ph-x" aria-hidden="true"></i></button>' +
