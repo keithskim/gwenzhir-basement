@@ -224,6 +224,10 @@
   width: 100%;
 }
 
+.settings-item-control .segmented-select--stacked {
+  flex-direction: column;
+}
+
 .settings-item-control .segmented-select-option {
   flex: 1 1 auto;
   min-width: 0;
@@ -233,15 +237,6 @@
   width: 100%;
   min-height: calc(var(--settings-control-height) - 2 * var(--hairline));
   white-space: normal;
-}
-
-/* The choice wears the active outline of Tabs, so it reads beside bordered fields. */
-.settings-item-control .segmented-select-option:has(:checked) {
-  z-index: 1;
-}
-
-.settings-item-control .segmented-select-input:checked + .segmented-select-label {
-  box-shadow: 0 0 0 var(--hairline) var(--theme-fg);
 }
 
 .settings-item-control .segmented-select-input:focus-visible + .segmented-select-label {

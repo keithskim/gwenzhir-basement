@@ -189,13 +189,67 @@
   background: color-mix(in srgb, var(--theme-border) 24%, transparent);
 }
 
+/* Selected choice uses the same colors as a selected segmented tab. */
+.segmented-select-option:has(.segmented-select-input:checked) {
+  z-index: 1;
+}
+
 .segmented-select-input:checked + .segmented-select-label {
   color: var(--theme-fg);
-  background: var(--theme-bg-subtle);
-  box-shadow: none;
+  background: transparent;
+  box-shadow: 0 0 0 var(--hairline) var(--theme-fg);
 }
 
 .segmented-select-option:has(.segmented-select-input:disabled) {
   cursor: not-allowed;
   opacity: 0.5;
+}
+
+/* Vertical list. Labels start-align so a stacked choice reads as a list. */
+.segmented-select--stacked {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: max-content;
+  max-width: 100%;
+}
+
+.segmented-select--stacked .segmented-select-option,
+.segmented-select--stacked .segmented-select-label {
+  width: 100%;
+}
+
+.segmented-select--stacked .segmented-select-label {
+  justify-content: flex-start;
+  text-align: start;
+}
+
+.segmented-select--stacked .segmented-select-option:first-child .segmented-select-label {
+  border-start-start-radius: calc(var(--border-radius-s) - 0.0625rem);
+  border-start-end-radius: calc(var(--border-radius-s) - 0.0625rem);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.segmented-select--stacked .segmented-select-option:last-child .segmented-select-label {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  border-end-start-radius: calc(var(--border-radius-s) - 0.0625rem);
+  border-end-end-radius: calc(var(--border-radius-s) - 0.0625rem);
+}
+
+.segmented-select--stacked .segmented-select-option:only-child .segmented-select-label {
+  border-radius: calc(var(--border-radius-s) - 0.0625rem);
+}
+
+/* Icon sits beside the label, in a row and when stacked. */
+.segmented-select--icon .segmented-select-label {
+  flex-direction: row;
+  gap: 0.25rem;
+}
+
+.segmented-select--icon .segmented-select-label .ph,
+.segmented-select--icon .segmented-select-label .ph-fill {
+  font-size: 1rem;
+  line-height: 1;
 }

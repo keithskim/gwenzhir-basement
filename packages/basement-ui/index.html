@@ -4153,6 +4153,90 @@
               <span class="sample-meta-detail">For two to four short choices</span>
             </div>
           </div>
+          <div class="type-sample-item">
+            <div class="box sample-box sample-box--fit">
+              <fieldset class="segmented-select segmented-select--stacked" aria-label="Stacked view density">
+                <label class="segmented-select-option">
+                  <input class="segmented-select-input" type="radio" name="toggle-density-stacked" value="compact">
+                  <span class="segmented-select-label">Compact</span>
+                </label>
+                <label class="segmented-select-option">
+                  <input class="segmented-select-input" type="radio" name="toggle-density-stacked" value="comfortable" checked>
+                  <span class="segmented-select-label">Comfortable</span>
+                </label>
+                <label class="segmented-select-option">
+                  <input class="segmented-select-input" type="radio" name="toggle-density-stacked" value="spacious">
+                  <span class="segmented-select-label">Spacious</span>
+                </label>
+              </fieldset>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Stacked</span>
+              <span class="sample-meta-detail">Choices stack and labels start-align</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box sample-box--fit">
+              <fieldset class="segmented-select segmented-select--icon" aria-label="Icon view density">
+                <label class="segmented-select-option">
+                  <input class="segmented-select-input" type="radio" name="toggle-density-icon" value="compact">
+                  <span class="segmented-select-label">
+                    <i class="ph ph-list icon--m" aria-hidden="true"></i>
+                    Compact
+                  </span>
+                </label>
+                <label class="segmented-select-option">
+                  <input class="segmented-select-input" type="radio" name="toggle-density-icon" value="comfortable" checked>
+                  <span class="segmented-select-label">
+                    <i class="ph ph-rows icon--m" aria-hidden="true"></i>
+                    Comfortable
+                  </span>
+                </label>
+                <label class="segmented-select-option">
+                  <input class="segmented-select-input" type="radio" name="toggle-density-icon" value="spacious">
+                  <span class="segmented-select-label">
+                    <i class="ph ph-squares-four icon--m" aria-hidden="true"></i>
+                    Spacious
+                  </span>
+                </label>
+              </fieldset>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Icon</span>
+              <span class="sample-meta-detail">Icon beside the label</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box sample-box--fit">
+              <fieldset class="segmented-select segmented-select--stacked segmented-select--icon" aria-label="Stacked icon view density">
+                <label class="segmented-select-option">
+                  <input class="segmented-select-input" type="radio" name="toggle-density-stacked-icon" value="compact">
+                  <span class="segmented-select-label">
+                    <i class="ph ph-list icon--m" aria-hidden="true"></i>
+                    Compact
+                  </span>
+                </label>
+                <label class="segmented-select-option">
+                  <input class="segmented-select-input" type="radio" name="toggle-density-stacked-icon" value="comfortable" checked>
+                  <span class="segmented-select-label">
+                    <i class="ph ph-rows icon--m" aria-hidden="true"></i>
+                    Comfortable
+                  </span>
+                </label>
+                <label class="segmented-select-option">
+                  <input class="segmented-select-input" type="radio" name="toggle-density-stacked-icon" value="spacious">
+                  <span class="segmented-select-label">
+                    <i class="ph ph-squares-four icon--m" aria-hidden="true"></i>
+                    Spacious
+                  </span>
+                </label>
+              </fieldset>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Stacked icon</span>
+              <span class="sample-meta-detail">Icons stay beside left-aligned labels</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -4523,9 +4607,10 @@
 
       <div class="border-group">
         <h3 class="subsection-label">Radio</h3>
+        <p class="type-paragraph">Choose one option in a group. The default radio marks the choice with a dot. Use the check style when the selected option should show only a check.</p>
         <div class="type-sample-list type-sample-list--compact">
           <div class="type-sample-item">
-            <div class="box sample-box">
+            <div class="box sample-box sample-box--fit">
               <div class="component-stack">
                 <label class="control-row">
                   <input class="radio" type="radio" name="form-plan" value="free" checked>
@@ -4546,7 +4631,7 @@
             </div>
           </div>
           <div class="type-sample-item">
-            <div class="box sample-box">
+            <div class="box sample-box sample-box--fit">
               <label class="control-row">
                 <input class="radio" type="radio" name="form-disabled" disabled>
                 Disabled
@@ -4557,7 +4642,7 @@
             </div>
           </div>
           <div class="type-sample-item">
-            <div class="box sample-box">
+            <div class="box sample-box sample-box--fit">
               <label class="control-row">
                 <input class="radio" type="radio" name="form-shown" data-presentation-state="active">
                 Pressed
@@ -4565,6 +4650,51 @@
             </div>
             <div class="sample-meta">
               <span class="sample-meta-label">Shown</span>
+              <span class="sample-meta-detail">Pressed, before it is selected</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box sample-box--fit">
+              <form class="component-stack" id="form-check-plan">
+                <label class="control-row">
+                  <input class="radio radio--check" type="radio" name="form-check-plan" value="free" checked>
+                  Free
+                </label>
+                <label class="control-row">
+                  <input class="radio radio--check" type="radio" name="form-check-plan" value="pro">
+                  Pro
+                </label>
+                <label class="control-row">
+                  <input class="radio radio--check" type="radio" name="form-check-plan" value="team">
+                  Team
+                </label>
+              </form>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Check</span>
+              <span class="sample-meta-detail">The selected option shows a check</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box sample-box--fit">
+              <label class="control-row">
+                <input class="radio radio--check" type="radio" name="form-check-disabled" checked disabled>
+                Disabled
+              </label>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Check disabled</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box sample-box--fit">
+              <label class="control-row">
+                <input class="radio radio--check" type="radio" name="form-check-shown" data-presentation-state="active">
+                Pressed
+              </label>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Check shown</span>
               <span class="sample-meta-detail">Pressed, before it is selected</span>
             </div>
           </div>

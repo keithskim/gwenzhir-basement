@@ -89,8 +89,29 @@
   opacity: 1;
 }
 
+/* Check style — same radio behavior; only the selected item shows a check, with no circle. */
+.radio.radio--check,
+.radio.radio--check:checked,
+.radio.radio--check:is(:hover, [data-presentation-state="hover"], :active, [data-presentation-state="active"]):not(:disabled):not(:checked) {
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+.radio.radio--check::after {
+  inset: 0;
+  border-radius: 0;
+  background: var(--theme-fg);
+  -webkit-mask: url("../../vendor/solar/svg/check-bold.svg") center / contain no-repeat;
+  mask: url("../../vendor/solar/svg/check-bold.svg") center / contain no-repeat;
+}
+
+.control-row:has(> .radio--check:checked) {
+  color: var(--theme-fg);
+}
+
 .checkbox:is(:hover, [data-presentation-state="hover"], :active, [data-presentation-state="active"]):not(:disabled):not(:checked),
-.radio:is(:hover, [data-presentation-state="hover"], :active, [data-presentation-state="active"]):not(:disabled):not(:checked) {
+.radio:not(.radio--check):is(:hover, [data-presentation-state="hover"], :active, [data-presentation-state="active"]):not(:disabled):not(:checked) {
   border-color: var(--color-gray);
 }
 
