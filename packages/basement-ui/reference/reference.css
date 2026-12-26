@@ -1117,15 +1117,21 @@ html.is-dark .swatch-face--gray-extra-dark-a { border-color: var(--theme-border)
   color: var(--theme-fg);
 }
 
-.icon-face .ph {
+.icon-face .ph,
+.icon-face .ph-fill {
   line-height: 1;
 }
 
-.icon-face--s .ph { font-size: 0.75rem; }
-.icon-face--m .ph { font-size: 1rem; }
-.icon-face--l .ph { font-size: 1.25rem; }
-.icon-face--xl .ph { font-size: 1.5rem; }
-.icon-face--2xl .ph { font-size: 2.25rem; }
+.icon-face--s .ph,
+.icon-face--s .ph-fill { font-size: 0.75rem; }
+.icon-face--m .ph,
+.icon-face--m .ph-fill { font-size: 1rem; }
+.icon-face--l .ph,
+.icon-face--l .ph-fill { font-size: 1.25rem; }
+.icon-face--xl .ph,
+.icon-face--xl .ph-fill { font-size: 1.5rem; }
+.icon-face--2xl .ph,
+.icon-face--2xl .ph-fill { font-size: 2.25rem; }
 
 /* ── App Icon builder (reference) ── */
 .app-icon-builder {

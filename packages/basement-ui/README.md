@@ -7,14 +7,14 @@ CSS-first design system for Gwenzhir projects: tokens, typography, components, l
 - `src/tokens/` — Design tokens (colors, typography, measure, layout)
 - `src/base/` — Reset, base element styles, and the hairline divider
 - `src/typography/` — Heading, body, caption, mono, serif, emoji, link, and tabular-numeral styles
-- `src/icons/` — Phosphor icon size utilities
+- `src/icons/` — Icon size utilities for Solar Linear and Bold
 - `src/components/` — Reusable UI component styles and optional JS helpers
 - `src/patterns/` — Composition patterns (Page, Layout, App frame, Edge fade) built on tokens and components
 - `src/index.css` — Full library entry (imports all of the above)
 - `reference/` — Reference page chrome (sidebar, demos, dev toggles); not part of the published package
 - `index.html` — Live token and component reference
 - `vendor/source-han/` — Typeface loading CSS: Inter, Pretendard, Source Han Serif, Roboto Mono, Noto Emoji (OFL)
-- `vendor/phosphor/` — Phosphor Icons regular weight (MIT)
+- `vendor/solar/` — Solar Icons (Linear and Bold, CC BY 4.0)
 
 ## Usage
 
@@ -35,7 +35,7 @@ Link fonts, then the full library:
 
 ```html
 <link rel="stylesheet" href="path/to/basement-ui/vendor/source-han/fonts.css">
-<link rel="stylesheet" href="path/to/basement-ui/vendor/phosphor/regular/style.css">
+<link rel="stylesheet" href="path/to/basement-ui/vendor/solar/solar.css">
 <link rel="stylesheet" href="path/to/basement-ui/src/index.css">
 ```
 
@@ -145,7 +145,7 @@ function usePresentedSheet(open: boolean) {
 
 **Toast** — `.toast-host` + `.toast` (`role="status"`). A translucent Gray chip with white text, no border, and no shadow, in both themes. Pinned to the bottom center of the page, or of an overlay root. Inside `.chat` it stays in that room, above the composer or menu. The host does not block pointer events around the chip. `data-toast-duration` is milliseconds; `0` or omitting it leaves the toast up until the app closes it. `data-toast-close` may name a host id.
 
-**Mockup** — `.mockup--phone` (21rem × 45.5rem), `.mockup--tablet` (48rem × 64rem), `.mockup--desktop` (80rem × 45rem). `.mockup--landscape` swaps phone and tablet and insets the screen from the side borders; desktop stays a landscape window. Phone and tablet are a hairline frame with Radius L and no inner padding. In portrait the screen is flush with the frame; a full-width bar such as a chat header or `.mockup-keyboard` pads the edge it meets. Sideways, the screen stays inset from the side borders. Desktop uses Radius M and a 2rem title bar (`.mockup-bar` / `.mockup-title`). `.mockup-screen` is the slot; add `.overlay-root` so sheets, dialogs, and toasts stay on the screen. Content lays out at the logical size. `.mockup-stage` scales the frame down with `zoom` to fit a sized parent and never past 1:1. `--mockup-zoom` is that scale. `--hairline` is `max(1px, 1px / var(--mockup-zoom))` inside the frame, so a one-pixel line does not paint thinner than that. Grayscale and the sans base face; no device hardware. Control markers sit on the screen. `.control-marker--tap` is a translucent gray circle with no border that pulses in place. `.control-marker--drag` is the same circle: it fades in like the tap, then travels from the start to the end. Set `--x` and `--y` from 0 to 100 across and down the screen; a drag also sets `--x2` and `--y2`. `.mockup-status` is the phone status row: a time, then Phosphor signal and battery icons. `.mockup-keyboard` sits along the bottom of `.mockup-screen`: rows of unlabeled white keys with a Light Gray border and a wider bar, with no letters or icons. `.mockup-keyboard-body` clips the motion and `.mockup-keyboard-pad` is the white deck. The keyboard is open by default. Add `.is-closed` to slide it out; remove the class to slide it back in.
+**Mockup** — `.mockup--phone` (21rem × 45.5rem), `.mockup--tablet` (48rem × 64rem), `.mockup--desktop` (80rem × 45rem). `.mockup--landscape` swaps phone and tablet and insets the screen from the side borders; desktop stays a landscape window. Phone and tablet are a hairline frame with Radius L and no inner padding. In portrait the screen is flush with the frame; a full-width bar such as a chat header or `.mockup-keyboard` pads the edge it meets. Sideways, the screen stays inset from the side borders. Desktop uses Radius M and a 2rem title bar (`.mockup-bar` / `.mockup-title`). `.mockup-screen` is the slot; add `.overlay-root` so sheets, dialogs, and toasts stay on the screen. Content lays out at the logical size. `.mockup-stage` scales the frame down with `zoom` to fit a sized parent and never past 1:1. `--mockup-zoom` is that scale. `--hairline` is `max(1px, 1px / var(--mockup-zoom))` inside the frame, so a one-pixel line does not paint thinner than that. Grayscale and the sans base face; no device hardware. Control markers sit on the screen. `.control-marker--tap` is a translucent gray circle with no border that pulses in place. `.control-marker--drag` is the same circle: it fades in like the tap, then travels from the start to the end. Set `--x` and `--y` from 0 to 100 across and down the screen; a drag also sets `--x2` and `--y2`. `.mockup-status` is the phone status row: a time, then signal and battery icons. `.mockup-keyboard` sits along the bottom of `.mockup-screen`: rows of unlabeled white keys with a Light Gray border and a wider bar, with no letters or icons. `.mockup-keyboard-body` clips the motion and `.mockup-keyboard-pad` is the white deck. The keyboard is open by default. Add `.is-closed` to slide it out; remove the class to slide it back in.
 
 **App frame** — Composes left and right Panel around the sheet (`.app-frame`). Optional `.app-frame--nav` with `.app-frame-panes` puts a Nav bar above the panes so drawers stay under the bar. Drawers and resize come from Panel; backdrop is scoped to the pane host. In the right detail pane, wrap the title row and Tabs in `.panel-sticky` so the header under-fade sits below tab chrome (Tabs overflow is stack/dropdown, not horizontal scroll + fade). `.app-frame--shell` is a column shell. `.app-tab-bar` is a bottom bar that holds `.tabs` and one primary `.app-tab-bar-action` on one row, with padding for the home indicator. The action belongs in the bar; `.btn--float` stays available when a control really should float. The frame pads for safe areas (`--safe-area-*`) and, in a standalone or fullscreen display, `--safe-area-standalone-extra`. Use `viewport-fit=cover` so those insets are non-zero. The shell fills the screen; it does not paint a separate status strip. Footer remains a quiet page end and is not replaced by the tab bar.
 
@@ -177,7 +177,7 @@ function usePresentedSheet(open: boolean) {
 
 **Menu** — Compact action list (`.menu` / `.menu-item`), or organized variant `.menu--mega` with `.menu-grid--2` / `--3`, `.menu-section` headings, and items that can take a short description, icon, external mark, or an avatar and username (My menu). Open either from a Dropdown.
 
-**Nav bar** — Horizontal product chrome (`.navbar`): `.navbar-brand` (Phosphor mark + name), `.navbar-nav` items, optional Dropdown + Menu per item, and `.navbar-end` for icon-only search and notifications plus the account cluster. `.navbar--compact` tightens bar and item padding; its start inset matches a left Panel sidebar so brand and items line up.
+**Nav bar** — Horizontal product chrome (`.navbar`): `.navbar-brand` (Solar mark + name), `.navbar-nav` items, optional Dropdown + Menu per item, and `.navbar-end` for icon-only search and notifications plus the account cluster. `.navbar--compact` tightens bar and item padding; its start inset matches a left Panel sidebar so brand and items line up.
 
 **Footer** — Quiet page-end row (`.footer`): `.footer-copy` then `.footer-nav` links, sitting together. 2XS, secondary color. `.footer--border` adds a hairline on top; `.footer--between` puts copy on the start and links on the end. Links have no underline; they pick up the theme foreground on hover. CSS only. The tab bar is a separate shell control; Footer stays valid as a quiet page end.
 
@@ -201,7 +201,7 @@ function usePresentedSheet(open: boolean) {
 
 **Tabular numerals** — add `.tnum` on the base face for equal-width digits (amounts, ISO dates, counts). Prefer this over Mono for dense numeric UI.
 
-**Typefaces** — Base text is Inter over Pretendard at weight 500. Pretendard Hangul loads slightly larger (`size-adjust: 103%`) so it optically matches Inter Latin/numerals in mixed runs. Serif is Source Han Serif at 600 (`type-serif`), loaded slightly smaller than Sans (`size-adjust: 94%`). Mono is Roboto Mono over Pretendard (`type-mono`), slightly smaller (`size-adjust: 97%`) with letter spacing −0.01em. Emoji is Noto Emoji (`type-emoji`): monochrome and tintable with text color. `.type-emoji` sets `font-variant-emoji: text`; avoid `U+FE0F` in content (use `U+FE0E` or bare codepoints) or browsers will prefer system color emoji. Noto Emoji is also listed after each family so emoji codepoints resolve there via unicode-range subsets. Load `vendor/source-han/fonts.css` in every project so the faces resolve; it declares faces with absolute CDN URLs and `font-display: block` (no nested `@import`, no fallback flash). Preload Inter and Pretendard WOFF2s in `<head>` when possible. Phosphor regular weight is vendored as WOFF2 at `vendor/phosphor/regular/`.
+**Typefaces** — Base text is Inter over Pretendard at weight 500. Pretendard Hangul loads slightly larger (`size-adjust: 103%`) so it optically matches Inter Latin/numerals in mixed runs. Serif is Source Han Serif at 600 (`type-serif`), loaded slightly smaller than Sans (`size-adjust: 94%`). Mono is Roboto Mono over Pretendard (`type-mono`), slightly smaller (`size-adjust: 97%`) with letter spacing −0.01em. Emoji is Noto Emoji (`type-emoji`): monochrome and tintable with text color. `.type-emoji` sets `font-variant-emoji: text`; avoid `U+FE0F` in content (use `U+FE0E` or bare codepoints) or browsers will prefer system color emoji. Noto Emoji is also listed after each family so emoji codepoints resolve there via unicode-range subsets. Load `vendor/source-han/fonts.css` in every project so the faces resolve; it declares faces with absolute CDN URLs and `font-display: block` (no nested `@import`, no fallback flash). Preload Inter and Pretendard WOFF2s in `<head>` when possible. Icons are Solar Linear (default) and Bold (`ph-fill`), vendored at `vendor/solar/`. Existing `ph` / `ph-*` class names still work. The CSS covers the catalog and in-repo names in `scripts/icon-map.json`, not the previous full Phosphor font. Linear stroke-width is 1.8 on a 24×24 canvas. Regenerate with `npm run generate:icons`.
 
 ### Palette audit
 
@@ -226,4 +226,4 @@ The default look is grayscale and sans-serif. Importing the library sets the pag
 
 ## License
 
-ISC for Basement UI. Typefaces are SIL OFL 1.1 (Inter, Pretendard, Source Han Serif, Roboto Mono, Noto Emoji); see `vendor/source-han/NOTICE`. [Phosphor Icons](https://phosphoricons.com/) are MIT; see `vendor/phosphor/NOTICE`.
+ISC for Basement UI. Typefaces are SIL OFL 1.1 (Inter, Pretendard, Source Han Serif, Roboto Mono, Noto Emoji); see `vendor/source-han/NOTICE`. [Solar Icons](https://github.com/480-Design/Solar-Icon-Set) by 480 Design are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see `vendor/solar/NOTICE`. Linear icons use stroke-width 1.8 in place of the original 1.5.

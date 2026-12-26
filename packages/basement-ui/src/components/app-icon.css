@@ -30,7 +30,8 @@
   box-shadow: inset 0 0 0 var(--hairline) var(--color-light-gray);
 }
 
-.app-icon .ph {
+.app-icon .ph,
+.app-icon .ph-fill {
   font-size: 0.55em;
   line-height: 1;
   color: inherit;

@@ -20,6 +20,7 @@
     "./patterns": "./src/patterns/index.css",
     "./typography": "./src/typography/typography.css",
     "./fonts": "./vendor/source-han/fonts.css",
+    "./icons": "./vendor/solar/solar.css",
     "./keyboard": "./src/components/keyboard.css"
   },
   "files": [
@@ -33,7 +34,8 @@
     "reference": "open index.html",
     "audit:colors": "node scripts/audit-palette.mjs",
     "audit:colors:fix": "node scripts/audit-palette.mjs --fix",
-    "generate:alpha": "node scripts/generate-alpha-colors.mjs --write"
+    "generate:alpha": "node scripts/generate-alpha-colors.mjs --write",
+    "generate:icons": "node scripts/generate-icons.mjs"
   },
   "keywords": [
     "css",
@@ -42,6 +44,7 @@
     "ui"
   ],
   "devDependencies": {
+    "@iconify-json/solar": "1.2.18",
     "apca-w3": "^0.1.9",
     "culori": "^4.0.2"
   }

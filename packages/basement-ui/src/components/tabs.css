@@ -245,7 +245,8 @@
   line-height: 1;
 }
 
-.tabs--icon .tab i.ph {
+.tabs--icon .tab .ph,
+.tabs--icon .tab .ph-fill {
   font-size: 1rem;
   line-height: 1;
 }

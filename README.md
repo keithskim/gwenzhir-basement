@@ -26,7 +26,7 @@ A few rules already in the library: translucent tokens fill areas that sit over 
 
 | Path | What it is |
 |---|---|
-| [`packages/basement-ui`](packages/basement-ui) | Tokens, base styles, typography, icon utilities, components, patterns, optional scripts, vendored fonts and Phosphor icons, and the live reference |
+| [`packages/basement-ui`](packages/basement-ui) | Tokens, base styles, typography, icon utilities, components, patterns, optional scripts, vendored fonts and Solar icons, and the live reference |
 
 The live reference is `packages/basement-ui/index.html`. It covers foundation (colors, typography, measure, layout, icons, graphics), controls, navigation, overlays, feedback, chat chrome, visualization, and patterns such as Page, Layout, App frame, Mockup, Edge fade, Float, and Keyboard. Component markup, subset exports, and script load order are in the [package README](packages/basement-ui/README.md).
 
@@ -70,14 +70,14 @@ Open http://localhost:5173 for the token and component reference. `npm install` 
 
 ```html
 <link rel="stylesheet" href="path/to/basement-ui/vendor/source-han/fonts.css">
-<link rel="stylesheet" href="path/to/basement-ui/vendor/phosphor/regular/style.css">
+<link rel="stylesheet" href="path/to/basement-ui/vendor/solar/solar.css">
 <link rel="stylesheet" href="path/to/basement-ui/src/index.css">
 ```
 
-Consume the files from this repository. Subset exports (`tokens`, `components`, `patterns`, `typography`, `fonts`, `keyboard`) and optional scripts are documented in the [package README](packages/basement-ui/README.md). Load `theme.js` early in `<head>` when the app uses the theme helper.
+Consume the files from this repository. Subset exports (`tokens`, `components`, `patterns`, `typography`, `fonts`, `icons`, `keyboard`) and optional scripts are documented in the [package README](packages/basement-ui/README.md). Load `theme.js` early in `<head>` when the app uses the theme helper.
 
 Base type is Inter over Pretendard at weight 500; Serif is Source Han Serif (slightly smaller than Sans); Mono is Roboto Mono over Pretendard; Emoji is Noto Emoji. All load from `vendor/source-han/fonts.css`.
 
 ## License
 
-ISC. Typefaces are SIL OFL 1.1 (Inter, Pretendard, Source Han Serif, Roboto Mono, Noto Emoji). Icons are [Phosphor](https://phosphoricons.com/) (MIT), vendored under `packages/basement-ui/vendor/phosphor/`.
+ISC. Typefaces are SIL OFL 1.1 (Inter, Pretendard, Source Han Serif, Roboto Mono, Noto Emoji). Icons are [Solar](https://github.com/480-Design/Solar-Icon-Set) by 480 Design ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), vendored under `packages/basement-ui/vendor/solar/`.

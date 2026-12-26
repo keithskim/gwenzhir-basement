@@ -139,7 +139,8 @@ html.is-dark .btn--ghost:is(:hover, [data-presentation-state="hover"], :active, 
   border-radius: 9999px;
 }
 
-.btn .ph {
+.btn .ph,
+.btn .ph-fill {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
