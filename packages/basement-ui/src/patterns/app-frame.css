@@ -1,4 +1,4 @@
-/* Fixed-height multi-pane app frame: left panel | sheet | optional right panel.
+/* Fixed-height multi-pane app frame: Sidebar | sheet | optional right Panel.
    Optional .app-frame--nav stacks a Nav bar above .app-frame-panes so drawers stay under the bar.
    Pane chrome (border, drawer, resize) comes from Panel; this file owns sheet layout. */
 
@@ -123,10 +123,6 @@
 .sheet-bar .text-input {
   width: 12rem;
   max-width: 100%;
-}
-
-.app-frame .panel--left .sidebar-nav--flush {
-  margin-top: 0;
 }
 
 /* Top Nav bar + panes (left Panel, sheet, optional right Panel) */

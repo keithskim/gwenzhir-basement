@@ -320,7 +320,7 @@
   margin-inline-end: var(--panel-toggle-space);
   transition:
     margin-inline var(--motion-slide) var(--motion-slide-ease),
-    opacity calc(var(--motion-slide) / 2) ease-in calc(var(--motion-slide) / 2),
+    opacity calc(var(--motion-slide) / 3) ease-in calc(var(--motion-slide) * 2 / 3),
     background-color var(--motion-fast) ease,
     border-color var(--motion-fast) ease,
     visibility 0s;
@@ -333,7 +333,7 @@
   pointer-events: none;
   transition:
     margin-inline var(--motion-slide) var(--motion-slide-ease),
-    opacity calc(var(--motion-slide) / 2) ease-out,
+    opacity calc(var(--motion-slide) / 3) ease-out,
     visibility 0s linear var(--motion-slide);
 }
 
