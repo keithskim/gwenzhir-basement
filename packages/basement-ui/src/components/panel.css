@@ -17,6 +17,7 @@
   --panel-width: 14.5rem;
   --panel-min-width: 9rem;
   --panel-max-width: 24rem;
+  --panel-used-width: clamp(var(--panel-min-width), var(--panel-width), var(--panel-max-width));
   --panel-drawer-at: var(--panel-drawer-at-left);
   --panel-drawer-width: min(20rem, 85cqw);
   --panel-resize-handle-size: 0.75rem;
@@ -271,8 +272,9 @@
   }
 }
 
-/* Docked collapse: width goes to the main pane. Drawer mode ignores this. */
-.panel.is-collapsed {
+/* Docked collapse: width goes to the main pane. Drawer mode ignores this.
+   A docked sidebar keeps its width and uses a negative start margin instead. */
+.panel.is-collapsed:not(.sidebar) {
   --panel-width: 0px;
   width: 0 !important;
   min-width: 0 !important;

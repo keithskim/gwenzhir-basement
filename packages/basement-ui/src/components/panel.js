@@ -250,28 +250,69 @@
     syncHostOpen(hostFor(panel));
   }
 
-  function setCollapsed(panel, on) {
-    if (!panel) return;
-    if (panel.classList.contains('panel--drawer') && isDrawerWidth(panel)) return;
-    panel.classList.toggle('is-collapsed', !!on);
-    if (on) {
-      panel.setAttribute('inert', '');
-      var active = document.activeElement;
-      if (active && panel.contains(active)) {
-        var expandBtn = document.querySelector('[data-panel-expand="' + (panel.id || '') + '"]');
-        if (expandBtn) expandBtn.focus();
-        else if (typeof active.blur === 'function') active.blur();
-      }
-    } else {
-      panel.removeAttribute('inert');
+  function collapseControl(panel, attr) {
+    if (!panel || !panel.id) return null;
+    var id = panel.id;
+    return document.querySelector('[' + attr + '="' + id + '"]');
+  }
+
+  function focusControl(el) {
+    if (!el || typeof el.focus !== 'function') return;
+    try {
+      el.focus({ preventScroll: true });
+    } catch (err) {
+      el.focus();
     }
+  }
+
+  function syncCollapseAria(panel, collapsed) {
     document.querySelectorAll('[data-panel-collapse], [data-panel-expand]').forEach(function (btn) {
       var target = btn.getAttribute('data-panel-collapse') || btn.getAttribute('data-panel-expand') || '';
       target = target.replace(/^#/, '');
       if (panel.id && target !== panel.id) return;
       if (!panel.id && btn.getAttribute('data-panel-collapse') !== '' && btn.getAttribute('data-panel-expand') !== '') return;
-      btn.setAttribute('aria-expanded', on ? 'false' : 'true');
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
     });
+    var expand = collapseControl(panel, 'data-panel-expand');
+    if (!expand) return;
+    if (collapsed) {
+      expand.removeAttribute('inert');
+      expand.removeAttribute('aria-hidden');
+    } else {
+      expand.setAttribute('inert', '');
+      expand.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function applyCollapsed(panel, on) {
+    panel.classList.toggle('is-collapsed', !!on);
+    if (on) {
+      panel.setAttribute('inert', '');
+      panel.setAttribute('aria-hidden', 'true');
+    } else {
+      panel.removeAttribute('inert');
+      panel.removeAttribute('aria-hidden');
+    }
+    syncCollapseAria(panel, on);
+  }
+
+  function setCollapsed(panel, on) {
+    if (!panel) return;
+    if (panel.classList.contains('panel--drawer') && isDrawerWidth(panel)) return;
+    var want = !!on;
+    applyCollapsed(panel, want);
+    if (want) {
+      var active = document.activeElement;
+      var expand = collapseControl(panel, 'data-panel-expand');
+      if (active && panel.contains(active)) {
+        if (expand) focusControl(expand);
+        else if (typeof active.blur === 'function') active.blur();
+      } else if (panel.classList.contains('sidebar')) {
+        focusControl(expand);
+      }
+    } else if (panel.classList.contains('sidebar')) {
+      focusControl(collapseControl(panel, 'data-panel-collapse') || panel.querySelector('[data-panel-collapse]'));
+    }
   }
 
   function toggleCollapse(panel) {
@@ -559,6 +600,9 @@
     scope.querySelectorAll('.panel').forEach(function (panel) {
       wire(panel);
       track(panel);
+      if (panel.classList.contains('sidebar')) {
+        syncCollapseAria(panel, panel.classList.contains('is-collapsed'));
+      }
     });
     document.querySelectorAll('[data-panel-expand]').forEach(function (btn) {
       if (btn.__basementPanelExpand) return;

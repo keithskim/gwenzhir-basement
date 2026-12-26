@@ -18,6 +18,7 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
+  transition: margin-inline-start 0.24s ease-in-out;
 }
 
 .sidebar:has(> .sidebar-item--fixed),
@@ -545,11 +546,21 @@ html.is-dark .sidebar-item--fixed[aria-expanded='true'] {
 }
 
 .sidebar-page-head .sidebar-toggle {
-  display: none;
+  display: inline-flex;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .panel-host:has(> .sidebar.is-collapsed) .sidebar-page-head > .sidebar-toggle {
-  display: inline-flex;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.sidebar.is-collapsed {
+  margin-inline-start: calc(-1 * var(--panel-used-width));
+  pointer-events: none;
+  visibility: hidden;
+  transition: margin-inline-start 0.24s ease-in-out, visibility 0s linear 0.24s;
 }
 
 .sidebar[data-level='2'] > .sidebar-footer {
@@ -557,6 +568,8 @@ html.is-dark .sidebar-item--fixed[aria-expanded='true'] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar.is-collapsed,
   .sidebar-track,
   .sidebar-heading > * {
     transition: none;

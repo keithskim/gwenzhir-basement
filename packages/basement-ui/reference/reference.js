@@ -950,7 +950,6 @@ navigateToSection(initialSection, { replace: true });
         : levelsPath(page, child);
     }
     if (window.BasementSidebarLevels) {
-      if (focus) root.__basementSidebarLevelsMoving = true;
       window.BasementSidebarLevels.setLevel(root, level, { focus });
     }
   }

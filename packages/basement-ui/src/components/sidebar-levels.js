@@ -32,7 +32,9 @@
 
   function focusActive(list) {
     if (!list) return;
-    var item = list.querySelector('.sidebar-item.is-active, .sidebar-item[aria-current="page"]');
+    var item =
+      list.querySelector('.sidebar-item.is-active, .sidebar-item[aria-current="page"]') ||
+      list.querySelector('a.sidebar-item, button.sidebar-item');
     if (!item || typeof item.focus !== 'function') return;
     try {
       item.focus({ preventScroll: true });
@@ -65,8 +67,6 @@
     if (track) track.setAttribute('data-level', String(level));
     applyInert(root, level);
     if (!focus) return;
-    if (!root.__basementSidebarLevelsMoving) return;
-    root.__basementSidebarLevelsMoving = false;
     focusActive(
       root.querySelector(level === 2 ? '[data-sidebar-levels-children]' : '[data-sidebar-levels-root]'),
     );
@@ -86,7 +86,6 @@
       var back = event.target.closest('[data-sidebar-levels-back]');
       if (!back || !root.contains(back)) return;
       event.preventDefault();
-      root.__basementSidebarLevelsMoving = true;
       setLevel(root, 1);
       root.dispatchEvent(
         new CustomEvent('basement:sidebar-levels', {
