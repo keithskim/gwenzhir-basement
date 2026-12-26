@@ -1,7 +1,6 @@
 /* Avatar — portrait, initials, or a fallback icon. Circle by default. */
 
 .avatar {
-  --avatar-status-size: 0.375rem;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -12,7 +11,7 @@
   border-radius: 50%;
   background: var(--theme-bg-subtle);
   border: var(--hairline) solid var(--theme-border);
-  overflow: visible;
+  overflow: hidden;
   flex-shrink: 0;
   color: var(--theme-fg-secondary);
   vertical-align: middle;
@@ -54,33 +53,7 @@
   color: inherit;
 }
 
-.avatar-status {
-  position: absolute;
-  inset-inline-end: 0;
-  inset-block-end: 0;
-  width: var(--avatar-status-size);
-  height: var(--avatar-status-size);
-  border-radius: 50%;
-  background: var(--theme-fg-secondary);
-  box-shadow: 0 0 0 var(--hairline) var(--theme-bg);
-  transform: translate(20%, 20%);
-  pointer-events: none;
-}
-
-.avatar-status--affirm {
-  background: var(--color-green);
-}
-
-.avatar-status--warn {
-  background: var(--color-yellow);
-}
-
-.avatar-status--destructive {
-  background: var(--color-red);
-}
-
 .avatar--2xs {
-  --avatar-status-size: 0.3125rem;
   width: 0.75rem;
   height: 0.75rem;
 }
@@ -99,7 +72,6 @@
 }
 
 .avatar--xs {
-  --avatar-status-size: 0.375rem;
   width: var(--size-xs);
   height: var(--size-xs);
 }
@@ -114,7 +86,6 @@
 }
 
 .avatar--s {
-  --avatar-status-size: 0.4375rem;
   width: 1.25rem;
   height: 1.25rem;
 }
@@ -134,7 +105,6 @@
 }
 
 .avatar--m {
-  --avatar-status-size: 0.5rem;
   width: 1.5rem;
   height: 1.5rem;
 }
@@ -153,7 +123,6 @@
 }
 
 .avatar--l {
-  --avatar-status-size: 0.625rem;
   width: 2rem;
   height: 2rem;
 }
@@ -177,7 +146,6 @@
 }
 
 .avatar--xl {
-  --avatar-status-size: 0.75rem;
   width: 3rem;
   height: 3rem;
 }
@@ -192,7 +160,6 @@
 }
 
 .avatar--2xl {
-  --avatar-status-size: 1rem;
   width: var(--size-m);
   height: var(--size-m);
 }
