@@ -90,10 +90,49 @@
   );
 }
 
-/* The label and the control line up at the top of the row, with or without a description. */
+/* A single line sits in the middle of a one-row control, so the space above
+   and below the line matches. A label taller than that control, including a
+   wrapped label or a description, starts at the top. */
 .settings-item-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   flex: 9999 1 7rem;
   min-width: 0;
+  min-height: var(--settings-control-height);
+}
+
+.settings-item:has(
+  .textarea,
+  .settings-item-error:not([hidden]),
+  .segmented-select--stacked,
+  .slider--labels
+) > .settings-item-copy,
+.settings-item--tall > .settings-item-copy {
+  justify-content: flex-start;
+}
+
+/* Short controls sit in the middle of the same band. */
+.settings-item:not(
+  :has(.field-hint),
+  :has(.textarea),
+  :has(.settings-item-error:not([hidden])),
+  :has(.segmented-select--stacked),
+  :has(.slider--labels),
+  .settings-item--tall
+) > .settings-item-control :is(.toggle-switch, .slider, .settings-item-value) {
+  margin-block: calc((var(--settings-control-height) - 1.25rem) / 2);
+}
+
+.settings-item:not(
+  :has(.field-hint),
+  :has(.textarea),
+  :has(.settings-item-error:not([hidden])),
+  :has(.segmented-select--stacked),
+  :has(.slider--labels),
+  .settings-item--tall
+) > .settings-item-control :is(.switch, .checkbox, .toggle-checkbox) {
+  margin-block: calc((var(--settings-control-height) - var(--size-xs)) / 2);
 }
 
 .settings-item-copy .field-label {
