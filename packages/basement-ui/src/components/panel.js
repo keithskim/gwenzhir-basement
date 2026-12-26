@@ -19,10 +19,9 @@
  *   </div>
  *
  * Add panel--drawer-full for a host-covering drawer (default is a defined slide-in width).
+ * CSS decides docked or drawer and sets --panel-mode on the panel; this file reads it.
  */
 (function () {
-  var DRAWER_FALLBACK_PX = 600;
-
   function hostFor(panel) {
     return (
       panel.closest('.panel-host, .app-frame') ||
@@ -35,24 +34,18 @@
     return panel.classList.contains('panel--right');
   }
 
-  function drawerBreakpointPx(panel) {
-    var raw = getComputedStyle(panel).getPropertyValue('--panel-drawer-at').trim();
-    if (!raw) {
-      raw = getComputedStyle(hostFor(panel))
-        .getPropertyValue(isRight(panel) ? '--panel-drawer-at-right' : '--panel-drawer-at-left')
-        .trim();
-    }
-    if (!raw) return isRight(panel) ? 900 : DRAWER_FALLBACK_PX;
-    if (raw.endsWith('rem')) {
-      var root = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-      return parseFloat(raw) * root;
-    }
-    var num = parseFloat(raw);
-    return Number.isNaN(num) ? (isRight(panel) ? 900 : DRAWER_FALLBACK_PX) : num;
+  /* The breakpoints live in CSS. They set --panel-mode, so the script and the layout agree. */
+  function isDrawer(panel) {
+    return (
+      panel.classList.contains('panel--drawer') &&
+      getComputedStyle(panel).getPropertyValue('--panel-mode').trim() === 'drawer'
+    );
   }
 
-  function isDrawerWidth(panel) {
-    return hostFor(panel).getBoundingClientRect().width <= drawerBreakpointPx(panel) + 0.5;
+  function isHidden(panel) {
+    return isDrawer(panel)
+      ? !panel.classList.contains('is-open')
+      : panel.classList.contains('is-collapsed');
   }
 
   function parseCssLength(value, percentBase) {
@@ -83,7 +76,7 @@
     return !!(
       panel &&
       panel.classList.contains('panel--collapsible') &&
-      !(panel.classList.contains('panel--drawer') && isDrawerWidth(panel))
+      !isDrawer(panel)
     );
   }
 
@@ -116,7 +109,7 @@
       el.setAttribute('data-basement-overlay-inert', '');
     } else if (el.hasAttribute('data-basement-overlay-inert')) {
       el.removeAttribute('data-basement-overlay-inert');
-      if (!(el.classList.contains('panel--drawer') && isDrawerClosed(el))) {
+      if (!(el.classList.contains('panel') && isHidden(el))) {
         el.removeAttribute('inert');
       }
     }
@@ -163,7 +156,7 @@
     if (!host) return;
     clearOverlayInert(host);
     var openPanels = panelsForHost(host).filter(function (panel) {
-      return panel.classList.contains('is-open') && isDrawerWidth(panel);
+      return panel.classList.contains('is-open') && isDrawer(panel);
     });
     if (!openPanels.length) return;
     var keepers = overlayKeepers(host, openPanels);
@@ -210,17 +203,9 @@
     return found;
   }
 
-  function isDrawerClosed(panel) {
-    return (
-      panel.classList.contains('panel--drawer') &&
-      isDrawerWidth(panel) &&
-      !panel.classList.contains('is-open')
-    );
-  }
-
-  function syncDrawerInert(panel) {
-    if (!panel || !panel.classList.contains('panel--drawer')) return;
-    if (isDrawerClosed(panel)) {
+  function syncInert(panel) {
+    if (!panel) return;
+    if (isHidden(panel)) {
       panel.setAttribute('inert', '');
       panel.setAttribute('aria-hidden', 'true');
     } else {
@@ -243,7 +228,7 @@
   function open(panel) {
     if (!panel) return;
     panel.classList.add('is-open');
-    syncDrawerInert(panel);
+    syncInert(panel);
     syncToggleAria(panel);
     syncHostOpen(hostFor(panel));
   }
@@ -251,14 +236,13 @@
   function close(panel) {
     if (!panel) return;
     if (
-      panel.classList.contains('panel--drawer') &&
       panel.classList.contains('is-open') &&
-      isDrawerWidth(panel)
+      isDrawer(panel)
     ) {
       restoreFocusIfInside(panel);
     }
     panel.classList.remove('is-open');
-    syncDrawerInert(panel);
+    syncInert(panel);
     syncToggleAria(panel);
     syncHostOpen(hostFor(panel));
   }
@@ -320,19 +304,13 @@
 
   function applyCollapsed(panel, on) {
     panel.classList.toggle('is-collapsed', !!on);
-    if (on) {
-      panel.setAttribute('inert', '');
-      panel.setAttribute('aria-hidden', 'true');
-    } else {
-      panel.removeAttribute('inert');
-      panel.removeAttribute('aria-hidden');
-    }
+    syncInert(panel);
     syncCollapseAria(panel, on);
   }
 
   function setCollapsed(panel, on) {
     if (!panel) return;
-    if (panel.classList.contains('panel--drawer') && isDrawerWidth(panel)) return;
+    if (isDrawer(panel)) return;
     var want = !!on;
     applyCollapsed(panel, want);
     if (want) {
@@ -378,7 +356,8 @@
 
   function setPanelWidth(panel, handle, widthPx) {
     var next = clampPanelWidth(panel, widthPx);
-    panel.style.width = next + 'px';
+    panel.style.width = '';
+    panel.style.setProperty('--panel-width', next + 'px');
     if (!isRight(panel)) {
       var frame = panel.closest('.app-frame--nav');
       if (frame) frame.style.setProperty('--panel-width', next + 'px');
@@ -398,7 +377,7 @@
   }
 
   function canResize(panel) {
-    return !(panel.classList.contains('panel--drawer') && isDrawerWidth(panel));
+    return !isDrawer(panel);
   }
 
   function ensureResizeHandle(panel) {
@@ -463,6 +442,24 @@
     });
   }
 
+  /* Crossing the breakpoint swaps one resting pose for another. Skip the slide between them. */
+  function settleMode(panel) {
+    var mode = isDrawer(panel) ? 'drawer' : 'docked';
+    var changed = panel.__basementPanelMode && panel.__basementPanelMode !== mode;
+    panel.__basementPanelMode = mode;
+    if (!changed) return;
+    var backdrop = hostFor(panel).querySelector(':scope > .panel-backdrop');
+    var parts = backdrop ? [panel, backdrop] : [panel];
+    parts.forEach(function (el) {
+      el.classList.add('is-panel-instant');
+    });
+    requestAnimationFrame(function () {
+      parts.forEach(function (el) {
+        el.classList.remove('is-panel-instant');
+      });
+    });
+  }
+
   function wireDrawer(panel) {
     if (!panel || !panel.classList.contains('panel--drawer') || panel.__basementPanelDrawer) {
       return;
@@ -472,11 +469,12 @@
     var id = panel.id;
 
     function syncWide() {
+      settleMode(panel);
       var active = document.activeElement;
       var focusInside = !!(active && panel.contains(active));
-      if (!isDrawerWidth(panel)) {
+      if (!isDrawer(panel)) {
         panel.classList.remove('is-open');
-        syncDrawerInert(panel);
+        syncInert(panel);
         syncToggleAria(panel);
         syncHostOpen(hostFor(panel));
         if (focusInside && active && typeof active.focus === 'function') {
@@ -488,7 +486,7 @@
         }
       } else {
         if (focusInside) panel.classList.add('is-open');
-        syncDrawerInert(panel);
+        syncInert(panel);
         syncToggleAria(panel);
         syncHostOpen(hostFor(panel));
         if (focusInside && active && typeof active.focus === 'function' && panel.classList.contains('is-open')) {

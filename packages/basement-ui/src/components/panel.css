@@ -1,8 +1,6 @@
 /* Side panel chrome — left or right; optional drawer + resize. */
 
 .panel-host {
-  --panel-drawer-at-left: 37.5rem; /* 600px */
-  --panel-drawer-at-right: 56.25rem; /* 900px */
   position: relative;
   display: flex;
   min-width: 0;
@@ -18,7 +16,8 @@
   --panel-min-width: 9rem;
   --panel-max-width: 24rem;
   --panel-used-width: clamp(var(--panel-min-width), var(--panel-width), var(--panel-max-width));
-  --panel-drawer-at: var(--panel-drawer-at-left);
+  /* docked or drawer. The breakpoints below set it and panel.js reads it. */
+  --panel-mode: docked;
   --panel-drawer-width: min(20rem, 85cqw);
   --panel-resize-handle-size: 0.75rem;
   box-sizing: border-box;
@@ -31,12 +30,12 @@
   min-height: 0;
   background: var(--theme-surface);
   overflow: hidden;
+  transition: margin-inline var(--motion-slide) var(--motion-slide-ease), visibility 0s;
 }
 
 .panel--left {
   border-inline-end: var(--hairline) solid var(--theme-border);
   padding: 0 var(--spacing-s) var(--spacing-s);
-  --panel-drawer-at: var(--panel-drawer-at-left);
   --panel-drawer-width: min(20rem, 85cqw);
 }
 
@@ -44,7 +43,6 @@
   --panel-width: 40%;
   --panel-min-width: 22rem;
   --panel-max-width: 66%;
-  --panel-drawer-at: var(--panel-drawer-at-right);
   --panel-drawer-width: min(26rem, 88cqw);
   background: var(--theme-bg);
   border-inline-start: var(--hairline) solid var(--theme-border);
@@ -194,9 +192,26 @@
   pointer-events: auto;
 }
 
+/* Docked hide: the panel keeps its width and slides past the host edge, so the main
+   pane fills the space. The drawer rules below come later and override it. */
+.panel.is-collapsed {
+  visibility: hidden;
+  pointer-events: none;
+  transition: margin-inline var(--motion-slide) var(--motion-slide-ease), visibility 0s linear var(--motion-slide);
+}
+
+.panel--left.is-collapsed {
+  margin-inline-start: calc(-1 * var(--panel-used-width));
+}
+
+.panel--right.is-collapsed {
+  margin-inline-end: calc(-1 * var(--panel-used-width));
+}
+
 /* Left drawer — narrow host */
 @container panel-host (max-width: 37.5rem) {
   .panel--left.panel--drawer {
+    --panel-mode: drawer;
     position: absolute;
     top: 0;
     left: 0;
@@ -205,6 +220,8 @@
     width: var(--panel-drawer-width) !important;
     min-width: 0;
     max-width: none;
+    margin-inline: 0;
+    pointer-events: auto;
     transform: translateX(-100%);
     visibility: hidden;
     transition: transform var(--motion-slide) var(--motion-slide-ease), visibility 0s linear var(--motion-slide);
@@ -238,6 +255,7 @@
 /* Right drawer — medium host */
 @container panel-host (max-width: 56.25rem) {
   .panel--right.panel--drawer {
+    --panel-mode: drawer;
     position: absolute;
     top: 0;
     right: 0;
@@ -246,6 +264,8 @@
     width: var(--panel-drawer-width) !important;
     min-width: 0;
     max-width: none;
+    margin-inline: 0;
+    pointer-events: auto;
     transform: translateX(100%);
     visibility: hidden;
     transition: transform var(--motion-slide) var(--motion-slide-ease), visibility 0s linear var(--motion-slide);
@@ -272,18 +292,9 @@
   }
 }
 
-/* Docked collapse: width goes to the main pane. Drawer mode ignores this.
-   A docked sidebar keeps its width and uses a negative start margin instead. */
-.panel.is-collapsed:not(.sidebar) {
-  --panel-width: 0px;
-  width: 0 !important;
-  min-width: 0 !important;
-  max-width: 0 !important;
-  padding: 0;
-  border-width: 0;
-  overflow: hidden;
-  visibility: hidden;
-  pointer-events: none;
+/* Set for one frame when the panel changes mode, so a resize does not animate. */
+.is-panel-instant {
+  transition: none !important;
 }
 
 /* Opt-in docked hide/show. Drawer hide stays on the later hide/show work. */

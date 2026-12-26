@@ -3,8 +3,6 @@
    Pane chrome (border, drawer, resize) comes from Panel; this file owns sheet layout. */
 
 .app-frame {
-  --panel-drawer-at-left: 37.5rem;
-  --panel-drawer-at-right: 56.25rem;
   container-type: inline-size;
   container-name: app-frame panel-host;
   position: relative;
