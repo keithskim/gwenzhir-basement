@@ -73,6 +73,7 @@
         <a href="/slider" class="sidebar-item" data-section="slider">Slider<span class="tag tag--counter" aria-label="New">N</span></a>
         <a href="/text-input" class="sidebar-item" data-section="text-input">Text Input</a>
         <a href="/form" class="sidebar-item" data-section="form">Form<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/settings-list" class="sidebar-item" data-section="settings-list">Settings list<span class="tag tag--counter" aria-label="New">N</span></a>
         <a href="/datetime" class="sidebar-item" data-section="datetime">Datetime<span class="tag tag--counter" aria-label="New">N</span></a>
         <a href="/filter" class="sidebar-item" data-section="filter">Filter<span class="tag tag--counter" aria-label="New">N</span></a>
         <a href="/player" class="sidebar-item" data-section="player">Player</a>
@@ -370,6 +371,21 @@
                 <span class="control-row home-preview-control">
                   <input class="checkbox" type="checkbox" checked tabindex="-1">
                   Remember me
+                </span>
+              </span>
+            </a>
+            <a href="/settings-list" class="home-card" data-section="settings-list">
+              <span class="home-card-title">Settings list</span>
+              <span class="home-card-preview" aria-hidden="true">
+                <span class="settings-list home-preview-settings">
+                  <span class="settings-item">
+                    <span class="settings-item-copy"><span class="field-label">Mentions</span></span>
+                    <span class="settings-item-control"><input class="toggle-switch" type="checkbox" checked tabindex="-1"></span>
+                  </span>
+                  <span class="settings-item">
+                    <span class="settings-item-copy"><span class="field-label">Plan</span></span>
+                    <span class="settings-item-control"><span class="settings-item-value">Studio</span></span>
+                  </span>
                 </span>
               </span>
             </a>
@@ -4131,6 +4147,916 @@
             </div>
             <div class="sample-meta">
               <span class="sample-meta-label">Disabled on</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Settings list ── -->
+    <section class="section section--component" id="settings-list">
+      <h2 class="section-label">Settings list</h2>
+      <p class="type-paragraph">Rows of settings, each with a label and one control. The control fits what is being set, and the row keeps labels, controls, and spacing even when they are mixed. Sections group related rows.</p>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Mixed list</h3>
+        <div class="settings-demos">
+          <div class="type-sample-item settings-demo--list">
+            <div class="box sample-box sample-box--fit">
+              <div class="settings">
+                <section class="settings-section" aria-labelledby="settings-general">
+                  <div class="settings-section-heading">
+                    <h4 class="settings-section-title" id="settings-general">General</h4>
+                    <p class="field-hint" id="settings-general-hint">Everyone in the workspace sees these.</p>
+                  </div>
+                  <ul class="settings-list" role="list">
+                    <li class="settings-item">
+                      <div class="settings-item-copy">
+                        <label class="field-label" for="setting-1">Workspace name</label>
+                      </div>
+                      <div class="settings-item-control">
+                        <input class="input" id="setting-1" type="text" value="North studio">
+                      </div>
+                    </li>
+                    <li class="settings-item">
+                      <div class="settings-item-copy">
+                        <label class="field-label" for="setting-2">Address</label>
+                        <p class="field-hint" id="setting-2-hint">The last part of every link. Links already shared stop working when it changes.</p>
+                      </div>
+                      <div class="settings-item-control">
+                        <input class="input" id="setting-2" type="text" value="north-studio" aria-describedby="setting-2-hint">
+                      </div>
+                    </li>
+                    <li class="settings-item">
+                      <div class="settings-item-copy">
+                        <div class="settings-item-heading">
+                          <span class="field-label" id="setting-3-label">Time zone</span>
+                          <span class="tooltip" data-tooltip-tap>
+                            <button type="button" class="tooltip-trigger btn btn--2xs btn--ghost btn--icon btn--round" aria-label="About time zone" aria-describedby="setting-3-tip">
+                              <i class="ph ph-question icon--s" aria-hidden="true"></i>
+                            </button>
+                            <span class="tooltip-content" id="setting-3-tip" role="tooltip">Reports count a day from midnight here, not from midnight where each person is.</span>
+                          </span>
+                        </div>
+                        <p class="field-hint" id="setting-3-hint">Sets when a day starts in reports and reminders.</p>
+                      </div>
+                      <div class="settings-item-control">
+                        <div class="dropdown" data-value="Seoul">
+                          <button type="button" class="btn btn--xs btn--subtle dropdown-trigger" aria-expanded="false" aria-haspopup="menu" aria-labelledby="setting-3-label setting-3-value" aria-describedby="setting-3-hint">
+                            <span class="dropdown-label" id="setting-3-value">Seoul</span>
+                            <i class="ph ph-caret-down dropdown-caret dropdown-caret--down" aria-hidden="true"></i>
+                            <i class="ph ph-caret-up dropdown-caret dropdown-caret--up" aria-hidden="true"></i>
+                          </button>
+                          <div class="menu" role="menu" hidden>
+                            <button type="button" class="menu-item" role="menuitem">Seoul</button>
+                            <button type="button" class="menu-item" role="menuitem">Tokyo</button>
+                            <button type="button" class="menu-item" role="menuitem">Singapore</button>
+                            <button type="button" class="menu-item" role="menuitem">Berlin</button>
+                            <button type="button" class="menu-item" role="menuitem">London</button>
+                            <button type="button" class="menu-item" role="menuitem">New York</button>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="settings-item">
+                      <div class="settings-item-copy">
+                        <span class="field-label" id="setting-4-label">Count reports from</span>
+                      </div>
+                      <div class="settings-item-control">
+                        <div class="datetime" data-value="2026-01-05">
+                          <button type="button" class="datetime-input input" id="setting-4" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="setting-4-label setting-4-value">
+                            <span class="datetime-value" id="setting-4-value"></span>
+                            <span class="datetime-placeholder">Select date</span>
+                            <i class="ph ph-calendar datetime-icon" aria-hidden="true"></i>
+                          </button>
+                          <div class="datetime-popup" role="dialog" aria-labelledby="setting-4-label" hidden></div>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+                <section class="settings-section" aria-labelledby="settings-appearance">
+                  <div class="settings-section-heading">
+                    <h4 class="settings-section-title" id="settings-appearance">Appearance</h4>
+                  </div>
+                  <ul class="settings-list" role="list">
+                    <li class="settings-item">
+                      <div class="settings-item-copy">
+                        <span class="field-label" id="setting-5-label">Theme</span>
+                      </div>
+                      <div class="settings-item-control">
+                        <fieldset class="segmented-select" role="radiogroup" aria-labelledby="setting-5-label">
+                          <label class="segmented-select-option">
+                            <input class="segmented-select-input" type="radio" name="setting-5" value="light">
+                            <span class="segmented-select-label">Light</span>
+                          </label>
+                          <label class="segmented-select-option">
+                            <input class="segmented-select-input" type="radio" name="setting-5" value="dark">
+                            <span class="segmented-select-label">Dark</span>
+                          </label>
+                          <label class="segmented-select-option">
+                            <input class="segmented-select-input" type="radio" name="setting-5" value="system" checked>
+                            <span class="segmented-select-label">System</span>
+                          </label>
+                        </fieldset>
+                      </div>
+                    </li>
+                    <li class="settings-item">
+                      <div class="settings-item-copy">
+                        <span class="field-label" id="setting-6-label">Row height</span>
+                        <p class="field-hint" id="setting-6-hint">Applies to tables and lists.</p>
+                      </div>
+                      <div class="settings-item-control">
+                        <fieldset class="segmented-select" role="radiogroup" aria-labelledby="setting-6-label" aria-describedby="setting-6-hint">
+                          <label class="segmented-select-option">
+                            <input class="segmented-select-input" type="radio" name="setting-6" value="small" checked>
+                            <span class="segmented-select-label">Small</span>
+                          </label>
+                          <label class="segmented-select-option">
+                            <input class="segmented-select-input" type="radio" name="setting-6" value="medium">
+                            <span class="segmented-select-label">Medium</span>
+                          </label>
+                          <label class="segmented-select-option">
+                            <input class="segmented-select-input" type="radio" name="setting-6" value="large">
+                            <span class="segmented-select-label">Large</span>
+                          </label>
+                        </fieldset>
+                      </div>
+                    </li>
+                    <li class="settings-item">
+                      <div class="settings-item-copy">
+                        <span class="field-label" id="setting-7-label">Language</span>
+                      </div>
+                      <div class="settings-item-control">
+                        <div class="dropdown" data-value="English">
+                          <button type="button" class="btn btn--xs btn--subtle dropdown-trigger" aria-expanded="false" aria-haspopup="menu" aria-labelledby="setting-7-label setting-7-value">
+                            <span class="dropdown-label" id="setting-7-value">English</span>
+                            <i class="ph ph-caret-down dropdown-caret dropdown-caret--down" aria-hidden="true"></i>
+                            <i class="ph ph-caret-up dropdown-caret dropdown-caret--up" aria-hidden="true"></i>
+                          </button>
+                          <div class="menu" role="menu" hidden>
+                            <button type="button" class="menu-item" role="menuitem">English</button>
+                            <button type="button" class="menu-item" role="menuitem">한국어</button>
+                            <button type="button" class="menu-item" role="menuitem">日本語</button>
+                            <button type="button" class="menu-item" role="menuitem">Deutsch</button>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="settings-item">
+                      <div class="settings-item-copy">
+                        <label class="field-label" for="setting-8">Reduce motion</label>
+                        <p class="field-hint" id="setting-8-hint">Panels and sheets appear without sliding.</p>
+                      </div>
+                      <div class="settings-item-control">
+                        <input class="toggle-switch" id="setting-8" type="checkbox" role="switch" aria-describedby="setting-8-hint">
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+                <section class="settings-section" aria-labelledby="settings-notifications">
+                  <div class="settings-section-heading">
+                    <h4 class="settings-section-title" id="settings-notifications">Notifications</h4>
+                    <p class="field-hint" id="settings-notifications-hint">Sent to keith@north.studio.</p>
+                  </div>
+                  <ul class="settings-list" role="list">
+                    <li class="settings-item">
+                      <div class="settings-item-copy">
+                        <label class="field-label" for="setting-9">Mentions</label>
+                      </div>
+                      <div class="settings-item-control">
+                        <input class="toggle-switch" id="setting-9" type="checkbox" role="switch" checked>
+                      </div>
+                    </li>
+                    <li class="settings-item">
+                      <div class="settings-item-copy">
+                        <div class="settings-item-heading">
+                          <label class="field-label" for="setting-10">Weekly digest</label>
+                          <span class="tooltip" data-tooltip-tap>
+                            <button type="button" class="tooltip-trigger btn btn--2xs btn--ghost btn--icon btn--round" aria-label="About weekly digest" aria-describedby="setting-10-tip">
+                              <i class="ph ph-question icon--s" aria-hidden="true"></i>
+                            </button>
+                            <span class="tooltip-content" id="setting-10-tip" role="tooltip">Skipped in a week with no changes.</span>
+                          </span>
+                        </div>
+                        <p class="field-hint" id="setting-10-hint">One email with open work and what changed.</p>
+                      </div>
+                      <div class="settings-item-control">
+                        <input class="toggle-switch" id="setting-10" type="checkbox" role="switch" aria-describedby="setting-10-hint" checked>
+                      </div>
+                    </li>
+                    <li class="settings-item">
+                      <div class="settings-item-copy">
+                        <span class="field-label" id="setting-11-label">Digest day</span>
+                      </div>
+                      <div class="settings-item-control">
+                        <div class="dropdown" data-value="Monday">
+                          <button type="button" class="btn btn--xs btn--subtle dropdown-trigger" aria-expanded="false" aria-haspopup="menu" aria-labelledby="setting-11-label setting-11-value">
+                            <span class="dropdown-label" id="setting-11-value">Monday</span>
+                            <i class="ph ph-caret-down dropdown-caret dropdown-caret--down" aria-hidden="true"></i>
+                            <i class="ph ph-caret-up dropdown-caret dropdown-caret--up" aria-hidden="true"></i>
+                          </button>
+                          <div class="menu" role="menu" hidden>
+                            <button type="button" class="menu-item" role="menuitem">Monday</button>
+                            <button type="button" class="menu-item" role="menuitem">Tuesday</button>
+                            <button type="button" class="menu-item" role="menuitem">Wednesday</button>
+                            <button type="button" class="menu-item" role="menuitem">Thursday</button>
+                            <button type="button" class="menu-item" role="menuitem">Friday</button>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="settings-item">
+                      <div class="settings-item-copy">
+                        <label class="field-label" for="setting-12">Alert volume</label>
+                      </div>
+                      <div class="settings-item-control">
+                        <div class="slider" style="--slider-min: 0%; --slider-max: 40%;">
+                          <div class="slider-track" aria-hidden="true">
+                            <div class="slider-fill"></div>
+                          </div>
+                          <input class="slider-input" id="setting-12" type="range" min="0" max="100" value="40">
+                          <span class="slider-value" aria-hidden="true">40</span>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+                <section class="settings-section" aria-labelledby="settings-workspace">
+                  <div class="settings-section-heading">
+                    <h4 class="settings-section-title" id="settings-workspace">Workspace</h4>
+                  </div>
+                  <ul class="settings-list" role="list">
+                    <li class="settings-item">
+                      <div class="settings-item-copy">
+                        <span class="field-label" id="setting-13-label">Plan</span>
+                      </div>
+                      <div class="settings-item-control">
+                        <div class="cluster">
+                          <span class="settings-item-value" id="setting-13-value">Studio, 12 seats</span>
+                          <button type="button" class="btn btn--xs btn--subtle" aria-label="Change plan" aria-describedby="setting-13-value">Change</button>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="settings-item">
+                      <div class="settings-item-copy">
+                        <span class="field-label" id="setting-14-label">Workspace ID</span>
+                      </div>
+                      <div class="settings-item-control">
+                        <span class="settings-item-value" role="group" aria-labelledby="setting-14-label">north-7f3a91</span>
+                      </div>
+                    </li>
+                    <li class="settings-item">
+                      <div class="settings-item-copy">
+                        <span class="field-label" id="setting-15-label">Export data</span>
+                        <p class="field-hint" id="setting-15-hint">A zip file with every project and comment.</p>
+                      </div>
+                      <div class="settings-item-control">
+                        <button type="button" class="btn btn--xs btn--subtle" aria-label="Export data" aria-describedby="setting-15-hint">Export</button>
+                      </div>
+                    </li>
+                    <li class="settings-item">
+                      <div class="settings-item-copy">
+                        <span class="field-label" id="setting-16-label">Delete workspace</span>
+                        <p class="field-hint" id="setting-16-hint">Removes all projects for everyone. This cannot be undone.</p>
+                      </div>
+                      <div class="settings-item-control">
+                        <button type="button" class="btn btn--xs btn--subtle" aria-label="Delete workspace" aria-describedby="setting-16-hint">Delete</button>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+              </div>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Sections</span>
+              <span class="sample-meta-detail">Fields share one width · Every control ends on one edge</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Sections</h3>
+        <div class="settings-demos">
+          <div class="type-sample-item settings-demo--list">
+            <div class="box sample-box sample-box--fit">
+              <div class="settings">
+                <section class="settings-section" aria-labelledby="settings-boxed">
+                  <div class="settings-section-heading">
+                    <h4 class="settings-section-title" id="settings-boxed">Privacy</h4>
+                    <p class="field-hint" id="settings-boxed-hint">Applies to every workspace you belong to.</p>
+                  </div>
+                  <ul class="box settings-list" role="list">
+                    <li class="settings-item">
+                      <div class="settings-item-copy">
+                        <label class="field-label" for="setting-44">Show when I am online</label>
+                      </div>
+                      <div class="settings-item-control">
+                        <input class="toggle-switch" id="setting-44" type="checkbox" role="switch" checked>
+                      </div>
+                    </li>
+                    <li class="settings-item">
+                      <div class="settings-item-copy">
+                        <span class="field-label" id="setting-45-label">Who can message me</span>
+                      </div>
+                      <div class="settings-item-control">
+                        <div class="dropdown" data-value="Everyone">
+                          <button type="button" class="btn btn--xs btn--subtle dropdown-trigger" aria-expanded="false" aria-haspopup="menu" aria-labelledby="setting-45-label setting-45-value">
+                            <span class="dropdown-label" id="setting-45-value">Everyone</span>
+                            <i class="ph ph-caret-down dropdown-caret dropdown-caret--down" aria-hidden="true"></i>
+                            <i class="ph ph-caret-up dropdown-caret dropdown-caret--up" aria-hidden="true"></i>
+                          </button>
+                          <div class="menu" role="menu" hidden>
+                            <button type="button" class="menu-item" role="menuitem">Everyone</button>
+                            <button type="button" class="menu-item" role="menuitem">My workspace</button>
+                            <button type="button" class="menu-item" role="menuitem">Nobody</button>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="settings-item">
+                      <div class="settings-item-copy">
+                        <span class="field-label" id="setting-46-label">Profile visibility</span>
+                        <p class="field-hint" id="setting-46-hint">Your name stays visible to people you work with.</p>
+                      </div>
+                      <div class="settings-item-control">
+                        <fieldset class="segmented-select" role="radiogroup" aria-labelledby="setting-46-label" aria-describedby="setting-46-hint">
+                          <label class="segmented-select-option">
+                            <input class="segmented-select-input" type="radio" name="setting-46" value="public" checked>
+                            <span class="segmented-select-label">Public</span>
+                          </label>
+                          <label class="segmented-select-option">
+                            <input class="segmented-select-input" type="radio" name="setting-46" value="private">
+                            <span class="segmented-select-label">Private</span>
+                          </label>
+                        </fieldset>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+              </div>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Boxed</span>
+              <span class="sample-meta-detail">Box on the list · Heading stays outside</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Control types</h3>
+        <div class="settings-demos">
+          <div class="type-sample-item settings-demo">
+            <div class="box sample-box sample-box--fit">
+              <ul class="settings-list" role="list">
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <label class="field-label" for="setting-17">Display name</label>
+                  </div>
+                  <div class="settings-item-control">
+                    <input class="input" id="setting-17" type="text" value="Keith">
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Text input</span>
+              <span class="sample-meta-detail">One line · Shared width</span>
+            </div>
+          </div>
+          <div class="type-sample-item settings-demo">
+            <div class="box sample-box sample-box--fit">
+              <ul class="settings-list" role="list">
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <label class="field-label" for="setting-18">Show avatars</label>
+                  </div>
+                  <div class="settings-item-control">
+                    <input class="toggle-switch" id="setting-18" type="checkbox" role="switch" checked>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Toggle</span>
+              <span class="sample-meta-detail">On or off · Sits on the end edge</span>
+            </div>
+          </div>
+          <div class="type-sample-item settings-demo">
+            <div class="box sample-box sample-box--fit">
+              <ul class="settings-list" role="list">
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <span class="field-label" id="setting-19-label">First day of week</span>
+                  </div>
+                  <div class="settings-item-control">
+                    <fieldset class="segmented-select" role="radiogroup" aria-labelledby="setting-19-label">
+                      <label class="segmented-select-option">
+                        <input class="segmented-select-input" type="radio" name="setting-19" value="sunday">
+                        <span class="segmented-select-label">Sunday</span>
+                      </label>
+                      <label class="segmented-select-option">
+                        <input class="segmented-select-input" type="radio" name="setting-19" value="monday" checked>
+                        <span class="segmented-select-label">Monday</span>
+                      </label>
+                    </fieldset>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Segmented</span>
+              <span class="sample-meta-detail">Two to four short choices · All visible</span>
+            </div>
+          </div>
+          <div class="type-sample-item settings-demo">
+            <div class="box sample-box sample-box--fit">
+              <ul class="settings-list" role="list">
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <span class="field-label" id="setting-20-label">Density</span>
+                  </div>
+                  <div class="settings-item-control">
+                    <fieldset class="segmented-select" role="radiogroup" aria-labelledby="setting-20-label">
+                      <label class="segmented-select-option">
+                        <input class="segmented-select-input" type="radio" name="setting-20" value="compact">
+                        <span class="segmented-select-label">Compact</span>
+                      </label>
+                      <label class="segmented-select-option">
+                        <input class="segmented-select-input" type="radio" name="setting-20" value="comfortable" checked>
+                        <span class="segmented-select-label">Comfortable</span>
+                      </label>
+                      <label class="segmented-select-option">
+                        <input class="segmented-select-input" type="radio" name="setting-20" value="spacious">
+                        <span class="segmented-select-label">Spacious</span>
+                      </label>
+                    </fieldset>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Segmented, wide</span>
+              <span class="sample-meta-detail">Moves below the label when it no longer fits</span>
+            </div>
+          </div>
+          <div class="type-sample-item settings-demo">
+            <div class="box sample-box sample-box--fit">
+              <ul class="settings-list" role="list">
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <span class="field-label" id="setting-21-label">Default project</span>
+                  </div>
+                  <div class="settings-item-control">
+                    <div class="dropdown" data-value="Brand refresh">
+                      <button type="button" class="btn btn--xs btn--subtle dropdown-trigger" aria-expanded="false" aria-haspopup="menu" aria-labelledby="setting-21-label setting-21-value">
+                        <span class="dropdown-label" id="setting-21-value">Brand refresh</span>
+                        <i class="ph ph-caret-down dropdown-caret dropdown-caret--down" aria-hidden="true"></i>
+                        <i class="ph ph-caret-up dropdown-caret dropdown-caret--up" aria-hidden="true"></i>
+                      </button>
+                      <div class="menu" role="menu" hidden>
+                        <button type="button" class="menu-item" role="menuitem">Brand refresh</button>
+                        <button type="button" class="menu-item" role="menuitem">Field notes</button>
+                        <button type="button" class="menu-item" role="menuitem">Packaging</button>
+                        <button type="button" class="menu-item" role="menuitem">Site rebuild</button>
+                        <button type="button" class="menu-item" role="menuitem">Trade show</button>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Dropdown</span>
+              <span class="sample-meta-detail">Five or more choices, or long ones</span>
+            </div>
+          </div>
+          <div class="type-sample-item settings-demo">
+            <div class="box sample-box sample-box--fit">
+              <ul class="settings-list" role="list">
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <span class="field-label" id="setting-22-label">Away until</span>
+                  </div>
+                  <div class="settings-item-control">
+                    <div class="datetime" data-value="2026-12-28">
+                      <button type="button" class="datetime-input input" id="setting-22" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="setting-22-label setting-22-value">
+                        <span class="datetime-value" id="setting-22-value"></span>
+                        <span class="datetime-placeholder">Select date</span>
+                        <i class="ph ph-calendar datetime-icon" aria-hidden="true"></i>
+                      </button>
+                      <div class="datetime-popup" role="dialog" aria-labelledby="setting-22-label" hidden></div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Date</span>
+              <span class="sample-meta-detail">Calendar popup</span>
+            </div>
+          </div>
+          <div class="type-sample-item settings-demo">
+            <div class="box sample-box sample-box--fit">
+              <ul class="settings-list" role="list">
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <label class="field-label" for="setting-23">Interface sound</label>
+                  </div>
+                  <div class="settings-item-control">
+                    <div class="slider" style="--slider-min: 0%; --slider-max: 60%;">
+                      <div class="slider-track" aria-hidden="true">
+                        <div class="slider-fill"></div>
+                      </div>
+                      <input class="slider-input" id="setting-23" type="range" min="0" max="100" value="60">
+                      <span class="slider-value" aria-hidden="true">60</span>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Slider</span>
+              <span class="sample-meta-detail">A value where the exact number matters less</span>
+            </div>
+          </div>
+          <div class="type-sample-item settings-demo">
+            <div class="box sample-box sample-box--fit">
+              <ul class="settings-list" role="list">
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <span class="field-label" id="setting-24-label">Clear search history</span>
+                  </div>
+                  <div class="settings-item-control">
+                    <button type="button" class="btn btn--xs btn--subtle" aria-label="Clear search history">Clear</button>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Button</span>
+              <span class="sample-meta-detail">Runs an action instead of storing a value</span>
+            </div>
+          </div>
+          <div class="type-sample-item settings-demo">
+            <div class="box sample-box sample-box--fit">
+              <ul class="settings-list" role="list">
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <span class="field-label" id="setting-25-label">Version</span>
+                  </div>
+                  <div class="settings-item-control">
+                    <span class="settings-item-value" role="group" aria-labelledby="setting-25-label">4.12.0</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Value</span>
+              <span class="sample-meta-detail">Read only</span>
+            </div>
+          </div>
+          <div class="type-sample-item settings-demo">
+            <div class="box sample-box sample-box--fit">
+              <ul class="settings-list" role="list">
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <span class="field-label" id="setting-26-label">Password</span>
+                  </div>
+                  <div class="settings-item-control">
+                    <div class="cluster">
+                      <span class="settings-item-value" id="setting-26-value">Changed Nov 2</span>
+                      <button type="button" class="btn btn--xs btn--subtle" aria-label="Change password" aria-describedby="setting-26-value">Change</button>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Value and button</span>
+              <span class="sample-meta-detail">Changed somewhere else</span>
+            </div>
+          </div>
+          <div class="type-sample-item settings-demo">
+            <div class="box sample-box sample-box--fit">
+              <ul class="settings-list" role="list">
+                <li class="settings-item settings-item--stacked">
+                  <div class="settings-item-copy">
+                    <label class="field-label" for="setting-27">Email signature</label>
+                    <p class="field-hint" id="setting-27-hint">Added below every message you send.</p>
+                  </div>
+                  <div class="settings-item-control">
+                    <textarea class="textarea" id="setting-27" aria-describedby="setting-27-hint">Keith Kim
+North studio</textarea>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Stacked</span>
+              <span class="sample-meta-detail">Control on its own line · For long text</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Label, description, and tooltip</h3>
+        <div class="settings-demos">
+          <div class="type-sample-item settings-demo">
+            <div class="box sample-box sample-box--fit">
+              <ul class="settings-list" role="list">
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <label class="field-label" for="setting-28">Autosave</label>
+                  </div>
+                  <div class="settings-item-control">
+                    <input class="toggle-switch" id="setting-28" type="checkbox" role="switch" checked>
+                  </div>
+                </li>
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <label class="field-label" for="setting-29">Spell check</label>
+                    <p class="field-hint" id="setting-29-hint">Underlines words as you type.</p>
+                  </div>
+                  <div class="settings-item-control">
+                    <input class="toggle-switch" id="setting-29" type="checkbox" role="switch" aria-describedby="setting-29-hint" checked>
+                  </div>
+                </li>
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <div class="settings-item-heading">
+                      <label class="field-label" for="setting-30">Smart quotes</label>
+                      <span class="tooltip" data-tooltip-tap>
+                        <button type="button" class="tooltip-trigger btn btn--2xs btn--ghost btn--icon btn--round" aria-label="About smart quotes" aria-describedby="setting-30-tip">
+                          <i class="ph ph-question icon--s" aria-hidden="true"></i>
+                        </button>
+                        <span class="tooltip-content" id="setting-30-tip" role="tooltip">Straight quotes stay straight in code.</span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="settings-item-control">
+                    <input class="toggle-switch" id="setting-30" type="checkbox" role="switch" checked>
+                  </div>
+                </li>
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <div class="settings-item-heading">
+                      <label class="field-label" for="setting-31">Automatic backup</label>
+                      <span class="tooltip" data-tooltip-tap>
+                        <button type="button" class="tooltip-trigger btn btn--2xs btn--ghost btn--icon btn--round" aria-label="About automatic backup" aria-describedby="setting-31-tip">
+                          <i class="ph ph-question icon--s" aria-hidden="true"></i>
+                        </button>
+                        <span class="tooltip-content" id="setting-31-tip" role="tooltip">Backups older than 30 days are removed.</span>
+                      </span>
+                    </div>
+                    <p class="field-hint" id="setting-31-hint">Runs every night while the app is open.</p>
+                  </div>
+                  <div class="settings-item-control">
+                    <input class="toggle-switch" id="setting-31" type="checkbox" role="switch" aria-describedby="setting-31-hint">
+                  </div>
+                </li>
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <div class="settings-item-heading">
+                      <label class="field-label" for="setting-32">Ask before closing a window that still has unsent messages or uploads in progress</label>
+                      <span class="tooltip" data-tooltip-tap>
+                        <button type="button" class="tooltip-trigger btn btn--2xs btn--ghost btn--icon btn--round" aria-label="About asking before closing" aria-describedby="setting-32-tip">
+                          <i class="ph ph-question icon--s" aria-hidden="true"></i>
+                        </button>
+                        <span class="tooltip-content" id="setting-32-tip" role="tooltip">Applies to this device only.</span>
+                      </span>
+                    </div>
+                    <p class="field-hint" id="setting-32-hint">Messages that have not been sent are kept as drafts on this device. Uploads stop and start again from the beginning the next time the project is opened.</p>
+                  </div>
+                  <div class="settings-item-control">
+                    <input class="toggle-switch" id="setting-32" type="checkbox" role="switch" aria-describedby="setting-32-hint" checked>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Copy</span>
+              <span class="sample-meta-detail">Label centers on its control, however long the copy is</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">States</h3>
+        <div class="settings-demos">
+          <div class="type-sample-item settings-demo">
+            <div class="box sample-box sample-box--fit">
+              <ul class="settings-list" role="list">
+                <li class="settings-item is-disabled">
+                  <div class="settings-item-copy">
+                    <label class="field-label" for="setting-33">Custom domain</label>
+                    <p class="field-hint" id="setting-33-hint">Available on the Studio plan.</p>
+                  </div>
+                  <div class="settings-item-control">
+                    <input class="input" id="setting-33" type="text" value="north.studio" aria-describedby="setting-33-hint" disabled>
+                  </div>
+                </li>
+                <li class="settings-item is-disabled">
+                  <div class="settings-item-copy">
+                    <label class="field-label" for="setting-34">Require two-step sign-in</label>
+                    <p class="field-hint" id="setting-34-hint">Set by your organization.</p>
+                  </div>
+                  <div class="settings-item-control">
+                    <input class="toggle-switch" id="setting-34" type="checkbox" role="switch" aria-describedby="setting-34-hint" checked disabled>
+                  </div>
+                </li>
+                <li class="settings-item is-disabled">
+                  <div class="settings-item-copy">
+                    <span class="field-label" id="setting-35-label">Sign-in method</span>
+                    <p class="field-hint" id="setting-35-hint">Set by your organization.</p>
+                  </div>
+                  <div class="settings-item-control">
+                    <fieldset class="segmented-select" role="radiogroup" aria-labelledby="setting-35-label" aria-describedby="setting-35-hint" disabled>
+                      <label class="segmented-select-option">
+                        <input class="segmented-select-input" type="radio" name="setting-35" value="password">
+                        <span class="segmented-select-label">Password</span>
+                      </label>
+                      <label class="segmented-select-option">
+                        <input class="segmented-select-input" type="radio" name="setting-35" value="passkey" checked>
+                        <span class="segmented-select-label">Passkey</span>
+                      </label>
+                    </fieldset>
+                  </div>
+                </li>
+                <li class="settings-item is-disabled">
+                  <div class="settings-item-copy">
+                    <span class="field-label" id="setting-36-label">Data region</span>
+                    <p class="field-hint" id="setting-36-hint">Cannot change after setup.</p>
+                  </div>
+                  <div class="settings-item-control">
+                    <div class="dropdown" data-value="Seoul">
+                      <button type="button" class="btn btn--xs btn--subtle dropdown-trigger" aria-expanded="false" aria-haspopup="menu" aria-labelledby="setting-36-label setting-36-value" aria-describedby="setting-36-hint" disabled>
+                        <span class="dropdown-label" id="setting-36-value">Seoul</span>
+                        <i class="ph ph-caret-down dropdown-caret dropdown-caret--down" aria-hidden="true"></i>
+                        <i class="ph ph-caret-up dropdown-caret dropdown-caret--up" aria-hidden="true"></i>
+                      </button>
+                      <div class="menu" role="menu" hidden>
+                        <button type="button" class="menu-item" role="menuitem">Seoul</button>
+                        <button type="button" class="menu-item" role="menuitem">Tokyo</button>
+                        <button type="button" class="menu-item" role="menuitem">Singapore</button>
+                        <button type="button" class="menu-item" role="menuitem">Berlin</button>
+                        <button type="button" class="menu-item" role="menuitem">London</button>
+                        <button type="button" class="menu-item" role="menuitem">New York</button>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Disabled</span>
+              <span class="sample-meta-detail">Label dims with the control · The reason stays readable</span>
+            </div>
+          </div>
+          <div class="type-sample-item settings-demo">
+            <div class="box sample-box sample-box--fit">
+              <ul class="settings-list" role="list">
+                <li class="settings-item is-invalid">
+                  <div class="settings-item-copy">
+                    <label class="field-label" for="setting-37">Reply-to email</label>
+                    <p class="field-hint" id="setting-37-hint">Replies to notices go here.</p>
+                  </div>
+                  <div class="settings-item-control">
+                    <input class="input" id="setting-37" type="email" value="keith@north" aria-describedby="setting-37-hint setting-37-error" aria-invalid="true">
+                    <p class="settings-item-error" id="setting-37-error">
+                      <i class="ph ph-warning-circle" aria-hidden="true"></i>
+                      Enter a full address, such as name@example.com.
+                    </p>
+                  </div>
+                </li>
+                <li class="settings-item is-invalid">
+                  <div class="settings-item-copy">
+                    <span class="field-label" id="setting-38-label">Owner</span>
+                  </div>
+                  <div class="settings-item-control">
+                    <div class="dropdown">
+                      <button type="button" class="btn btn--xs btn--subtle dropdown-trigger" aria-expanded="false" aria-haspopup="menu" aria-labelledby="setting-38-label setting-38-value" aria-describedby="setting-38-error">
+                        <span class="dropdown-label" id="setting-38-value">Choose a person</span>
+                        <i class="ph ph-caret-down dropdown-caret dropdown-caret--down" aria-hidden="true"></i>
+                        <i class="ph ph-caret-up dropdown-caret dropdown-caret--up" aria-hidden="true"></i>
+                      </button>
+                      <div class="menu" role="menu" hidden>
+                        <button type="button" class="menu-item" role="menuitem">Keith Kim</button>
+                        <button type="button" class="menu-item" role="menuitem">Mina Park</button>
+                        <button type="button" class="menu-item" role="menuitem">Jon Bell</button>
+                      </div>
+                    </div>
+                    <p class="settings-item-error" id="setting-38-error">
+                      <i class="ph ph-warning-circle" aria-hidden="true"></i>
+                      Choose an owner.
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Error</span>
+              <span class="sample-meta-detail">Message under the control · Border and icon, not color alone</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Narrow</h3>
+        <div class="settings-demos">
+          <div class="type-sample-item settings-demo--narrow">
+            <div class="box sample-box sample-box--fit">
+              <ul class="settings-list" role="list">
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <label class="field-label" for="setting-39">Workspace name</label>
+                  </div>
+                  <div class="settings-item-control">
+                    <input class="input" id="setting-39" type="text" value="North studio">
+                  </div>
+                </li>
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <div class="settings-item-heading">
+                      <span class="field-label" id="setting-40-label">Time zone</span>
+                      <span class="tooltip" data-tooltip-tap>
+                        <button type="button" class="tooltip-trigger btn btn--2xs btn--ghost btn--icon btn--round" aria-label="About time zone" aria-describedby="setting-40-tip">
+                          <i class="ph ph-question icon--s" aria-hidden="true"></i>
+                        </button>
+                        <span class="tooltip-content" id="setting-40-tip" role="tooltip">Reports count a day from midnight here.</span>
+                      </span>
+                    </div>
+                    <p class="field-hint" id="setting-40-hint">Sets when a day starts in reports.</p>
+                  </div>
+                  <div class="settings-item-control">
+                    <div class="dropdown" data-value="Seoul">
+                      <button type="button" class="btn btn--xs btn--subtle dropdown-trigger" aria-expanded="false" aria-haspopup="menu" aria-labelledby="setting-40-label setting-40-value" aria-describedby="setting-40-hint">
+                        <span class="dropdown-label" id="setting-40-value">Seoul</span>
+                        <i class="ph ph-caret-down dropdown-caret dropdown-caret--down" aria-hidden="true"></i>
+                        <i class="ph ph-caret-up dropdown-caret dropdown-caret--up" aria-hidden="true"></i>
+                      </button>
+                      <div class="menu" role="menu" hidden>
+                        <button type="button" class="menu-item" role="menuitem">Seoul</button>
+                        <button type="button" class="menu-item" role="menuitem">Tokyo</button>
+                        <button type="button" class="menu-item" role="menuitem">Singapore</button>
+                        <button type="button" class="menu-item" role="menuitem">Berlin</button>
+                        <button type="button" class="menu-item" role="menuitem">London</button>
+                        <button type="button" class="menu-item" role="menuitem">New York</button>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <span class="field-label" id="setting-41-label">Theme</span>
+                  </div>
+                  <div class="settings-item-control">
+                    <fieldset class="segmented-select" role="radiogroup" aria-labelledby="setting-41-label">
+                      <label class="segmented-select-option">
+                        <input class="segmented-select-input" type="radio" name="setting-41" value="light">
+                        <span class="segmented-select-label">Light</span>
+                      </label>
+                      <label class="segmented-select-option">
+                        <input class="segmented-select-input" type="radio" name="setting-41" value="dark">
+                        <span class="segmented-select-label">Dark</span>
+                      </label>
+                      <label class="segmented-select-option">
+                        <input class="segmented-select-input" type="radio" name="setting-41" value="system" checked>
+                        <span class="segmented-select-label">System</span>
+                      </label>
+                    </fieldset>
+                  </div>
+                </li>
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <label class="field-label" for="setting-42">Weekly digest</label>
+                    <p class="field-hint" id="setting-42-hint">One email with open work and what changed.</p>
+                  </div>
+                  <div class="settings-item-control">
+                    <input class="toggle-switch" id="setting-42" type="checkbox" role="switch" aria-describedby="setting-42-hint" checked>
+                  </div>
+                </li>
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <span class="field-label" id="setting-43-label">Plan</span>
+                  </div>
+                  <div class="settings-item-control">
+                    <div class="cluster">
+                      <span class="settings-item-value" id="setting-43-value">Studio</span>
+                      <button type="button" class="btn btn--xs btn--subtle" aria-label="Change plan" aria-describedby="setting-43-value">Change</button>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Narrow</span>
+              <span class="sample-meta-detail">Fields fill the line below · Toggles stay beside</span>
             </div>
           </div>
         </div>

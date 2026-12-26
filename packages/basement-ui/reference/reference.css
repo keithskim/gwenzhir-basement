@@ -3638,3 +3638,56 @@ html.is-dark .swatch-face--gray-extra-dark-a { border-color: var(--theme-border)
   border-bottom: none;
   padding-bottom: 0;
 }
+
+/* ── Settings list ──
+   A row fills its container, so each box takes the width its sample needs. */
+.settings-demos {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--spacing-m) var(--column-gap);
+  min-width: 0;
+}
+
+.settings-demos > .type-sample-item:is(.settings-demo, .settings-demo--list, .settings-demo--narrow) {
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, var(--settings-demo-width));
+}
+
+.settings-demo { --settings-demo-width: 30.5rem; }
+.settings-demo--list { --settings-demo-width: 46rem; }
+.settings-demo--narrow { --settings-demo-width: 20rem; }
+
+/* Menus and calendars float, so a box keeps no room for them. */
+#settings-list .sample-box {
+  min-height: 0;
+  padding: var(--spacing-s);
+}
+
+#settings-list .sample-box > * {
+  flex: 1 1 100%;
+}
+
+/* The sample box already closes a bare list. */
+#settings-list .sample-box:has(> .settings-list) {
+  padding-block: 0;
+}
+
+#settings-list .sample-box > .settings-list {
+  border-block: 0;
+}
+
+.home-preview-settings {
+  display: block;
+  width: 100%;
+  max-width: 12rem;
+}
+
+.home-preview-settings .settings-item {
+  --settings-row-pad: 0rem;
+}
+
+.home-preview-settings .settings-item-copy {
+  flex-basis: 0;
+}

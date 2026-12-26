@@ -1,0 +1,312 @@
+/* Settings list — one label and one control per row, in sections.
+   The row only places controls. Text Input, Toggle, Dropdown, Datetime, Slider, and
+   Button keep their own styles; rules here even out their size inside a row. */
+
+.settings-list {
+  /* Field-like controls share this width, so both of their edges line up. */
+  --settings-control-width: 12rem;
+  /* Space a label keeps before its control moves below it. */
+  --settings-label-min: 14rem;
+  --settings-control-height: calc(var(--line-height-xs) + 0.5rem + 2 * var(--hairline));
+  --settings-label-size: var(--font-size-xs);
+  --settings-label-line: var(--line-height-xs);
+  --settings-row-pad: var(--spacing-xs);
+  --settings-label-pad: calc((var(--settings-control-height) - var(--settings-label-line)) / 2);
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-m);
+  width: 100%;
+  max-width: var(--settings-max-width, 44rem);
+  min-width: 0;
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+
+.settings-section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.settings-section-title {
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-s);
+  color: var(--theme-fg);
+  overflow-wrap: anywhere;
+}
+
+.settings-list {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.settings-list:not(.box) {
+  border-block: var(--hairline) solid var(--theme-border);
+}
+
+.settings-list.box > .settings-item {
+  padding-inline: var(--spacing-s);
+}
+
+/* ── Row ──
+   The row wraps when the label no longer has its minimum beside the control. The copy
+   takes practically all spare width, so a control beside it stays at its own width and
+   a field that has wrapped fills the line. */
+.settings-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: var(--spacing-s);
+  row-gap: 0.25rem;
+  min-width: 0;
+  padding-block: var(--settings-row-pad);
+}
+
+.settings-item + .settings-item {
+  border-block-start: var(--hairline) solid var(--theme-border);
+}
+
+/* The label pad once the row is too narrow for a field beside its label, and 0 before
+   that, so a moved field keeps even space above, between, and below. The percentage is
+   the row width, because only margins and paddings use this. */
+.settings-item > * {
+  --settings-fold: clamp(
+    0rem,
+    (var(--settings-label-min) + var(--spacing-s) + var(--settings-control-width) - 100%) * 999,
+    var(--settings-label-pad)
+  );
+}
+
+/* The first label line centers on the control, with or without a description below it. */
+.settings-item-copy {
+  flex: 9999 1 7rem;
+  min-width: 0;
+  padding-block: var(--settings-label-pad);
+}
+
+.settings-item-copy .field-label {
+  font-size: var(--settings-label-size);
+  line-height: var(--settings-label-line);
+  overflow-wrap: anywhere;
+}
+
+:is(.settings-item-copy, .settings-section-heading) .field-hint {
+  max-width: 32rem;
+  line-height: calc(1em + 0.25rem);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.settings-item-copy .field-hint {
+  display: block;
+  margin-block-start: 0.125rem;
+}
+
+/* Label with a tooltip. The trigger follows the last word and adds no line height. */
+.settings-item-heading {
+  font-size: var(--settings-label-size);
+  line-height: var(--settings-label-line);
+}
+
+.settings-item-heading .field-label {
+  display: inline;
+}
+
+.settings-item-heading .tooltip {
+  margin-block: -0.25rem;
+  margin-inline-start: -0.25rem;
+  vertical-align: middle;
+}
+
+.settings-item-heading .tooltip-trigger {
+  position: relative;
+  color: var(--theme-fg-secondary);
+}
+
+.settings-item-heading .tooltip-trigger:is(:hover, [data-presentation-state="hover"], :focus-visible) {
+  color: var(--theme-fg);
+}
+
+/* ── Control slot ── */
+.settings-item-control {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  row-gap: 0.25rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.settings-item:has(.settings-item-control :is(.input, .textarea, .dropdown, .segmented-select, .slider)) > .settings-item-copy {
+  flex-basis: var(--settings-label-min);
+  margin-block-end: calc(0.25rem - max(0.25rem, var(--settings-fold)));
+}
+
+.settings-item-control:has(:is(.input, .textarea, .dropdown, .segmented-select, .slider)) {
+  flex: 1 1 var(--settings-control-width);
+  align-items: stretch;
+  max-width: min(100%, 28rem);
+  padding-block-end: var(--settings-fold);
+}
+
+/* A segmented control may need more than the shared width; it never takes less. */
+.settings-item-control:has(.segmented-select) {
+  flex-basis: auto;
+  min-width: min(100%, var(--settings-control-width));
+}
+
+.settings-item--stacked > * {
+  --settings-fold: var(--settings-label-pad);
+}
+
+.settings-item--stacked > .settings-item-control {
+  flex-basis: 100%;
+  max-width: 100%;
+}
+
+.settings-item-control :is(.input, .text-input, .dropdown-trigger, .btn:not(.btn--2xs, .btn--3xs)) {
+  min-height: var(--settings-control-height);
+}
+
+.settings-item-control .text-input .input {
+  min-height: calc(var(--settings-control-height) - 2 * var(--hairline));
+}
+
+.settings-item-control :is(.toggle-switch, .slider, .settings-item-value) {
+  margin-block: calc((var(--settings-control-height) - 1.25rem) / 2);
+}
+
+.settings-item-control :is(.switch, .checkbox, .toggle-checkbox) {
+  margin-block: calc((var(--settings-control-height) - var(--size-xs)) / 2);
+}
+
+.settings-item-control .dropdown {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.settings-item-control .dropdown-trigger {
+  --btn-pad-inline: var(--spacing-xs);
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+}
+
+.settings-item-control .dropdown-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.settings-item-control .segmented-select {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.settings-item-control .segmented-select-option {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.settings-item-control .segmented-select-label {
+  width: 100%;
+  min-height: calc(var(--settings-control-height) - 2 * var(--hairline));
+  white-space: normal;
+}
+
+/* The choice wears the active outline of Tabs, so it reads beside bordered fields. */
+.settings-item-control .segmented-select-option:has(:checked) {
+  z-index: 1;
+}
+
+.settings-item-control .segmented-select-input:checked + .segmented-select-label {
+  box-shadow: 0 0 0 var(--hairline) var(--theme-fg);
+}
+
+.settings-item-control .segmented-select-input:focus-visible + .segmented-select-label {
+  outline-offset: var(--hairline);
+}
+
+.settings-item-value {
+  font-size: var(--settings-label-size);
+  line-height: 1.25rem;
+  color: var(--theme-fg-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* ── States ── */
+.settings-item.is-disabled .field-label {
+  opacity: 0.5;
+}
+
+.settings-item-control :is(.toggle-switch, .toggle-checkbox):disabled {
+  opacity: 0.5;
+}
+
+.settings-item.is-invalid :is(.input, .text-input, .textarea, .dropdown-trigger, .segmented-select) {
+  border-color: var(--theme-fg-destructive);
+}
+
+.settings-item-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.25rem;
+  font-size: var(--font-size-xs);
+  line-height: calc(1em + 0.25rem);
+  color: var(--theme-fg-destructive);
+  overflow-wrap: anywhere;
+}
+
+.settings-item-error[hidden] {
+  display: none;
+}
+
+.settings-item-error .ph {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  line-height: 1rem;
+}
+
+/* ── Touch ── */
+@media (pointer: coarse) {
+  .settings-list {
+    --settings-control-height: 2.75rem;
+    --settings-label-size: var(--font-size-hxs);
+    --settings-label-line: var(--line-height-hxs);
+    --settings-row-pad: 0.25rem;
+  }
+
+  .settings-item-control .dropdown-trigger {
+    font-size: var(--input-touch-size, 1rem);
+    line-height: var(--line-height-s);
+  }
+
+  .settings-item-control :is(.segmented-select-label, .btn:not(.dropdown-trigger, .btn--2xs, .btn--3xs)) {
+    font-size: var(--settings-label-size);
+  }
+
+  /* Small controls keep their drawn size and answer a 2.75rem square. */
+  .settings-item-control .toggle-switch::before,
+  .settings-item-heading .tooltip-trigger::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2.75rem;
+    height: 2.75rem;
+    transform: translate(-50%, -50%);
+  }
+}
