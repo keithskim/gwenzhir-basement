@@ -77,6 +77,7 @@
 
 /* Stay above the drawer backdrop so toggles remain usable; bar itself blurs. */
 .sheet-bar .panel-toggle {
+  --panel-toggle-gap: var(--spacing-xs);
   position: relative;
   z-index: 45;
 }

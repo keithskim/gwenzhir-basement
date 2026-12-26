@@ -10359,10 +10359,10 @@ console.log(label);</code></pre>
 
       <div class="border-group">
         <h3 class="subsection-label">Two levels</h3>
-        <p class="type-paragraph">The second list uses the same column. Back returns to the full list without changing the page or its address. Hide stays in the title row; Show is a matching round caret before the page title. Hide and Show slide the list and the page together. The app owns the current page and child selection.</p>
-        <div class="box pattern-stage pattern-stage--levels" style="width: 100%;">
+        <p class="type-paragraph">The second list uses the same column. Back returns to the full list without changing the page or its address. Hide stays in the title row; Show is a matching round caret before the page title. Hide and Show slide the list and the page together. When the example is narrow, the same buttons open and close the sidebar as a drawer. The app owns the current page and child selection.</p>
+        <div class="box box--resizable pattern-stage pattern-stage--levels" data-box-min-width="16rem" data-box-max-width="100%" style="width: 100%;">
           <div class="panel-host panel-host--demo" data-sidebar-demo>
-            <aside class="panel panel--left panel--collapsible sidebar" id="sidebarLevelsDemo" data-sidebar-levels data-level="1" style="--panel-width: 14.5rem;">
+            <aside class="panel panel--left panel--drawer panel--collapsible sidebar" id="sidebarLevelsDemo" data-sidebar-levels data-level="1" style="--panel-width: 14.5rem;">
               <div class="panel-title-row panel-title-row--top">
                 <div class="sidebar-heading">
                   <div class="sidebar-heading-title">
@@ -10373,7 +10373,7 @@ console.log(label);</code></pre>
                     <span class="sidebar-item-label">Workspace</span>
                   </button>
                 </div>
-                <button type="button" class="btn btn--2xs btn--default btn--icon btn--round panel-close" aria-label="Hide sidebar" aria-expanded="true">
+                <button type="button" class="btn btn--2xs btn--default btn--icon btn--round panel-close" aria-label="Hide sidebar">
                   <i class="ph ph-caret-left" aria-hidden="true"></i>
                 </button>
               </div>
@@ -10426,17 +10426,19 @@ console.log(label);</code></pre>
               </div>
             </aside>
             <div class="panel-host-main">
-              <button type="button" class="btn btn--2xs btn--default btn--icon btn--round panel-toggle panel-toggle--left" data-panel-toggle="sidebarLevelsDemo" aria-label="Show sidebar" aria-expanded="false" inert aria-hidden="true">
+              <button type="button" class="btn btn--2xs btn--default btn--icon btn--round panel-toggle panel-toggle--left" data-panel-toggle="sidebarLevelsDemo" aria-label="Show sidebar" aria-expanded="true">
                 <i class="ph ph-caret-right" aria-hidden="true"></i>
               </button>
               <h2 class="sheet-title" data-sidebar-document>Inbox</h2>
               <p class="type-caption" data-sidebar-location style="margin: 0;">/sidebar?page=inbox</p>
             </div>
+            <div class="panel-backdrop" aria-hidden="true"></div>
           </div>
+          <button type="button" class="box-resize-handle" aria-label="Resize example"></button>
         </div>
         <div class="sample-meta">
           <span class="sample-meta-label">Within a page</span>
-          <span class="sample-meta-detail">Slide in the column · Hide moves the page with the list · Round caret hide and show</span>
+          <span class="sample-meta-detail">Slide in the column · Hide moves the page with the list · Drawer when narrow</span>
         </div>
       </div>
 
@@ -10685,42 +10687,73 @@ console.log(label);</code></pre>
       </div>
 
       <div class="border-group">
-        <h3 class="subsection-label">Collapse and drill-in</h3>
-        <p class="type-paragraph">On a wide host, collapse gives the panel width to the main content. A child list hides the parent items from the tab order. Back restores focus to the item that opened it. The app owns the route and the selected item.</p>
-        <div class="box box--resizable pattern-stage pattern-stage--panel" data-box-min-width="16rem" data-box-max-width="100%" style="width: 100%;">
-          <div class="cluster" style="margin-bottom: 0.5rem;">
-            <button type="button" class="btn btn--xs btn--default" data-panel-collapse="panelCollapseDemo" aria-expanded="true" aria-controls="panelCollapseDemo">Collapse panel</button>
-            <button type="button" class="btn btn--xs btn--default" data-panel-expand="panelCollapseDemo">Show panel</button>
-            <button type="button" class="btn btn--xs btn--default" id="lifecycleMountDrawer">Mount drawer</button>
-            <button type="button" class="btn btn--xs btn--default" id="lifecycleRemoveDrawer">Remove drawer</button>
-            <span class="type-caption" id="lifecycleDrawerCount">Toggles: 0</span>
-          </div>
-          <div class="panel-host panel-host--demo" id="panelCollapseHost">
-            <aside class="panel panel--left" id="panelCollapseDemo" style="--panel-width: 12rem;">
-              <div class="panel-title-row">
-                <h1 class="sidebar-title">Mail</h1>
+        <h3 class="subsection-label">Hide and show</h3>
+        <p class="type-paragraph">Collapsible adds one pair of buttons that works at every width. On a wide host the panel slides away and the main content takes its space. On a narrow host the same buttons open and close it as a drawer. Focus moves to the button that undoes the last click.</p>
+        <div class="pattern-demo-list">
+          <div class="pattern-demo">
+            <div class="box box--resizable pattern-stage pattern-stage--panel" data-box-min-width="16rem" data-box-max-width="100%" style="width: 100%;">
+              <div class="panel-host panel-host--demo" id="panelCollapseHost">
+                <aside class="panel panel--left panel--drawer panel--collapsible" id="panelCollapseDemo" style="--panel-width: 12rem;">
+                  <div class="panel-title-row">
+                    <h1 class="sidebar-title">Mail</h1>
+                    <button type="button" class="btn btn--2xs btn--default btn--icon btn--round panel-close" aria-label="Hide mail"><i class="ph ph-caret-left" aria-hidden="true"></i></button>
+                  </div>
+                  <nav class="sidebar-nav sidebar-nav--flush sidebar-stack" data-sidebar-stack>
+                    <div class="sidebar-stack-pane" data-stack-pane="root">
+                      <button type="button" class="sidebar-item is-active">Inbox</button>
+                      <button type="button" class="sidebar-item" data-sidebar-drill="archive">Archive</button>
+                      <button type="button" class="sidebar-item">Drafts</button>
+                    </div>
+                    <div class="sidebar-stack-pane" data-stack-pane="archive" hidden>
+                      <button type="button" class="sidebar-item" data-sidebar-back>Back to mail</button>
+                      <button type="button" class="sidebar-item">This month</button>
+                      <button type="button" class="sidebar-item">Last quarter</button>
+                    </div>
+                  </nav>
+                </aside>
+                <div class="panel-host-main">
+                  <div class="panel-demo-bar">
+                    <button type="button" class="btn btn--2xs btn--default btn--icon btn--round panel-toggle panel-toggle--left" data-panel-toggle="panelCollapseDemo" aria-label="Show mail" aria-expanded="true"><i class="ph ph-caret-right" aria-hidden="true"></i></button>
+                    <h2 class="sheet-title">Inbox</h2>
+                    <span class="sheet-spacer"></span>
+                    <button type="button" class="btn btn--2xs btn--default btn--icon btn--round panel-toggle panel-toggle--right" data-panel-toggle="panelCollapseRightDemo" aria-label="Show detail" aria-expanded="true"><i class="ph ph-caret-left" aria-hidden="true"></i></button>
+                  </div>
+                  <p class="type-paragraph" style="margin: 0;">Quarterly notes are ready for review.</p>
+                </div>
+                <aside class="panel panel--right panel--drawer panel--collapsible" id="panelCollapseRightDemo" style="--panel-width: 14rem; --panel-min-width: 12rem;">
+                  <div class="panel-body">
+                    <div class="panel-title-row">
+                      <h2>North studio</h2>
+                      <div class="panel-title-actions">
+                        <button type="button" class="btn btn--2xs btn--default btn--icon btn--round panel-close" aria-label="Hide detail"><i class="ph ph-caret-right" aria-hidden="true"></i></button>
+                      </div>
+                    </div>
+                    <p class="type-paragraph" style="margin: 0;">Three open notes.</p>
+                  </div>
+                </aside>
+                <div class="panel-backdrop" aria-hidden="true"></div>
               </div>
-              <nav class="sidebar-nav sidebar-nav--flush sidebar-stack" data-sidebar-stack>
-                <div class="sidebar-stack-pane" data-stack-pane="root">
-                  <button type="button" class="sidebar-item is-active">Inbox</button>
-                  <button type="button" class="sidebar-item" data-sidebar-drill="archive">Archive</button>
-                  <button type="button" class="sidebar-item">Drafts</button>
-                </div>
-                <div class="sidebar-stack-pane" data-stack-pane="archive" hidden>
-                  <button type="button" class="sidebar-item" data-sidebar-back>Back to mail</button>
-                  <button type="button" class="sidebar-item">This month</button>
-                  <button type="button" class="sidebar-item">Last quarter</button>
-                </div>
-              </nav>
-            </aside>
-            <div class="panel-host-main">
-              <p class="type-paragraph" style="margin: 0;">Main content takes the collapsed width.</p>
+              <button type="button" class="box-resize-handle" aria-label="Resize example"></button>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Collapsible</span>
+              <span class="sample-meta-detail">Docked when wide · Drawer when narrow · One drawer at a time</span>
             </div>
           </div>
-          <button type="button" class="box-resize-handle" aria-label="Resize example"></button>
-        </div>
-        <div class="box pattern-stage pattern-stage--panel" style="width: 100%; max-width: 32rem; margin-top: 0.75rem;">
-          <div class="panel-host panel-host--demo" id="lifecycleDrawerHost"></div>
+          <div class="pattern-demo">
+            <div class="cluster" style="width: 100%;">
+              <button type="button" class="btn btn--xs btn--default" id="lifecycleMountDrawer">Mount drawer</button>
+              <button type="button" class="btn btn--xs btn--default" id="lifecycleRemoveDrawer">Remove drawer</button>
+              <span class="type-caption" id="lifecycleDrawerCount">Toggles: 0</span>
+            </div>
+            <div class="box pattern-stage pattern-stage--panel" style="width: 100%; max-width: 32rem;">
+              <div class="panel-host panel-host--demo" id="lifecycleDrawerHost"></div>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Mounted later</span>
+              <span class="sample-meta-detail">Works when the panel is added after load</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

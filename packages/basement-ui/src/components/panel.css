@@ -297,14 +297,52 @@
   transition: none !important;
 }
 
-/* Opt-in docked hide/show. Drawer hide stays on the later hide/show work. */
-.panel--collapsible > .panel-title-row .panel-close {
+/* Opt-in docked hide/show. The same two buttons work the drawer when the host is narrow. */
+.panel--collapsible .panel-close {
   display: inline-flex;
   flex: 0 0 auto;
+}
+
+.panel--collapsible .panel-title-row--top .panel-close {
   align-self: flex-start;
 }
 
-.panel-host:has(> .panel--collapsible) > .panel-host-main {
+.panel--collapsible .panel-title-row:not(:has(.sidebar-title, h1, h2, h3, .panel-title-actions)) {
+  display: flex;
+}
+
+/* The script adds these two classes. A tucked button keeps its size and gives up its space
+   with a negative margin, so what follows sits flush. It fades only while there is room for it. */
+.panel-toggle.is-collapsible {
+  --panel-toggle-space: 0px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  margin-inline-end: var(--panel-toggle-space);
+  transition:
+    margin-inline var(--motion-slide) var(--motion-slide-ease),
+    opacity calc(var(--motion-slide) / 2) ease-in calc(var(--motion-slide) / 2),
+    background-color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    visibility 0s;
+}
+
+.panel-toggle.is-tucked {
+  --panel-toggle-space: calc(-1 * (var(--btn-size, 0px) + var(--panel-toggle-gap, 0px)));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    margin-inline var(--motion-slide) var(--motion-slide-ease),
+    opacity calc(var(--motion-slide) / 2) ease-out,
+    visibility 0s linear var(--motion-slide);
+}
+
+.panel-toggle--right.is-collapsible {
+  margin-inline: var(--panel-toggle-space) 0;
+}
+
+/* Show button before the page title, when it sits directly in the main pane. */
+.panel-host:has(> .panel--collapsible) > .panel-host-main:has(> .panel-toggle) {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
@@ -313,27 +351,13 @@
   row-gap: var(--spacing-xs);
 }
 
-.panel-host:has(> .panel--collapsible) > .panel-host-main > .panel-toggle {
-  display: inline-flex;
+.panel-host-main > .panel-toggle.is-collapsible {
   grid-column: 1;
   grid-row: 1;
-  box-sizing: border-box;
-  width: 0;
-  min-width: 0;
-  padding: 0;
-  border-width: 0;
-  margin-inline-end: 0;
-  overflow: hidden;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition:
-    width var(--motion-slide) var(--motion-slide-ease),
-    padding var(--motion-slide) var(--motion-slide-ease),
-    border-width var(--motion-slide) var(--motion-slide-ease),
-    margin-inline-end var(--motion-slide) var(--motion-slide-ease),
-    opacity var(--motion-slide) var(--motion-slide-ease),
-    visibility 0s linear var(--motion-slide);
+}
+
+.panel-host-main > .panel-toggle.is-collapsible:not(.is-tucked) {
+  --panel-toggle-space: var(--spacing-s);
 }
 
 .panel-host:has(> .panel--collapsible) > .panel-host-main > .panel-toggle ~ * {
@@ -345,21 +369,4 @@
 .panel-host:has(> .panel--collapsible) > .panel-host-main > .panel-toggle ~ * ~ * {
   grid-column: 1 / -1;
   grid-row: auto;
-}
-
-.panel-host:has(> .panel--collapsible.is-collapsed) > .panel-host-main > .panel-toggle {
-  width: var(--btn-size);
-  padding: var(--btn-pad-block);
-  border-width: var(--hairline);
-  margin-inline-end: var(--spacing-s);
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transition:
-    width var(--motion-slide) var(--motion-slide-ease),
-    padding var(--motion-slide) var(--motion-slide-ease),
-    border-width var(--motion-slide) var(--motion-slide-ease),
-    margin-inline-end var(--motion-slide) var(--motion-slide-ease),
-    opacity var(--motion-slide) var(--motion-slide-ease),
-    visibility 0s linear 0s;
 }
