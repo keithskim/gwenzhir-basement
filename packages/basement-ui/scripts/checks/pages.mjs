@@ -4,6 +4,7 @@
 import { appPath } from './paths.mjs';
 import {
   assertAssetsLoaded,
+  assertAvatarPage,
   assertIconsPage,
   assertSectionVisible,
   disableCache,
@@ -33,12 +34,13 @@ async function openOne(page, watch, { origin, basePath, label, pagesFallback, se
     }
     await assertSectionVisible(page, sectionId);
     await assertAssetsLoaded(page);
-    if (sectionId === 'icons') {
+    if (sectionId === 'avatar' || sectionId === 'icons') {
       const path = new URL(page.url()).pathname.replace(/\/$/, '');
-      if (!path.endsWith('/icons')) {
-        throw new Error(`/icons did not stay on the Icons page URL: ${page.url()}`);
+      if (!path.endsWith(`/${sectionId}`)) {
+        throw new Error(`/${sectionId} did not stay on that page URL: ${page.url()}`);
       }
-      await assertIconsPage(page);
+      if (sectionId === 'avatar') await assertAvatarPage(page);
+      if (sectionId === 'icons') await assertIconsPage(page);
     }
     if (watch.problems.length) throw new Error(watch.problems.join('\n    '));
     process.stdout.write('.');

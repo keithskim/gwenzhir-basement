@@ -73,7 +73,7 @@ npx playwright install chromium
 npm run check
 ```
 
-They parse CSS, open every reference page under GitHub Pages style serving and under `npm run dev` style serving, including `/icons` as a real page URL, and assert sidebar, panel, sheet, and keyboard behavior in Chromium. GitHub Actions runs the same checks on pull requests and on `main`.
+They parse CSS, open every reference page under GitHub Pages style serving and under `npm run dev` style serving, including `/avatar` and `/icons` as real page URLs, and assert sidebar, panel, sheet, and keyboard behavior in Chromium. GitHub Actions runs the same checks on pull requests and on `main`.
 
 ## Use in an app
 

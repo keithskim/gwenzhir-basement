@@ -8,8 +8,10 @@ export function referencePages() {
   const html = readFileSync(join(packageRoot, 'index.html'), 'utf8');
   const ids = [...html.matchAll(/<section class="section[^"]*" id="([^"]+)"/g)].map(match => match[1]);
   if (!ids.includes('home')) ids.unshift('home');
-  // /icons is a real page URL for the gallery, even if the section id changes.
-  if (!ids.includes('icons')) ids.push('icons');
+  // /avatar and /icons are real page URLs, even if a section id changes.
+  for (const id of ['avatar', 'icons']) {
+    if (!ids.includes(id)) ids.push(id);
+  }
   return ids;
 }
 
@@ -33,6 +35,14 @@ export function watchPage(page, { pagesFallback = false } = {}) {
       return false;
     }
   };
+  // Avatar's failed-image sample requests this file on purpose so initials show.
+  const expectedAvatarFallback = url => {
+    try {
+      return new URL(url).pathname.endsWith('/reference/photos/missing-avatar.jpg');
+    } catch {
+      return false;
+    }
+  };
 
   page.on('pageerror', error => problems.push(`script error: ${error.message}`));
   page.on('console', message => {
@@ -40,6 +50,7 @@ export function watchPage(page, { pagesFallback = false } = {}) {
     const url = message.location()?.url || '';
     // Chrome reports the Pages 404 document as a console error even though 404.html renders the app.
     if (expectedDocument404(url) && message.text().includes('404')) return;
+    if (expectedAvatarFallback(url)) return;
     if (url.endsWith('/favicon.ico')) return;
     problems.push(`console error: ${message.text()}${url ? ` (${url})` : ''}`);
   });
@@ -62,6 +73,7 @@ export function watchPage(page, { pagesFallback = false } = {}) {
     if (status < 400) return;
     // GitHub Pages answers a page URL with 404.html; the body is still the app.
     if (type === 'document' && status === 404) return;
+    if (expectedAvatarFallback(url)) return;
     // Browsers request /favicon.ico on their own.
     if (new URL(url).pathname.endsWith('/favicon.ico')) return;
     problems.push(`HTTP ${status}: ${url}`);
@@ -91,7 +103,7 @@ export async function assertAssetsLoaded(page) {
     const sheets = [...document.querySelectorAll('link[rel="stylesheet"]')]
       .filter(link => !link.sheet)
       .map(link => link.href);
-    const scripts = ['BasementPanel', 'BasementSheet', 'BasementSidebarLevels']
+    const scripts = ['BasementPanel', 'BasementSheet', 'BasementSidebarLevels', 'BasementAvatar']
       .filter(name => typeof window[name] === 'undefined');
     const token = getComputedStyle(document.documentElement).getPropertyValue('--theme-bg').trim();
     return { sheets, scripts, token };
@@ -105,6 +117,19 @@ export async function assertAssetsLoaded(page) {
   if (!missing.token) {
     throw new Error('library CSS did not apply');
   }
+}
+
+export async function assertAvatarPage(page) {
+  await page.locator('#avatar .avatar--squircle').first().waitFor({ state: 'visible' });
+  await page.locator('#avatar .avatar--2xl').first().waitFor({ state: 'visible' });
+  await page.locator('#avatar .avatar-image').first().waitFor({ state: 'visible' });
+  const failed = page.locator('#avatar img[src$="missing-avatar.jpg"]');
+  await failed.waitFor({ state: 'attached' });
+  await page.waitForFunction(() => {
+    const img = document.querySelector('#avatar img[src$="missing-avatar.jpg"]');
+    const fallback = img?.closest('.avatar')?.querySelector('.avatar-fallback');
+    return Boolean(img?.hidden && fallback && fallback.getBoundingClientRect().width > 0);
+  });
 }
 
 export async function assertIconsPage(page) {
