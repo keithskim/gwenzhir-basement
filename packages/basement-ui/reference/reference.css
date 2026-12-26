@@ -491,6 +491,19 @@ html.is-sidebar-locked {
   min-height: 0;
   pointer-events: none;
   border-bottom: none;
+  flex-wrap: nowrap;
+}
+
+.home-preview-navbar .navbar-brand,
+.home-preview-navbar .navbar-end,
+.home-preview-navbar .navbar-nav {
+  order: 0;
+}
+
+.home-preview-navbar .navbar-nav {
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  min-width: 0;
 }
 
 .home-preview-navbar .navbar-brand {

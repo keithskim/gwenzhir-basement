@@ -108,11 +108,22 @@
   min-width: 0.5rem;
 }
 
-.sheet-actions,
+/* Header cluster: compact buttons, not the Sheet full-width action group. */
+.sheet-bar .sheet-actions,
 .sheet-subactions {
   display: inline-flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
   align-items: center;
   gap: var(--spacing-xs);
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.sheet-bar .sheet-actions > .btn {
+  flex: 0 0 auto;
+  width: auto;
 }
 
 .sheet-subactions {
@@ -160,17 +171,21 @@
     margin-inline-end: 0;
     padding-inline-start: calc(var(--spacing-s) + var(--spacing-xs));
     min-width: 0;
+    order: 0;
   }
 
   .app-frame--nav:has(.panel--left) > .navbar .navbar-nav {
     /* Sheet inset minus item padding so labels, not hit areas, line up. */
     padding-inline-start: calc(var(--spacing-s) - 0.5rem);
     min-width: 0;
+    order: 0;
+    flex: 1 1 auto;
   }
 
   .app-frame--nav:has(.panel--left) > .navbar .navbar-end {
     margin-inline-start: 0;
     padding-inline-end: var(--spacing-s);
+    order: 0;
   }
 }
 

@@ -3,6 +3,7 @@
 
 .navbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--spacing-s);
   box-sizing: border-box;
@@ -48,10 +49,11 @@
 
 .navbar-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.125rem;
   flex: 1 1 auto;
-  min-width: 0;
+  min-width: min-content;
 }
 
 .navbar-end {
@@ -174,5 +176,21 @@
 @container navbar (max-width: 36rem) {
   .navbar-end .navbar-item-label {
     display: none;
+  }
+
+  /* Brand and actions stay on the first row. Destinations take the next
+     row so labels stay full size and hittable instead of colliding. */
+  .navbar-brand {
+    order: 0;
+  }
+
+  .navbar-end {
+    order: 1;
+  }
+
+  .navbar-nav {
+    order: 2;
+    flex: 1 1 100%;
+    min-width: 0;
   }
 }
