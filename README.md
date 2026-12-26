@@ -64,7 +64,16 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173 for the token and component reference. `npm install` is for the palette audit scripts; the reference page itself is static HTML and CSS.
+Open http://localhost:5173 for the token and component reference. `npm install` is for the palette audit scripts and the automated checks; the reference page itself is static HTML and CSS.
+
+Run the checks locally from `packages/basement-ui`:
+
+```bash
+npx playwright install chromium
+npm run check
+```
+
+They parse CSS, open every reference page under GitHub Pages style serving and under `npm run dev` style serving, including `/icons` as a real page URL, and assert sidebar, panel, sheet, and keyboard behavior in Chromium. GitHub Actions runs the same checks on pull requests and on `main`.
 
 ## Use in an app
 

@@ -16,12 +16,13 @@ audit script and icon regeneration.
 - Run dev server: `npm run dev` (serves the reference page at
   http://localhost:5173 via `npx serve --single`, so paths like `/icons`
   load the same page). This is the primary "app".
-- Lint/check: `npm run audit:colors` (WCAG/APCA/OKLCH palette audit). This is
-  the closest thing to a lint step. Running it rewrites
-  `scripts/palette-audit-report.md` with the current date — that regeneration is
-  an expected side effect, not a source change to commit.
+- Lint/check: `npm run audit:colors` (WCAG/APCA/OKLCH palette audit). Running it
+  rewrites `scripts/palette-audit-report.md` with the current date — that
+  regeneration is an expected side effect, not a source change to commit.
 - Auto-fix palette foregrounds: `npm run audit:colors:fix`.
-- There is no real test suite; `npm test` is a placeholder that exits 1.
+- Automated checks: `npx playwright install chromium` once, then `npm run check`
+  (or `npm test`). CSS parse, Pages-style and dev-style page loads, and Chromium
+  behavior assertions.
 
 Notes:
 

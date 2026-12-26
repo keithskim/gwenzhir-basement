@@ -1,0 +1,54 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  css:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/basement-ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: packages/basement-ui/package-lock.json
+      - run: npm ci
+      - run: npm run check:css
+
+  pages:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/basement-ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: packages/basement-ui/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check:pages
+
+  behavior:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/basement-ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: packages/basement-ui/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check:behavior

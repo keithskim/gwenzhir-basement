@@ -29,6 +29,24 @@ npm run dev
 
 Then visit http://localhost:5173
 
+### Checks
+
+GitHub Actions runs these on every pull request and on pushes to `main`. They use development-only tools and do not add a build step to the library.
+
+```bash
+npm install
+npx playwright install chromium
+npm run check
+```
+
+`npm run check` runs three checks:
+
+- `npm run check:css` parses every CSS file in the repository and fails on syntax errors such as a stray or missing brace.
+- `npm run check:pages` serves the repository the way GitHub Pages does, from the repo root under `/gwenzhir-basement/`, including the root `404.html`. It opens every reference page directly, including `/icons` as a real page URL, and fails on missing files, failed requests, script errors, or a page that does not show its section. The Icons page must also show its gallery. It then repeats the same page loads with `npm run dev` style serving at the domain root.
+- `npm run check:behavior` uses Chromium to assert sidebar hide and show, two sidebar levels with the footer staying put, Panel docked and drawer modes, sheets opening and closing, and keyboard focus moving through controls.
+
+`npm test` runs the same checks.
+
 ### Import into an app
 
 Link fonts, then the full library:
