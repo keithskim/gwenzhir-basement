@@ -47,7 +47,7 @@
   inset-block: 0;
   inset-inline: calc(-1 * var(--menu-hit-pad));
   border-radius: inherit;
-  transition: background-color 0.15s ease;
+  transition: background-color var(--motion-fast) ease;
 }
 
 .menu-item:has(.menu-item-icon) {

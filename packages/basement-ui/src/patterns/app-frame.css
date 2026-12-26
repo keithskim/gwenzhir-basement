@@ -245,7 +245,7 @@
   height: var(--spacing-s);
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.15s ease;
+  transition: opacity var(--motion-fast) ease;
   background: linear-gradient(var(--theme-bg), transparent);
 }
 

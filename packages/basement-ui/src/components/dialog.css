@@ -12,7 +12,7 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.2s ease, visibility 0.2s ease;
+  transition: opacity var(--motion-fade) ease, visibility var(--motion-fade) ease;
 }
 
 .dialog-host.is-dialog-open {

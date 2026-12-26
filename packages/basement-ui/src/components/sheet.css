@@ -1,6 +1,6 @@
 /* Sheet — bottom panel. Content height by default; half height covers half the root;
    fixed height keeps one footprint while the content changes.
-   Slides with --motion-slide, the same travel time as the mockup keyboard. */
+   Slides with --motion-slide, the same travel time as side panels and the mockup keyboard. */
 
 .sheet-host {
   position: fixed;
@@ -278,13 +278,6 @@
 .sheet-actions > .btn + .btn,
 .sheet .btn-group > .btn + .btn {
   margin-inline-start: calc(-1 * var(--hairline));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sheet-host,
-  .sheet {
-    transition: none;
-  }
 }
 
 /* Closed pose stays committed until JS marks the host ready, including a host

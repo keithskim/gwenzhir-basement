@@ -164,6 +164,12 @@ window.addEventListener('popstate', () => {
   syncDocumentTitle(sectionId);
 });
 
+// ── Motion demo ──
+document.querySelector('[data-motion-play]')?.addEventListener('click', event => {
+  const playing = document.getElementById('motion').classList.toggle('is-playing');
+  event.currentTarget.setAttribute('aria-pressed', String(playing));
+});
+
 // ── Tabs demos ──
 document.querySelectorAll('[data-tabs-demo]').forEach(demo => {
   const tablist = demo.querySelector('.tabs[role="tablist"], .tabs');

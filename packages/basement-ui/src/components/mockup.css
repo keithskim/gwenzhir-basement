@@ -355,10 +355,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mockup-keyboard,
   .mockup-keyboard--cycle {
     animation: none;
-    transition: none;
   }
 
   .control-marker--tap,

@@ -87,7 +87,7 @@
     background: var(--theme-bg);
     border-inline-end: 0;
     transform: translateX(-100%);
-    transition: transform 0.22s ease;
+    transition: transform var(--motion-slide) var(--motion-slide-ease);
     overflow: hidden;
   }
 
@@ -99,12 +99,6 @@
   .page > .panel.sidebar.panel--drawer .sidebar-footer {
     margin-top: auto;
     padding-bottom: var(--spacing-m);
-  }
-}
-
-@media (max-width: 43.9375rem) and (prefers-reduced-motion: reduce) {
-  .page > .panel.sidebar.panel--drawer {
-    transition: none;
   }
 }
 

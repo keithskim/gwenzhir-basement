@@ -28,7 +28,7 @@ A few rules already in the library: translucent tokens fill areas that sit over 
 |---|---|
 | [`packages/basement-ui`](packages/basement-ui) | Tokens, base styles, typography, icon utilities, components, patterns, optional scripts, vendored fonts and Solar icons, and the live reference |
 
-The live reference is `packages/basement-ui/index.html`. It covers foundation (colors, typography, measure, layout, icons, graphics), controls, navigation, overlays, feedback, chat chrome, visualization, and patterns such as Page, Layout, App frame, Mockup, Edge fade, Float, and Keyboard. Component markup, subset exports, and script load order are in the [package README](packages/basement-ui/README.md).
+The live reference is `packages/basement-ui/index.html`. It covers foundation (colors, typography, measure, motion, layout, icons, graphics), controls, navigation, overlays, feedback, chat chrome, visualization, and patterns such as Page, Layout, App frame, Mockup, Edge fade, Float, and Keyboard. Component markup, subset exports, and script load order are in the [package README](packages/basement-ui/README.md).
 
 This repository contains the design system. Product apps live elsewhere.
 

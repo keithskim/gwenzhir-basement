@@ -45,6 +45,7 @@
         <a href="/colors" class="sidebar-item" data-section="colors">Colors</a>
         <a href="/typography" class="sidebar-item" data-section="typography">Typography<span class="tag tag--counter" aria-label="New">N</span></a>
         <a href="/measure" class="sidebar-item" data-section="measure">Measure</a>
+        <a href="/motion" class="sidebar-item" data-section="motion">Motion<span class="tag tag--counter" aria-label="New">N</span></a>
         <a href="/layout" class="sidebar-item" data-section="layout">Layout</a>
         <a href="/icons" class="sidebar-item" data-section="icons">Icons<span class="tag tag--counter" aria-label="New">N</span></a>
         <a href="/graphics" class="sidebar-item" data-section="graphics">Graphics<span class="tag tag--counter" aria-label="New">N</span></a>
@@ -178,6 +179,12 @@
                   <span class="spacing-bar spacing-bar--s"></span>
                   <span class="spacing-bar spacing-bar--m"></span>
                 </span>
+              </span>
+            </a>
+            <a href="/motion" class="home-card" data-section="motion">
+              <span class="home-card-title">Motion</span>
+              <span class="home-card-preview" aria-hidden="true">
+                <span class="home-preview-motion"><span></span><span></span><span></span></span>
               </span>
             </a>
             <a href="/layout" class="home-card" data-section="layout">
@@ -2007,6 +2014,60 @@
             <div class="token-value">0.5rem 2rem</div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ── Motion ── -->
+    <section class="section section--component" id="motion">
+      <h2 class="section-label">Motion</h2>
+      <p class="type-paragraph">Three durations cover hover, fades, and slides. Things that move together share one of them, so a drawer, its backdrop, and the list inside it start and stop as one.</p>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Durations</h3>
+        <p class="type-paragraph">Play runs all three. Press it again midway and each one turns back from where it is.</p>
+        <button type="button" class="btn btn--xs btn--default motion-play" data-motion-play aria-pressed="false">Play</button>
+        <div class="type-sample-list type-sample-list--types">
+          <div class="type-sample-item">
+            <div class="box sample-box motion-sample">
+              <div class="motion-block motion-block--fast"></div>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Fast</span>
+              <span class="sample-meta-detail">0.15s ease · Hover, press, small reveals</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box motion-sample">
+              <div class="motion-block motion-block--fade"></div>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Fade</span>
+              <span class="sample-meta-detail">0.2s ease · Appears in place: Dialog, Toast</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box motion-sample">
+              <div class="motion-block motion-block--slide"></div>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Slide</span>
+              <span class="sample-meta-detail">0.24s ease-in-out · Travels: levels, panels, sheets</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Rules</h3>
+        <ul class="type-list">
+          <li>Things that travel use Slide and move with <span class="code">transform</span>.</li>
+          <li>A backdrop or heading uses the timing of the panel it belongs to.</li>
+          <li>Menus and popovers open at once.</li>
+          <li>State changes on the click. Only visibility waits for an exit to finish.</li>
+          <li>Opening and closing use transitions, so either can turn back midway.</li>
+          <li>Only an action animates. First paint and a change of width do not.</li>
+          <li>With reduced motion, all three durations are zero.</li>
+        </ul>
       </div>
     </section>
 

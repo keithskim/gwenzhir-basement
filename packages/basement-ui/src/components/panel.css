@@ -154,7 +154,7 @@
   background: var(--theme-border);
   transform: translate(-50%, -50%);
   opacity: 0;
-  transition: background-color 0.15s ease, height 0.15s ease, opacity 0.15s ease;
+  transition: background-color var(--motion-fast) ease, height var(--motion-fast) ease, opacity var(--motion-fast) ease;
 }
 
 .panel--resizable:is(:hover, [data-presentation-state="hover"]) > .panel-resize-handle::after,
@@ -184,7 +184,7 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.2s ease, visibility 0.2s ease;
+  transition: opacity var(--motion-slide) var(--motion-slide-ease), visibility var(--motion-slide);
 }
 
 /* Host class is toggled by BasementPanel so nested hosts don’t light parent backdrops */
@@ -207,14 +207,14 @@
     max-width: none;
     transform: translateX(-100%);
     visibility: hidden;
-    transition: transform 0.22s ease, visibility 0s linear 0.22s;
+    transition: transform var(--motion-slide) var(--motion-slide-ease), visibility 0s linear var(--motion-slide);
   }
 
   .panel--left.panel--drawer.is-open {
     transform: none;
     visibility: visible;
     box-shadow: var(--shadow-l);
-    transition: transform 0.22s ease, visibility 0s linear 0s;
+    transition: transform var(--motion-slide) var(--motion-slide-ease), visibility 0s;
   }
 
   .panel--left.panel--drawer.panel--drawer-full {
@@ -248,14 +248,14 @@
     max-width: none;
     transform: translateX(100%);
     visibility: hidden;
-    transition: transform 0.22s ease, visibility 0s linear 0.22s;
+    transition: transform var(--motion-slide) var(--motion-slide-ease), visibility 0s linear var(--motion-slide);
   }
 
   .panel--right.panel--drawer.is-open {
     transform: none;
     visibility: visible;
     box-shadow: var(--shadow-l);
-    transition: transform 0.22s ease, visibility 0s linear 0s;
+    transition: transform var(--motion-slide) var(--motion-slide-ease), visibility 0s;
   }
 
   .panel--right.panel--drawer.panel--drawer-full {
@@ -317,12 +317,12 @@
   visibility: hidden;
   pointer-events: none;
   transition:
-    width 0.24s ease-in-out,
-    padding 0.24s ease-in-out,
-    border-width 0.24s ease-in-out,
-    margin-inline-end 0.24s ease-in-out,
-    opacity 0.24s ease-in-out,
-    visibility 0s linear 0.24s;
+    width var(--motion-slide) var(--motion-slide-ease),
+    padding var(--motion-slide) var(--motion-slide-ease),
+    border-width var(--motion-slide) var(--motion-slide-ease),
+    margin-inline-end var(--motion-slide) var(--motion-slide-ease),
+    opacity var(--motion-slide) var(--motion-slide-ease),
+    visibility 0s linear var(--motion-slide);
 }
 
 .panel-host:has(> .panel--collapsible) > .panel-host-main > .panel-toggle ~ * {
@@ -345,24 +345,10 @@
   visibility: visible;
   pointer-events: auto;
   transition:
-    width 0.24s ease-in-out,
-    padding 0.24s ease-in-out,
-    border-width 0.24s ease-in-out,
-    margin-inline-end 0.24s ease-in-out,
-    opacity 0.24s ease-in-out,
+    width var(--motion-slide) var(--motion-slide-ease),
+    padding var(--motion-slide) var(--motion-slide-ease),
+    border-width var(--motion-slide) var(--motion-slide-ease),
+    margin-inline-end var(--motion-slide) var(--motion-slide-ease),
+    opacity var(--motion-slide) var(--motion-slide-ease),
     visibility 0s linear 0s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .panel--drawer,
-  .panel--left.panel--drawer,
-  .panel--left.panel--drawer.is-open,
-  .panel--right.panel--drawer,
-  .panel--right.panel--drawer.is-open,
-  .panel-backdrop,
-  .panel-resize-handle::after,
-  .panel-host:has(> .panel--collapsible) > .panel-host-main > .panel-toggle,
-  .panel-host:has(> .panel--collapsible.is-collapsed) > .panel-host-main > .panel-toggle {
-    transition: none;
-  }
 }
