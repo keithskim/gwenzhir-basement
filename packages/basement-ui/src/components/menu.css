@@ -16,38 +16,13 @@
   gap: 0.125rem;
 }
 
+/* Row layout, hover, and slots are in item.css. */
 .menu-item {
-  all: unset;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--spacing-xs);
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  padding-block: 0.125rem;
-  padding-inline: var(--spacing-xs);
-  border-radius: var(--border-radius-s);
-  font-family: var(--font-base-family);
-  font-weight: var(--font-base-weight);
-  font-size: var(--font-size-xs);
-  line-height: var(--line-height-xs);
   color: var(--theme-fg-body);
-  cursor: pointer;
-  text-decoration: none;
-  -webkit-font-smoothing: antialiased;
-  text-align: left;
 }
 
 .menu-item::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset-block: 0;
   inset-inline: calc(-1 * var(--menu-hit-pad));
-  border-radius: inherit;
-  transition: background-color var(--motion-fast) ease;
 }
 
 .menu-item:has(.menu-item-icon) {
@@ -60,72 +35,12 @@
   height: var(--menu-icon-size);
 }
 
-.menu-item:is(:hover, [data-presentation-state="hover"]) {
-  color: var(--theme-fg);
-}
-
-.menu-item:is(:hover, [data-presentation-state="hover"])::before {
-  background: var(--theme-bg-subtle);
-}
-
-.menu-item-label {
-  flex: 1;
-  min-width: 0;
-  text-align: left;
-}
-
 .menu-item-text {
-  display: inline-flex;
-  align-items: center;
   gap: 0.25rem;
-  flex: 1;
-  min-width: 0;
-}
-
-.menu-item-text .menu-item-label {
-  flex: 0 1 auto;
-}
-
-.menu-item:has(.menu-item-meta) .menu-item-text {
-  flex: 0 1 auto;
-}
-
-.menu-item-meta {
-  flex-shrink: 0;
-  margin-inline-start: auto;
-  font-size: var(--font-size-2xs);
-  line-height: var(--line-height-2xs);
-  color: var(--theme-fg-secondary);
-}
-
-.menu-item .tag {
-  flex-shrink: 0;
-  font-size: var(--font-size-2xs);
-  line-height: 1.2;
-  min-width: calc(var(--font-size-2xs) + 0.125rem);
-  min-height: calc(var(--font-size-2xs) + 0.25rem);
-  padding-block: 0.0625rem;
-  padding-inline: 0.125rem;
 }
 
 .menu-item-icon {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   font-size: 0.875rem;
-  line-height: 1;
-  color: inherit;
-}
-
-.menu-item > .avatar {
-  flex-shrink: 0;
-}
-
-.menu-item:has(> .avatar) .menu-item-label {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .menu-divider {
