@@ -662,7 +662,7 @@ function initOverlayShellDemos() {
           <h2 class="sheet-title" id="sheetMountedOpenTitle">Mounted open</h2>
         </div>
         <div class="sheet-body">
-          <p class="dialog-description">This host was inserted already marked open and still slides from below the edge.</p>
+          <p class="dialog-description">This sheet was added already open, and it still slides in.</p>
         </div>
         <div class="sheet-actions">
           <button type="button" class="btn btn--xs btn--default" data-sheet-close>Close</button>
@@ -1108,7 +1108,7 @@ navigateToSection(initialSection, { replace: true });
     const heading = directory.querySelector('[data-workspace-focus]');
     const copy = directory.querySelector('.workspace-detail .type-paragraph');
     if (heading && title) heading.textContent = title;
-    if (copy && title) copy.textContent = (meta ? meta + ' · ' : '') + 'Inspector detail for ' + title + '.';
+    if (copy && title) copy.textContent = (meta ? meta + ' · ' : '') + 'Last checked on June 1.';
   });
 
   const followLog = document.getElementById('followLatestLog');
