@@ -1806,6 +1806,29 @@ html.is-dark .swatch-face--gray-extra-dark-a { border-color: var(--theme-border)
   width: auto;
 }
 
+/* Hug the control, then grow so the box is at least as wide as the caption. */
+.type-sample-item:has(> .sample-box--fit) {
+  display: grid;
+  grid-template-columns: max-content;
+  justify-self: start;
+  width: max-content;
+  max-width: 100%;
+}
+
+.type-sample-item:has(> .sample-box--fit) > .sample-box--fit,
+.type-sample-item:has(> .sample-box--fit) > .sample-meta {
+  grid-column: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.type-sample-item:has(> .sample-box--fit) > .sample-meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--spacing-s);
+  row-gap: var(--spacing-xs);
+}
+
 .tabs-demo .tabs {
   align-self: center;
 }
