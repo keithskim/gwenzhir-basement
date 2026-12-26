@@ -34,13 +34,19 @@ async function openOne(page, watch, { origin, basePath, label, pagesFallback, se
     }
     await assertSectionVisible(page, sectionId);
     await assertAssetsLoaded(page);
-    if (sectionId === 'avatar' || sectionId === 'icons') {
+    if (sectionId !== 'home') {
       const path = new URL(page.url()).pathname.replace(/\/$/, '');
       if (!path.endsWith(`/${sectionId}`)) {
         throw new Error(`/${sectionId} did not stay on that page URL: ${page.url()}`);
       }
-      if (sectionId === 'avatar') await assertAvatarPage(page);
-      if (sectionId === 'icons') await assertIconsPage(page);
+    }
+    if (sectionId === 'avatar') await assertAvatarPage(page);
+    if (sectionId === 'icons') await assertIconsPage(page);
+    if (['foundation', 'basics', 'controls', 'navigation', 'overlay', 'feedback', 'chat', 'data', 'patterns'].includes(sectionId)) {
+      const cards = await page.locator(`#${sectionId} .home-card`).count();
+      if (cards < 1) throw new Error(`/${sectionId} should list its pages`);
+      const level = await page.locator('#appSidebar').getAttribute('data-level');
+      if (level !== '2') throw new Error(`/${sectionId} should open the second sidebar list`);
     }
     if (watch.problems.length) throw new Error(watch.problems.join('\n    '));
     process.stdout.write('.');

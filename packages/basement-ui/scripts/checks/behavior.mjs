@@ -114,14 +114,68 @@ async function run(page, origin) {
   const after = await page.locator('#keyboard .toggle-switch').isChecked();
   if (after === before) fail('Return should toggle a focused switch');
 
+  // App sidebar: top-level sections, a section page, and a page in that section.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(`${origin}/`, { waitUntil: 'load' });
+  await assertSectionVisible(page, 'home');
+  const appSidebar = page.locator('#appSidebar');
+  if (await appSidebar.getAttribute('data-level') !== '1') fail('home should show the section list');
+  if (!(await appSidebar.locator('[data-sidebar-list="root"]').isVisible())) fail('section list should be visible on home');
+  const appFooter = appSidebar.locator('.sidebar-footer');
+  const footerTopBefore = await appFooter.evaluate(el => el.getBoundingClientRect().top);
+
+  await appSidebar.locator('[data-sidebar-drill="navigation"]').click();
+  await assertSectionVisible(page, 'navigation');
+  if (new URL(page.url()).pathname.replace(/\/$/, '').endsWith('/navigation') === false) {
+    fail(`section click should open /navigation, got ${page.url()}`);
+  }
+  await page.waitForFunction(() => document.getElementById('appSidebar')?.getAttribute('data-level') === '2');
+  if (!(await appSidebar.locator('[data-sidebar-list="navigation"]').isVisible())) fail('navigation pages did not open');
+  if (!(await appSidebar.locator('[data-sidebar-list="navigation"] [data-section="tab-bar"]').isVisible())) {
+    fail('tab bar should be in the navigation list');
+  }
+  const footerTopAfter = await appFooter.evaluate(el => el.getBoundingClientRect().top);
+  if (Math.abs(footerTopAfter - footerTopBefore) > 1) fail('app sidebar footer moved between levels');
+
+  await appSidebar.locator('[data-sidebar-list="navigation"] [data-section="tab-bar"]').click();
+  await assertSectionVisible(page, 'tab-bar');
+  if (await appSidebar.getAttribute('data-level') !== '2') fail('a page in a section should keep the second list');
+
+  await appSidebar.locator('[data-sidebar-back]').click();
+  await page.waitForFunction(() => document.getElementById('appSidebar')?.getAttribute('data-level') === '1');
+  await assertSectionVisible(page, 'tab-bar');
+
+  await page.goto(`${origin}/avatar`, { waitUntil: 'load' });
+  await assertSectionVisible(page, 'avatar');
+  if (await appSidebar.getAttribute('data-level') !== '2') fail('/avatar should open the Basics list');
+  if (!(await appSidebar.locator('[data-sidebar-list="basics"] [data-section="avatar"].is-active').count())) {
+    fail('/avatar should mark Avatar in the Basics list');
+  }
+
+  await page.goto(`${origin}/keyboard`, { waitUntil: 'load' });
+  await assertSectionVisible(page, 'keyboard');
+  if (!(await page.locator('#keyboard .section-label').filter({ hasText: 'Focus' }).count())) {
+    fail('/keyboard should still open the Focus page');
+  }
+
+  await page.goto(`${origin}/base`, { waitUntil: 'load' });
+  await assertSectionVisible(page, 'basics');
+
+  await page.goto(`${origin}/#tabs`, { waitUntil: 'load' });
+  await assertSectionVisible(page, 'tabs');
+
   // App sidebar hide and show on a narrow viewport.
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${origin}/`, { waitUntil: 'load' });
   await assertSectionVisible(page, 'home');
-  const appSidebar = page.locator('#appSidebar');
   if (await appSidebar.evaluate(el => el.classList.contains('is-open'))) fail('narrow app sidebar should start closed');
   await page.locator('#sidebarToggle').click();
   await page.waitForFunction(() => document.getElementById('appSidebar')?.classList.contains('is-open'));
+  await appSidebar.locator('[data-sidebar-drill="controls"]').click();
+  await assertSectionVisible(page, 'controls');
+  await page.locator('#sidebarToggle').click();
+  await page.waitForFunction(() => document.getElementById('appSidebar')?.classList.contains('is-open'));
+  if (!(await appSidebar.locator('[data-sidebar-list="controls"]').isVisible())) fail('narrow sidebar should show the open section');
   await page.locator('#sidebarToggle').click();
   await page.waitForFunction(() => !document.getElementById('appSidebar')?.classList.contains('is-open'));
 

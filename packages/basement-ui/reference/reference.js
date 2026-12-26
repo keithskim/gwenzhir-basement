@@ -95,11 +95,89 @@ const SECTION_ALIASES = {
   'graph-density': 'graph',
   'mega-menu': 'menu',
   'nav-bar': 'navbar',
+  'base': 'basics',
+  'visualization': 'data',
+  'focus': 'keyboard',
 };
+
+const PAGE_SECTIONS = {
+  colors: 'foundation',
+  typography: 'foundation',
+  measure: 'foundation',
+  motion: 'foundation',
+  layout: 'foundation',
+  icons: 'foundation',
+  graphics: 'foundation',
+  box: 'basics',
+  button: 'basics',
+  tag: 'basics',
+  code: 'basics',
+  'status-chip': 'basics',
+  pairs: 'basics',
+  mention: 'basics',
+  avatar: 'basics',
+  profile: 'basics',
+  'app-icon': 'basics',
+  progress: 'basics',
+  spinner: 'basics',
+  toggle: 'controls',
+  rating: 'controls',
+  slider: 'controls',
+  'text-input': 'controls',
+  form: 'controls',
+  'settings-list': 'controls',
+  datetime: 'controls',
+  dropdown: 'controls',
+  filter: 'controls',
+  player: 'controls',
+  tabs: 'navigation',
+  menu: 'navigation',
+  navbar: 'navigation',
+  'tab-bar': 'navigation',
+  sidebar: 'navigation',
+  footer: 'navigation',
+  tooltip: 'overlay',
+  dialog: 'overlay',
+  sheet: 'overlay',
+  toast: 'overlay',
+  prompt: 'overlay',
+  alert: 'feedback',
+  activity: 'feedback',
+  'chat-rooms': 'chat',
+  messages: 'chat',
+  composition: 'chat',
+  table: 'data',
+  timeline: 'data',
+  calendar: 'data',
+  graph: 'data',
+  'app-frame': 'patterns',
+  panel: 'patterns',
+  'content-block': 'patterns',
+  mockup: 'patterns',
+  'edge-fade': 'patterns',
+  float: 'patterns',
+  keyboard: 'patterns',
+};
+
+const SECTION_IDS = new Set([
+  'foundation', 'basics', 'controls', 'navigation', 'overlay',
+  'feedback', 'chat', 'data', 'patterns',
+]);
 
 function resolveSectionId(sectionId) {
   if (!sectionId) return sectionId;
   return SECTION_ALIASES[sectionId] || sectionId;
+}
+
+function sidebarListFor(sectionId) {
+  if (SECTION_IDS.has(sectionId)) return sectionId;
+  return PAGE_SECTIONS[sectionId] || 'root';
+}
+
+function syncAppSidebarLevel(sectionId, { focus = false } = {}) {
+  if (!appSidebar || !window.BasementSidebarLevels) return;
+  const listId = sidebarListFor(sectionId);
+  window.BasementSidebarLevels.show(appSidebar, listId, { focus });
 }
 
 function activateSection(sectionId) {
@@ -114,10 +192,14 @@ function activateSection(sectionId) {
   sections.forEach(s => s.classList.remove('is-active'));
   section.classList.add('is-active');
   window.scrollTo(0, 0);
+  syncAppSidebarLevel(sectionId);
   requestAnimationFrame(() => {
     syncColumnOverlay();
     if (window.BasementEdgeFade) {
       section.querySelectorAll('.sidebar-nav').forEach(nav => {
+        window.BasementEdgeFade.wire(nav, 'y');
+      });
+      appSidebar?.querySelectorAll('.sidebar-nav').forEach(nav => {
         window.BasementEdgeFade.wire(nav, 'y');
       });
     }
@@ -153,7 +235,7 @@ navItems.forEach(item => {
   });
 });
 
-document.querySelectorAll('.home-card[data-section]').forEach(card => {
+document.querySelectorAll('.home-card[data-section], .home-index-label a[data-section]').forEach(card => {
   card.addEventListener('click', event => {
     if (card.tagName === 'A' && isModifiedClick(event)) return;
     event.preventDefault();
@@ -176,6 +258,20 @@ window.addEventListener('popstate', () => {
   localStorage.setItem(SECTION_STORAGE_KEY, sectionId);
   syncDocumentTitle(sectionId);
 });
+
+if (appSidebar) {
+  appSidebar.addEventListener('basement-sidebar-levels', event => {
+    if (event.detail && event.detail.id === 'root') {
+      navItems.forEach(n => {
+        if (SECTION_IDS.has(n.dataset.section)) {
+          n.classList.toggle('is-active', n.dataset.section === sidebarListFor(
+            document.querySelector('.section.is-active')?.id || DEFAULT_SECTION,
+          ));
+        }
+      });
+    }
+  });
+}
 
 // ── Motion demo ──
 document.querySelector('[data-motion-play]')?.addEventListener('click', event => {
