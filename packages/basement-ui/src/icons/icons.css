@@ -1,29 +1,40 @@
-/* Phosphor icon size utilities */
-.ph {
+/* Icon size utilities for Solar Linear and Bold */
+.ph,
+.ph-fill {
   line-height: 1;
 }
 
 .icon--s.ph,
-.ph.icon--s {
+.ph.icon--s,
+.icon--s.ph-fill,
+.ph-fill.icon--s {
   font-size: 0.75rem;
 }
 
 .icon--m.ph,
-.ph.icon--m {
+.ph.icon--m,
+.icon--m.ph-fill,
+.ph-fill.icon--m {
   font-size: 1rem;
 }
 
 .icon--l.ph,
-.ph.icon--l {
+.ph.icon--l,
+.icon--l.ph-fill,
+.ph-fill.icon--l {
   font-size: 1.25rem;
 }
 
 .icon--xl.ph,
-.ph.icon--xl {
+.ph.icon--xl,
+.icon--xl.ph-fill,
+.ph-fill.icon--xl {
   font-size: 1.5rem;
 }
 
 .icon--2xl.ph,
-.ph.icon--2xl {
+.ph.icon--2xl,
+.icon--2xl.ph-fill,
+.ph-fill.icon--2xl {
   font-size: 2.25rem;
 }

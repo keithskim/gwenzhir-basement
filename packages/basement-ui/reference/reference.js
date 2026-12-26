@@ -148,6 +148,10 @@ document.querySelectorAll('[data-tabs-demo]').forEach(demo => {
       tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
       tab.tabIndex = isActive ? 0 : -1;
       if (panel && demo.contains(panel)) panel.hidden = !isActive;
+      tab.querySelectorAll('.ph, .ph-fill').forEach(icon => {
+        icon.classList.toggle('ph-fill', isActive);
+        icon.classList.add('ph');
+      });
     });
 
     if (focus) activeTab.focus();
@@ -645,25 +649,26 @@ function appIconPhClass(iconName) {
   return iconName.startsWith('ph-') ? iconName : `ph-${iconName}`;
 }
 
-function parsePseudoContent(value) {
-  if (!value || value === 'none') return '';
-  let raw = value.trim();
-  if ((raw.startsWith('"') && raw.endsWith('"')) || (raw.startsWith("'") && raw.endsWith("'"))) {
-    raw = raw.slice(1, -1);
-  }
-  return raw.replace(/\\([0-9a-fA-F]{1,6})\s?/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
-    .replace(/\\(.)/g, '$1');
-}
-
-function glyphForPhClass(phClass) {
+function maskUrlForPhClass(phClass) {
   const probe = document.createElement('i');
   probe.className = `ph ${phClass}`;
   probe.setAttribute('aria-hidden', 'true');
   probe.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;';
   document.body.appendChild(probe);
-  const glyph = parsePseudoContent(getComputedStyle(probe, '::before').content);
+  const style = getComputedStyle(probe);
+  const mask = style.webkitMaskImage || style.maskImage;
   probe.remove();
-  return glyph;
+  const match = mask && mask.match(/url\(["']?([^"')]+)["']?\)/);
+  return match ? match[1] : '';
+}
+
+function loadMaskImage(url) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error(`Missing icon image for ${url}`));
+    image.src = url;
+  });
 }
 
 function tokenColor(name, fallback) {
@@ -683,10 +688,9 @@ function roundRectPath(ctx, x, y, size, radius) {
 }
 
 async function renderAppIconCanvas(phClass, size, scheme = 'dark') {
-  await document.fonts.load(`${Math.round(size * 0.55)}px Phosphor`);
-  await document.fonts.ready;
-  const glyph = glyphForPhClass(phClass);
-  if (!glyph) throw new Error(`Missing glyph for ${phClass}`);
+  const maskUrl = maskUrlForPhClass(phClass);
+  if (!maskUrl) throw new Error(`Missing glyph for ${phClass}`);
+  const icon = await loadMaskImage(maskUrl);
 
   const canvas = document.createElement('canvas');
   canvas.width = size;
@@ -697,6 +701,9 @@ async function renderAppIconCanvas(phClass, size, scheme = 'dark') {
   const lightGray = tokenColor('--color-light-gray', '#E8E9E2');
   const dark = scheme !== 'light';
   const radius = size * 0.125;
+  const mark = size * 0.55;
+  const markX = (size - mark) / 2;
+  const markY = (size - mark) / 2;
 
   ctx.clearRect(0, 0, size, size);
   ctx.fillStyle = dark ? black : white;
@@ -710,12 +717,15 @@ async function renderAppIconCanvas(phClass, size, scheme = 'dark') {
     ctx.stroke();
   }
 
-  ctx.fillStyle = dark ? white : black;
-  ctx.font = `${size * 0.55}px Phosphor`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  // Optical center: Phosphor glyphs sit slightly high with alphabetic metrics.
-  ctx.fillText(glyph, size / 2, size / 2 + size * 0.02);
+  const markCanvas = document.createElement('canvas');
+  markCanvas.width = mark;
+  markCanvas.height = mark;
+  const markCtx = markCanvas.getContext('2d');
+  markCtx.fillStyle = dark ? white : black;
+  markCtx.fillRect(0, 0, mark, mark);
+  markCtx.globalCompositeOperation = 'destination-in';
+  markCtx.drawImage(icon, 0, 0, mark, mark);
+  ctx.drawImage(markCanvas, markX, markY);
   return canvas;
 }
 

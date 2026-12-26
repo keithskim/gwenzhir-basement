@@ -145,7 +145,7 @@
   padding-block-end: 0;
 }
 
-/* Phone status — time, signal, and battery. Icons are Phosphor; the time is text. */
+/* Phone status — time, signal, and battery. Icons follow the Solar set; the time is text. */
 
 .mockup-status {
   display: flex;

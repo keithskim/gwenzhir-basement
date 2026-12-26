@@ -9,10 +9,8 @@
     href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.2.5/files/inter-latin-wght-normal.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin
     href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/woff2/PretendardVariable.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin
-    href="vendor/phosphor/regular/Phosphor.woff2">
   <link rel="stylesheet" href="vendor/source-han/fonts.css">
-  <link rel="stylesheet" href="vendor/phosphor/regular/style.css">
+  <link rel="stylesheet" href="vendor/solar/solar.css">
   <link rel="stylesheet" href="src/index.css">
   <link rel="stylesheet" href="reference/reference.css">
 </head>
@@ -47,7 +45,7 @@
         <button type="button" class="sidebar-item" data-section="typography">Typography<span class="tag tag--counter" aria-label="New">N</span></button>
         <button type="button" class="sidebar-item" data-section="measure">Measure</button>
         <button type="button" class="sidebar-item" data-section="layout">Layout</button>
-        <button type="button" class="sidebar-item" data-section="icons">Icons</button>
+        <button type="button" class="sidebar-item" data-section="icons">Icons<span class="tag tag--counter" aria-label="New">N</span></button>
         <button type="button" class="sidebar-item" data-section="graphics">Graphics<span class="tag tag--counter" aria-label="New">N</span></button>
       </div>
       <div class="sidebar-group">
@@ -2329,7 +2327,7 @@
 
       <div class="border-group">
         <h3 class="subsection-label">Sizes</h3>
-        <p class="type-paragraph"><a class="link" href="https://phosphoricons.com/" target="_blank" rel="noopener noreferrer">Phosphor Icons</a> regular weight, vendored for offline use. Icon sizes S, M, L, XL, and 2XL map to 0.75, 1, 1.25, 1.5, and 2.25rem.</p>
+        <p class="type-paragraph"><a class="link" href="https://github.com/480-Design/Solar-Icon-Set" target="_blank" rel="noopener noreferrer">Solar Icons</a> by 480 Design, <a class="link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Linear for the default outline, Bold when filled. Linear stroke is 1.8 on a 24×24 canvas. Color follows current text. Icon sizes S, M, L, XL, and 2XL map to 0.75, 1, 1.25, 1.5, and 2.25rem.</p>
         <div class="col-row col-row--icon-sizes">
           <div>
             <div class="icon-face icon-face--s"><i class="ph ph-gear" aria-hidden="true"></i></div>
@@ -2355,6 +2353,60 @@
             <div class="icon-face icon-face--2xl"><i class="ph ph-gear" aria-hidden="true"></i></div>
             <div class="token-name">2XL</div>
             <div class="token-value">2.25rem</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Styles</h3>
+        <div class="col-row col-row--icons">
+          <div>
+            <div class="icon-face icon-face--l"><i class="ph ph-chat-circle" aria-hidden="true"></i></div>
+            <div class="token-name">Linear</div>
+            <div class="token-value">Chat</div>
+          </div>
+          <div>
+            <div class="icon-face icon-face--l"><i class="ph-fill ph-chat-circle" aria-hidden="true"></i></div>
+            <div class="token-name">Bold</div>
+            <div class="token-value">Chat</div>
+          </div>
+          <div>
+            <div class="icon-face icon-face--s"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></div>
+            <div class="token-name">Search</div>
+            <div class="token-value">S</div>
+          </div>
+          <div>
+            <div class="icon-face icon-face--s"><i class="ph ph-gear" aria-hidden="true"></i></div>
+            <div class="token-name">Settings</div>
+            <div class="token-value">S</div>
+          </div>
+        </div>
+        <div class="type-sample-list" style="margin-top: var(--spacing-s);">
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <div class="tabs-demo" data-tabs-demo>
+                <div class="tabs tabs--icon" role="tablist" aria-label="Chat tabs" data-tabs-collapse="off">
+                  <button type="button" class="tab is-active" id="tab-icon-style-chat" role="tab" aria-selected="true" aria-controls="panel-icon-style-chat">
+                    <i class="ph ph-fill ph-chat-circle icon--m" aria-hidden="true"></i>
+                    <span class="tab-label">Chat</span>
+                  </button>
+                  <button type="button" class="tab" id="tab-icon-style-home" role="tab" aria-selected="false" aria-controls="panel-icon-style-home" tabindex="-1">
+                    <i class="ph ph-house icon--m" aria-hidden="true"></i>
+                    <span class="tab-label">Home</span>
+                  </button>
+                </div>
+                <div class="tab-panel tabs-demo-panel" id="panel-icon-style-chat" role="tabpanel" aria-labelledby="tab-icon-style-chat">
+                  Selected tab uses Bold.
+                </div>
+                <div class="tab-panel tabs-demo-panel" id="panel-icon-style-home" role="tabpanel" aria-labelledby="tab-icon-style-home" hidden>
+                  Resting tab uses Linear.
+                </div>
+              </div>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Tabs</span>
+              <span class="sample-meta-detail">Linear at rest · Bold when selected</span>
+            </div>
           </div>
         </div>
       </div>
@@ -3398,7 +3450,7 @@
                     aria-selected="true"
                     aria-controls="panel-icon-home"
                   >
-                    <i class="ph ph-house icon--m" aria-hidden="true"></i>
+                    <i class="ph ph-fill ph-house icon--m" aria-hidden="true"></i>
                     <span class="tab-label">Home</span>
                   </button>
                   <button
