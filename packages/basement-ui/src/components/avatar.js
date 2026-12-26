@@ -5,7 +5,7 @@
  */
 (function () {
   function imageOf(avatar) {
-    return avatar.querySelector(':scope > img, :scope > .avatar-image');
+    return avatar.querySelector(':scope > img, :scope > .avatar-image, :scope > .avatar-photo > img, :scope > .avatar-photo > .avatar-image');
   }
 
   function failed(img) {
