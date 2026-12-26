@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <title>Basement UI</title>
+  <base href="/">
   <script src="src/components/theme.js"></script>
   <link rel="preload" as="font" type="font/woff2" crossorigin
     href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.2.5/files/inter-latin-wght-normal.woff2">
@@ -34,90 +35,90 @@
     </button>
 
   <aside class="panel panel--left panel--drawer panel--drawer-full sidebar" id="appSidebar" style="--panel-drawer-at: 43.9375rem;">
-    <button type="button" class="sidebar-title is-active" id="sidebarHomeBtn" aria-label="Basement UI">
+    <a href="/" class="sidebar-title is-active" id="sidebarHomeBtn" aria-label="Basement UI">
       <i class="ph ph-bounding-box icon--2xl" aria-hidden="true"></i>
-    </button>
+    </a>
     <div class="sidebar-byline">@gwenzhir</div>
     <nav class="sidebar-nav">
       <div class="sidebar-group">
         <div class="sidebar-group-label">Foundation</div>
-        <button type="button" class="sidebar-item" data-section="colors">Colors</button>
-        <button type="button" class="sidebar-item" data-section="typography">Typography<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="measure">Measure</button>
-        <button type="button" class="sidebar-item" data-section="layout">Layout</button>
-        <button type="button" class="sidebar-item" data-section="icons">Icons<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="graphics">Graphics<span class="tag tag--counter" aria-label="New">N</span></button>
+        <a href="/colors" class="sidebar-item" data-section="colors">Colors</a>
+        <a href="/typography" class="sidebar-item" data-section="typography">Typography<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/measure" class="sidebar-item" data-section="measure">Measure</a>
+        <a href="/layout" class="sidebar-item" data-section="layout">Layout</a>
+        <a href="/icons" class="sidebar-item" data-section="icons">Icons<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/graphics" class="sidebar-item" data-section="graphics">Graphics<span class="tag tag--counter" aria-label="New">N</span></a>
       </div>
       <div class="sidebar-group">
         <div class="sidebar-group-label">Base</div>
-        <button type="button" class="sidebar-item" data-section="box">Box<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="button">Button<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="tag">Tag<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="code">Code</button>
-        <button type="button" class="sidebar-item" data-section="status-chip">Status Chip</button>
-        <button type="button" class="sidebar-item" data-section="pairs">Pairs</button>
-        <button type="button" class="sidebar-item" data-section="mention">Mention<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="avatar">Avatar</button>
-        <button type="button" class="sidebar-item" data-section="profile">Profile<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="app-icon">App Icon</button>
-        <button type="button" class="sidebar-item" data-section="progress">Progress</button>
-        <button type="button" class="sidebar-item" data-section="spinner">Spinner</button>
+        <a href="/box" class="sidebar-item" data-section="box">Box<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/button" class="sidebar-item" data-section="button">Button<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/tag" class="sidebar-item" data-section="tag">Tag<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/code" class="sidebar-item" data-section="code">Code</a>
+        <a href="/status-chip" class="sidebar-item" data-section="status-chip">Status Chip</a>
+        <a href="/pairs" class="sidebar-item" data-section="pairs">Pairs</a>
+        <a href="/mention" class="sidebar-item" data-section="mention">Mention<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/avatar" class="sidebar-item" data-section="avatar">Avatar</a>
+        <a href="/profile" class="sidebar-item" data-section="profile">Profile<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/app-icon" class="sidebar-item" data-section="app-icon">App Icon</a>
+        <a href="/progress" class="sidebar-item" data-section="progress">Progress</a>
+        <a href="/spinner" class="sidebar-item" data-section="spinner">Spinner</a>
       </div>
       <div class="sidebar-group">
         <div class="sidebar-group-label">Controls</div>
-        <button type="button" class="sidebar-item" data-section="tabs">Tabs<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="toggle">Toggle<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="rating">Rating<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="slider">Slider<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="text-input">Text Input</button>
-        <button type="button" class="sidebar-item" data-section="form">Form<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="datetime">Datetime<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="filter">Filter<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="player">Player</button>
+        <a href="/tabs" class="sidebar-item" data-section="tabs">Tabs<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/toggle" class="sidebar-item" data-section="toggle">Toggle<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/rating" class="sidebar-item" data-section="rating">Rating<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/slider" class="sidebar-item" data-section="slider">Slider<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/text-input" class="sidebar-item" data-section="text-input">Text Input</a>
+        <a href="/form" class="sidebar-item" data-section="form">Form<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/datetime" class="sidebar-item" data-section="datetime">Datetime<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/filter" class="sidebar-item" data-section="filter">Filter<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/player" class="sidebar-item" data-section="player">Player</a>
       </div>
       <div class="sidebar-group">
         <div class="sidebar-group-label">Navigation</div>
-        <button type="button" class="sidebar-item" data-section="menu">Menu<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="dropdown">Dropdown</button>
-        <button type="button" class="sidebar-item" data-section="navbar">Nav bar<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="sidebar">Sidebar<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="panel">Panel<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="footer">Footer<span class="tag tag--counter" aria-label="New">N</span></button>
+        <a href="/menu" class="sidebar-item" data-section="menu">Menu<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/dropdown" class="sidebar-item" data-section="dropdown">Dropdown</a>
+        <a href="/navbar" class="sidebar-item" data-section="navbar">Nav bar<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/sidebar" class="sidebar-item" data-section="sidebar">Sidebar<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/panel" class="sidebar-item" data-section="panel">Panel<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/footer" class="sidebar-item" data-section="footer">Footer<span class="tag tag--counter" aria-label="New">N</span></a>
       </div>
       <div class="sidebar-group">
         <div class="sidebar-group-label">Overlay</div>
-        <button type="button" class="sidebar-item" data-section="tooltip">Tooltip<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="dialog">Dialog</button>
-        <button type="button" class="sidebar-item" data-section="sheet">Sheet<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="toast">Toast</button>
-        <button type="button" class="sidebar-item" data-section="prompt">Prompt</button>
+        <a href="/tooltip" class="sidebar-item" data-section="tooltip">Tooltip<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/dialog" class="sidebar-item" data-section="dialog">Dialog</a>
+        <a href="/sheet" class="sidebar-item" data-section="sheet">Sheet<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/toast" class="sidebar-item" data-section="toast">Toast</a>
+        <a href="/prompt" class="sidebar-item" data-section="prompt">Prompt</a>
       </div>
       <div class="sidebar-group">
         <div class="sidebar-group-label">Feedback</div>
-        <button type="button" class="sidebar-item" data-section="alert">Alert</button>
-        <button type="button" class="sidebar-item" data-section="activity">Activity<span class="tag tag--counter" aria-label="New">N</span></button>
+        <a href="/alert" class="sidebar-item" data-section="alert">Alert</a>
+        <a href="/activity" class="sidebar-item" data-section="activity">Activity<span class="tag tag--counter" aria-label="New">N</span></a>
       </div>
       <div class="sidebar-group">
         <div class="sidebar-group-label">Chat</div>
-        <button type="button" class="sidebar-item" data-section="chat-rooms">Chat rooms<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="messages">Messages<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="composition">Composition<span class="tag tag--counter" aria-label="New">N</span></button>
+        <a href="/chat-rooms" class="sidebar-item" data-section="chat-rooms">Chat rooms<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/messages" class="sidebar-item" data-section="messages">Messages<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/composition" class="sidebar-item" data-section="composition">Composition<span class="tag tag--counter" aria-label="New">N</span></a>
       </div>
       <div class="sidebar-group">
         <div class="sidebar-group-label">Visualization</div>
-        <button type="button" class="sidebar-item" data-section="content-block">Content Block</button>
-        <button type="button" class="sidebar-item" data-section="table">Table<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="timeline">Timeline</button>
-        <button type="button" class="sidebar-item" data-section="calendar">Calendar</button>
-        <button type="button" class="sidebar-item" data-section="graph">Graph</button>
+        <a href="/content-block" class="sidebar-item" data-section="content-block">Content Block</a>
+        <a href="/table" class="sidebar-item" data-section="table">Table<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/timeline" class="sidebar-item" data-section="timeline">Timeline</a>
+        <a href="/calendar" class="sidebar-item" data-section="calendar">Calendar</a>
+        <a href="/graph" class="sidebar-item" data-section="graph">Graph</a>
       </div>
       <div class="sidebar-group">
         <div class="sidebar-group-label">Patterns</div>
-        <button type="button" class="sidebar-item" data-section="app-frame">App frame</button>
-        <button type="button" class="sidebar-item" data-section="mockup">Mockup</button>
-        <button type="button" class="sidebar-item" data-section="edge-fade">Edge fade<span class="tag tag--counter" aria-label="New">N</span></button>
-        <button type="button" class="sidebar-item" data-section="float">Float</button>
-        <button type="button" class="sidebar-item" data-section="keyboard">Keyboard<span class="tag tag--counter" aria-label="New">N</span></button>
+        <a href="/app-frame" class="sidebar-item" data-section="app-frame">App frame</a>
+        <a href="/mockup" class="sidebar-item" data-section="mockup">Mockup</a>
+        <a href="/edge-fade" class="sidebar-item" data-section="edge-fade">Edge fade<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/float" class="sidebar-item" data-section="float">Float</a>
+        <a href="/keyboard" class="sidebar-item" data-section="keyboard">Keyboard<span class="tag tag--counter" aria-label="New">N</span></a>
       </div>
     </nav>
     <div class="sidebar-footer">
@@ -148,7 +149,7 @@
         <div class="home-index-group">
           <h3 class="home-index-label">Foundation</h3>
           <div class="home-index-grid">
-            <button type="button" class="home-card" data-section="colors">
+            <a href="/colors" class="home-card" data-section="colors">
               <span class="home-card-title">Colors</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="home-preview-swatches">
@@ -159,8 +160,8 @@
                   <span class="home-preview-swatch home-preview-swatch--blue"></span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="typography">
+            </a>
+            <a href="/typography" class="home-card" data-section="typography">
               <span class="home-card-title">Typography</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="home-preview-type">
@@ -168,8 +169,8 @@
                   <span class="font-size-sample font-size-sample--m">Aa</span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="measure">
+            </a>
+            <a href="/measure" class="home-card" data-section="measure">
               <span class="home-card-title">Measure</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="home-preview-measure">
@@ -178,16 +179,16 @@
                   <span class="spacing-bar spacing-bar--m"></span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="layout">
+            </a>
+            <a href="/layout" class="home-card" data-section="layout">
               <span class="home-card-title">Layout</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="home-preview-columns">
                   <span></span><span></span><span></span><span></span><span></span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="icons">
+            </a>
+            <a href="/icons" class="home-card" data-section="icons">
               <span class="home-card-title">Icons</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="home-preview-icons">
@@ -196,44 +197,44 @@
                   <i class="ph ph-magnifying-glass icon--m" aria-hidden="true"></i>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="graphics">
+            </a>
+            <a href="/graphics" class="home-card" data-section="graphics">
               <span class="home-card-title">Graphics</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="home-preview-photo img-placeholder">
                   <img src="reference/photos/camp.jpg" alt="">
                 </span>
               </span>
-            </button>
+            </a>
           </div>
         </div>
 
         <div class="home-index-group">
           <h3 class="home-index-label">Base</h3>
           <div class="home-index-grid">
-            <button type="button" class="home-card" data-section="box">
+            <a href="/box" class="home-card" data-section="box">
               <span class="home-card-title">Box</span>
               <span class="home-card-preview home-card-preview--text">Lined panel · Optional resize</span>
-            </button>
-            <button type="button" class="home-card" data-section="button">
+            </a>
+            <a href="/button" class="home-card" data-section="button">
               <span class="home-card-title">Button</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="btn btn--xs btn--accent">Save</span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="tag">
+            </a>
+            <a href="/tag" class="home-card" data-section="tag">
               <span class="home-card-title">Tag</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="tag tag--xs">Design</span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="code">
+            </a>
+            <a href="/code" class="home-card" data-section="code">
               <span class="home-card-title">Code</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="code code--xs">token</span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="status-chip">
+            </a>
+            <a href="/status-chip" class="home-card" data-section="status-chip">
               <span class="home-card-title">Status Chip</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="status-chip status-chip--affirm">
@@ -241,8 +242,8 @@
                   <span class="status-chip-label">Active</span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="pairs">
+            </a>
+            <a href="/pairs" class="home-card" data-section="pairs">
               <span class="home-card-title">Pairs</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="pairs">
@@ -258,22 +259,22 @@
                   </span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="mention">
+            </a>
+            <a href="/mention" class="home-card" data-section="mention">
               <span class="home-card-title">Mention</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="mention mention--xs">
                   <span class="mention-label">@gwenzhir</span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="avatar">
+            </a>
+            <a href="/avatar" class="home-card" data-section="avatar">
               <span class="home-card-title">Avatar</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="avatar avatar--s"><span class="avatar-fallback">G</span></span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="profile">
+            </a>
+            <a href="/profile" class="home-card" data-section="profile">
               <span class="home-card-title">Profile</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="profile-item profile-item--xs">
@@ -283,14 +284,14 @@
                   </span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="app-icon">
+            </a>
+            <a href="/app-icon" class="home-card" data-section="app-icon">
               <span class="home-card-title">App Icon</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="app-icon app-icon--s"><i class="ph ph-bounding-box" aria-hidden="true"></i></span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="progress">
+            </a>
+            <a href="/progress" class="home-card" data-section="progress">
               <span class="home-card-title">Progress</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="progress home-preview-progress" style="--progress: 40%;">
@@ -299,20 +300,20 @@
                   </span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="spinner">
+            </a>
+            <a href="/spinner" class="home-card" data-section="spinner">
               <span class="home-card-title">Spinner</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="spinner spinner--m"></span>
               </span>
-            </button>
+            </a>
           </div>
         </div>
 
         <div class="home-index-group">
           <h3 class="home-index-label">Controls</h3>
           <div class="home-index-grid">
-            <button type="button" class="home-card" data-section="tabs">
+            <a href="/tabs" class="home-card" data-section="tabs">
               <span class="home-card-title">Tabs</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="tabs home-preview-tabs">
@@ -320,14 +321,14 @@
                   <span class="tab">Activity</span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="toggle">
+            </a>
+            <a href="/toggle" class="home-card" data-section="toggle">
               <span class="home-card-title">Toggle</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="toggle-switch home-preview-toggle"></span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="rating">
+            </a>
+            <a href="/rating" class="home-card" data-section="rating">
               <span class="home-card-title">Rating</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="rating">
@@ -338,16 +339,16 @@
                   <span class="rating-star"><i class="ph ph-star icon--m" aria-hidden="true"></i></span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="slider">
+            </a>
+            <a href="/slider" class="home-card" data-section="slider">
               <span class="home-card-title">Slider</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="slider home-preview-slider" style="--slider-min: 20%; --slider-max: 70%;">
                   <span class="slider-track"><span class="slider-fill"></span></span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="text-input">
+            </a>
+            <a href="/text-input" class="home-card" data-section="text-input">
               <span class="home-card-title">Text Input</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="text-input home-preview-field">
@@ -355,8 +356,8 @@
                   <input class="input" type="search" placeholder="Search" tabindex="-1" readonly>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="form">
+            </a>
+            <a href="/form" class="home-card" data-section="form">
               <span class="home-card-title">Form</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="control-row home-preview-control">
@@ -364,8 +365,8 @@
                   Remember me
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="datetime">
+            </a>
+            <a href="/datetime" class="home-card" data-section="datetime">
               <span class="home-card-title">Datetime</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="datetime-input input home-preview-datetime">
@@ -373,8 +374,8 @@
                   <i class="ph ph-calendar datetime-icon" aria-hidden="true"></i>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="filter">
+            </a>
+            <a href="/filter" class="home-card" data-section="filter">
               <span class="home-card-title">Filter</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="filter-rule-chip home-preview-filter">
@@ -384,8 +385,8 @@
                   </span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="player">
+            </a>
+            <a href="/player" class="home-card" data-section="player">
               <span class="home-card-title">Player</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="player home-preview-player">
@@ -399,14 +400,14 @@
                   </span>
                 </span>
               </span>
-            </button>
+            </a>
           </div>
         </div>
 
         <div class="home-index-group">
           <h3 class="home-index-label">Navigation</h3>
           <div class="home-index-grid">
-            <button type="button" class="home-card" data-section="menu">
+            <a href="/menu" class="home-card" data-section="menu">
               <span class="home-card-title">Menu</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="menu home-preview-menu">
@@ -414,8 +415,8 @@
                   <span class="menu-item">Settings</span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="dropdown">
+            </a>
+            <a href="/dropdown" class="home-card" data-section="dropdown">
               <span class="home-card-title">Dropdown</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="home-preview-dropdown">
@@ -426,8 +427,8 @@
                   </span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="navbar">
+            </a>
+            <a href="/navbar" class="home-card" data-section="navbar">
               <span class="home-card-title">Nav bar</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="navbar home-preview-navbar">
@@ -446,8 +447,8 @@
                   </span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="sidebar">
+            </a>
+            <a href="/sidebar" class="home-card" data-section="sidebar">
               <span class="home-card-title">Sidebar</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="home-preview-sidebar">
@@ -455,8 +456,8 @@
                   <span class="sidebar-item">Settings</span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="panel">
+            </a>
+            <a href="/panel" class="home-card" data-section="panel">
               <span class="home-card-title">Panel</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="home-preview-panel">
@@ -465,8 +466,8 @@
                   <span class="home-preview-panel-side home-preview-panel-side--right"></span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="footer">
+            </a>
+            <a href="/footer" class="home-card" data-section="footer">
               <span class="home-card-title">Footer</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="footer home-preview-footer">
@@ -477,14 +478,14 @@
                   </span>
                 </span>
               </span>
-            </button>
+            </a>
           </div>
         </div>
 
         <div class="home-index-group">
           <h3 class="home-index-label">Overlay</h3>
           <div class="home-index-grid">
-            <button type="button" class="home-card" data-section="tooltip">
+            <a href="/tooltip" class="home-card" data-section="tooltip">
               <span class="home-card-title">Tooltip</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="tooltip tooltip--top home-preview-tooltip">
@@ -492,8 +493,8 @@
                   <span class="tooltip-content" role="tooltip">Helpful hint</span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="dialog">
+            </a>
+            <a href="/dialog" class="home-card" data-section="dialog">
               <span class="home-card-title">Dialog</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="home-preview-dialog">
@@ -508,8 +509,8 @@
                   </span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="sheet">
+            </a>
+            <a href="/sheet" class="home-card" data-section="sheet">
               <span class="home-card-title">Sheet</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="home-preview-sheet">
@@ -519,14 +520,14 @@
                   </span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="toast">
+            </a>
+            <a href="/toast" class="home-card" data-section="toast">
               <span class="home-card-title">Toast</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="toast home-preview-toast">Changes saved</span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="prompt">
+            </a>
+            <a href="/prompt" class="home-card" data-section="prompt">
               <span class="home-card-title">Prompt</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="prompt home-preview-prompt">
@@ -538,14 +539,14 @@
                   </span>
                 </span>
               </span>
-            </button>
+            </a>
           </div>
         </div>
 
         <div class="home-index-group">
           <h3 class="home-index-label">Feedback</h3>
           <div class="home-index-grid">
-            <button type="button" class="home-card" data-section="alert">
+            <a href="/alert" class="home-card" data-section="alert">
               <span class="home-card-title">Alert</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="alert alert--affirm home-preview-alert">
@@ -553,8 +554,8 @@
                   <span class="alert-description">Changes saved.</span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="activity">
+            </a>
+            <a href="/activity" class="home-card" data-section="activity">
               <span class="home-card-title">Activity</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="activity home-preview-activity">
@@ -572,14 +573,14 @@
                   </span>
                 </span>
               </span>
-            </button>
+            </a>
           </div>
         </div>
 
         <div class="home-index-group">
           <h3 class="home-index-label">Chat</h3>
           <div class="home-index-grid">
-            <button type="button" class="home-card" data-section="chat-rooms">
+            <a href="/chat-rooms" class="home-card" data-section="chat-rooms">
               <span class="home-card-title">Chat rooms</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="chat-rooms home-preview-rooms">
@@ -600,8 +601,8 @@
                   </span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="messages">
+            </a>
+            <a href="/messages" class="home-card" data-section="messages">
               <span class="home-card-title">Messages</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="chat-log home-preview-chat">
@@ -615,8 +616,8 @@
                   </span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="composition">
+            </a>
+            <a href="/composition" class="home-card" data-section="composition">
               <span class="home-card-title">Composition</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="home-preview-composition">
@@ -629,14 +630,14 @@
                   </span>
                 </span>
               </span>
-            </button>
+            </a>
           </div>
         </div>
 
         <div class="home-index-group">
           <h3 class="home-index-label">Visualization</h3>
           <div class="home-index-grid">
-            <button type="button" class="home-card" data-section="content-block">
+            <a href="/content-block" class="home-card" data-section="content-block">
               <span class="home-card-title">Content Block</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="content-block content-block--row content-block--s">
@@ -649,8 +650,8 @@
                   </span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="table">
+            </a>
+            <a href="/table" class="home-card" data-section="table">
               <span class="home-card-title">Table</span>
               <span class="home-card-preview" aria-hidden="true">
                 <table class="table home-preview-table">
@@ -660,8 +661,8 @@
                   </tbody>
                 </table>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="timeline">
+            </a>
+            <a href="/timeline" class="home-card" data-section="timeline">
               <span class="home-card-title">Timeline</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="timeline timeline--minimal home-preview-timeline" style="--timeline-ticks: 3;">
@@ -675,8 +676,8 @@
                   </span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="calendar">
+            </a>
+            <a href="/calendar" class="home-card" data-section="calendar">
               <span class="home-card-title">Calendar</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="calendar home-preview-calendar">
@@ -700,8 +701,8 @@
                   </span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="graph">
+            </a>
+            <a href="/graph" class="home-card" data-section="graph">
               <span class="home-card-title">Graph</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="graph graph--bar graph--vertical home-preview-graph" style="--graph-ticks: 3; --graph-plot-height: 2.5rem;">
@@ -721,14 +722,14 @@
                   </span>
                 </span>
               </span>
-            </button>
+            </a>
           </div>
         </div>
 
         <div class="home-index-group">
           <h3 class="home-index-label">Patterns</h3>
           <div class="home-index-grid">
-            <button type="button" class="home-card" data-section="app-frame">
+            <a href="/app-frame" class="home-card" data-section="app-frame">
               <span class="home-card-title">App frame</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="home-preview-app-frame">
@@ -740,8 +741,8 @@
                   <span class="home-preview-app-frame-side home-preview-app-frame-side--right"></span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="mockup">
+            </a>
+            <a href="/mockup" class="home-card" data-section="mockup">
               <span class="home-card-title">Mockup</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="home-preview-mockups">
@@ -750,8 +751,8 @@
                   <span class="mockup mockup--desktop home-preview-mockup"><span class="mockup-bar"></span><span class="mockup-screen"></span></span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="edge-fade">
+            </a>
+            <a href="/edge-fade" class="home-card" data-section="edge-fade">
               <span class="home-card-title">Edge fade</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="home-preview-edge-fade">
@@ -760,8 +761,8 @@
                   <span class="home-preview-edge-fade-row"></span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="float">
+            </a>
+            <a href="/float" class="home-card" data-section="float">
               <span class="home-card-title">Float</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="home-preview-float">
@@ -774,8 +775,8 @@
                   <span class="home-preview-float-tip">Tip</span>
                 </span>
               </span>
-            </button>
-            <button type="button" class="home-card" data-section="keyboard">
+            </a>
+            <a href="/keyboard" class="home-card" data-section="keyboard">
               <span class="home-card-title">Keyboard</span>
               <span class="home-card-preview" aria-hidden="true">
                 <span class="home-preview-keyboard">
@@ -784,7 +785,7 @@
                   <span class="link">Docs</span>
                 </span>
               </span>
-            </button>
+            </a>
           </div>
         </div>
       </div>
@@ -2324,10 +2325,11 @@
     <!-- ── Icons ── -->
     <section class="section" id="icons">
       <h2 class="section-label">Icons</h2>
+      <p class="type-paragraph"><a class="link" href="https://github.com/480-Design/Solar-Icon-Set" target="_blank" rel="noopener noreferrer">Solar Icons</a> by 480 Design, <a class="link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Linear for the default outline, Bold when filled. Linear stroke is 1.8 on a 24×24 canvas. Color follows current text.</p>
 
       <div class="border-group">
         <h3 class="subsection-label">Sizes</h3>
-        <p class="type-paragraph"><a class="link" href="https://github.com/480-Design/Solar-Icon-Set" target="_blank" rel="noopener noreferrer">Solar Icons</a> by 480 Design, <a class="link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Linear for the default outline, Bold when filled. Linear stroke is 1.8 on a 24×24 canvas. Color follows current text. Icon sizes S, M, L, XL, and 2XL map to 0.75, 1, 1.25, 1.5, and 2.25rem.</p>
+        <p class="type-paragraph">S, M, L, XL, and 2XL map to 0.75, 1, 1.25, 1.5, and 2.25rem. Size utilities apply to Linear and Bold. Click targets stay independent of glyph size.</p>
         <div class="col-row col-row--icon-sizes">
           <div>
             <div class="icon-face icon-face--s"><i class="ph ph-gear" aria-hidden="true"></i></div>
@@ -8760,7 +8762,7 @@ console.log(label);</code></pre>
     <!-- ── Sidebar ── -->
     <section class="section section--component" id="sidebar">
       <h2 class="section-label">Sidebar</h2>
-      <p class="type-paragraph">Vertical nav for tools: a title, grouped items, and optional dropdowns that open a Menu beside the list so the panel is not clipped by the sidebar. A fixed item sits below the list at the bottom of the sidebar, shaped like a button. My profile pins a Profile item in a Box above the menu groups (after the title). XS snaps to the items; larger sizes keep Profile spacing. The list fades at the clipped edges instead of hard-cutting.</p>
+      <p class="type-paragraph">Vertical nav for tools: a title, grouped items, and optional dropdowns that open a Menu beside the list so the panel is not clipped by the sidebar. A child list can replace the parent list (drill-in); Back restores focus to the item that opened it. A fixed item sits below the list at the bottom of the sidebar, shaped like a button. My profile pins a Profile item in a Box above the menu groups (after the title). XS snaps to the items; larger sizes keep Profile spacing. The list fades at the clipped edges instead of hard-cutting.</p>
 
       <div class="border-group">
         <h3 class="subsection-label">Types</h3>
@@ -9376,6 +9378,38 @@ console.log(label);</code></pre>
             <div class="sample-meta">
               <span class="sample-meta-label">My profile M</span>
               <span class="sample-meta-detail">Profile M · Meta line</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Drill-in</h3>
+        <p class="type-paragraph">A child list hides the parent items from the tab order. Back restores focus to the item that opened it. The app owns the route and the selected item.</p>
+        <div class="type-sample-list type-sample-list--types">
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <div class="sidebar-demo">
+                <aside class="sidebar">
+                  <button type="button" class="sidebar-title is-active">Mail</button>
+                  <nav class="sidebar-nav sidebar-stack" data-sidebar-stack>
+                    <div class="sidebar-stack-pane" data-stack-pane="root">
+                      <button type="button" class="sidebar-item is-active">Inbox</button>
+                      <button type="button" class="sidebar-item" data-sidebar-drill="archive">Archive</button>
+                      <button type="button" class="sidebar-item">Drafts</button>
+                    </div>
+                    <div class="sidebar-stack-pane" data-stack-pane="archive" hidden>
+                      <button type="button" class="sidebar-item" data-sidebar-back>Back to mail</button>
+                      <button type="button" class="sidebar-item">This month</button>
+                      <button type="button" class="sidebar-item">Last quarter</button>
+                    </div>
+                  </nav>
+                </aside>
+              </div>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Child list</span>
+              <span class="sample-meta-detail">Replaces parent items · Back restores focus</span>
             </div>
           </div>
         </div>
