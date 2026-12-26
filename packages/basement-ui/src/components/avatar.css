@@ -1,12 +1,12 @@
 /* Avatar — portrait, initials, or a fallback icon. Circle by default.
-   Squircle is a superellipse (Lamé curve, n = 4), masked so the photo,
+   Squircle is a superellipse (Lamé curve, n = 3), masked so the photo,
    initials, and fallback icon share one outline. Where masks are missing,
    the squircle falls back to a rounded square. */
 
 .avatar {
   --avatar-badge-size: 0.625rem;
   --avatar-notice-size: 0.375rem;
-  --avatar-squircle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M100.00 50.00L99.95 62.79L99.79 68.06L99.52 72.08L99.14 75.44L98.66 78.35L98.06 80.93L97.35 83.25L96.53 85.36L95.59 87.27L94.54 89.01L93.35 90.60L92.04 92.04L90.60 93.35L89.01 94.54L87.27 95.59L85.36 96.53L83.25 97.35L80.93 98.06L78.35 98.66L75.44 99.14L72.08 99.52L68.06 99.79L62.79 99.95L50.00 100.00L37.21 99.95L31.94 99.79L27.92 99.52L24.56 99.14L21.65 98.66L19.07 98.06L16.75 97.35L14.64 96.53L12.73 95.59L10.99 94.54L9.40 93.35L7.96 92.04L6.65 90.60L5.46 89.01L4.41 87.27L3.47 85.36L2.65 83.25L1.94 80.93L1.34 78.35L0.86 75.44L0.48 72.08L0.21 68.06L0.05 62.79L0.00 50.00L0.05 37.21L0.21 31.94L0.48 27.92L0.86 24.56L1.34 21.65L1.94 19.07L2.65 16.75L3.47 14.64L4.41 12.73L5.46 10.99L6.65 9.40L7.96 7.96L9.40 6.65L10.99 5.46L12.73 4.41L14.64 3.47L16.75 2.65L19.07 1.94L21.65 1.34L24.56 0.86L27.92 0.48L31.94 0.21L37.21 0.05L50.00 0.00L62.79 0.05L68.06 0.21L72.08 0.48L75.44 0.86L78.35 1.34L80.93 1.94L83.25 2.65L85.36 3.47L87.27 4.41L89.01 5.46L90.60 6.65L92.04 7.96L93.35 9.40L94.54 10.99L95.59 12.73L96.53 14.64L97.35 16.75L98.06 19.07L98.66 21.65L99.14 24.56L99.52 27.92L99.79 31.94L99.95 37.21Z'/%3E%3C/svg%3E");
+  --avatar-squircle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M100.00 50.00L99.93 58.12L99.71 62.87L99.36 66.82L98.86 70.31L98.21 73.46L97.43 76.36L96.50 79.03L95.43 81.50L94.21 83.79L92.85 85.91L91.34 87.88L89.69 89.69L87.88 91.34L85.91 92.85L83.79 94.21L81.50 95.43L79.03 96.50L76.36 97.43L73.46 98.21L70.31 98.86L66.82 99.36L62.87 99.71L58.12 99.93L50.00 100.00L41.88 99.93L37.13 99.71L33.18 99.36L29.69 98.86L26.54 98.21L23.64 97.43L20.97 96.50L18.50 95.43L16.21 94.21L14.09 92.85L12.12 91.34L10.31 89.69L8.66 87.88L7.15 85.91L5.79 83.79L4.57 81.50L3.50 79.03L2.57 76.36L1.79 73.46L1.14 70.31L0.64 66.82L0.29 62.87L0.07 58.12L0.00 50.00L0.07 41.88L0.29 37.13L0.64 33.18L1.14 29.69L1.79 26.54L2.57 23.64L3.50 20.97L4.57 18.50L5.79 16.21L7.15 14.09L8.66 12.12L10.31 10.31L12.12 8.66L14.09 7.15L16.21 5.79L18.50 4.57L20.97 3.50L23.64 2.57L26.54 1.79L29.69 1.14L33.18 0.64L37.13 0.29L41.88 0.07L50.00 0.00L58.12 0.07L62.87 0.29L66.82 0.64L70.31 1.14L73.46 1.79L76.36 2.57L79.03 3.50L81.50 4.57L83.79 5.79L85.91 7.15L87.88 8.66L89.69 10.31L91.34 12.12L92.85 14.09L94.21 16.21L95.43 18.50L96.50 20.97L97.43 23.64L98.21 26.54L98.86 29.69L99.36 33.18L99.71 37.13L99.93 41.88Z'/%3E%3C/svg%3E");
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -24,7 +24,7 @@
 }
 
 .avatar--squircle {
-  border-radius: var(--border-radius-s);
+  border-radius: 32%;
 }
 
 .avatar-fallback {
@@ -165,7 +165,14 @@ html.is-dark .avatar-photo.img-placeholder--dither {
 }
 
 .avatar--squircle .avatar-notice {
-  transform: translate(12%, -12%);
+  transform: translate(64%, -64%);
+}
+
+/* The empty squircle dot stays one size. Counts still scale with the avatar. */
+.avatar--squircle .avatar-notice:empty {
+  width: 0.375rem;
+  height: 0.375rem;
+  min-width: 0.375rem;
 }
 
 @supports ((mask-image: url("#")) or (-webkit-mask-image: url("#"))) {
@@ -307,7 +314,7 @@ html.is-dark .avatar-photo.img-placeholder--dither {
 
 .avatar--s.avatar--squircle,
 .avatar--m.avatar--squircle {
-  border-radius: var(--border-radius-m);
+  border-radius: 32%;
 }
 
 .avatar--s .avatar-fallback {
@@ -347,12 +354,12 @@ html.is-dark .avatar-photo.img-placeholder--dither {
 }
 
 .avatar--l.avatar--squircle {
-  border-radius: var(--border-radius-m);
+  border-radius: 32%;
 }
 
 .avatar--xl.avatar--squircle,
 .avatar--2xl.avatar--squircle {
-  border-radius: var(--border-radius-l);
+  border-radius: 32%;
 }
 
 .avatar--l .avatar-fallback {
