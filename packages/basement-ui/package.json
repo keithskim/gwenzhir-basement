@@ -31,6 +31,11 @@
   ],
   "scripts": {
     "dev": "npx --yes serve . -p 5173 -s",
+    "check:css": "node scripts/checks/css.mjs",
+    "check:pages": "node scripts/checks/pages.mjs",
+    "check:behavior": "node scripts/checks/behavior.mjs",
+    "check": "node scripts/checks/run.mjs",
+    "test": "npm run check",
     "reference": "open index.html",
     "audit:colors": "node scripts/audit-palette.mjs",
     "audit:colors:fix": "node scripts/audit-palette.mjs --fix",
@@ -46,6 +51,9 @@
   "devDependencies": {
     "@iconify-json/solar": "1.2.18",
     "apca-w3": "^0.1.9",
-    "culori": "^4.0.2"
+    "culori": "^4.0.2",
+    "lightningcss": "^1.33.0",
+    "playwright": "^1.66.1",
+    "serve": "^14.2.8"
   }
 }
