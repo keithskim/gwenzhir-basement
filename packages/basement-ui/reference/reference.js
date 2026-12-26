@@ -1,6 +1,15 @@
 const SECTION_STORAGE_KEY = 'basement-ui-section';
 const COLUMN_OVERLAY_STORAGE_KEY = 'basement-ui-show-columns';
 const DEFAULT_SECTION = 'home';
+// '' at the domain root, '/<repo>/packages/basement-ui' on GitHub Pages.
+const APP_BASE = new URL(document.baseURI).pathname.replace(/\/$/, '');
+
+// <base> does not affect root-absolute links, so new tabs and copied links need the prefix.
+if (APP_BASE) {
+  document.querySelectorAll('a[href^="/"]').forEach(link => {
+    link.setAttribute('href', APP_BASE + link.getAttribute('href'));
+  });
+}
 
 // ── Section nav ──
 const navItems = document.querySelectorAll('.sidebar-item[data-section]');
@@ -48,7 +57,11 @@ narrowMedia.addEventListener('change', () => {
 syncSidebarLock();
 
 function sectionPath(sectionId) {
-  return sectionId === DEFAULT_SECTION ? '/' : `/${sectionId}`;
+  return `${APP_BASE}/${sectionId === DEFAULT_SECTION ? '' : sectionId}`;
+}
+
+function pathInApp() {
+  return window.location.pathname.slice(APP_BASE.length).replace(/\/+$/, '') || '/';
 }
 
 function sectionFromLocation() {
@@ -57,7 +70,7 @@ function sectionFromLocation() {
     const fromHash = resolveSectionId(hash);
     if (fromHash && document.getElementById(fromHash)) return fromHash;
   }
-  const raw = (window.location.pathname.replace(/\/+$/, '') || '/');
+  const raw = pathInApp();
   if (raw === '/' || raw === '/index.html' || raw === '/home') return DEFAULT_SECTION;
   const fromPath = resolveSectionId(decodeURIComponent(raw.slice(1)));
   if (fromPath && document.getElementById(fromPath)) return fromPath;
@@ -125,7 +138,7 @@ function navigateToSection(sectionId, { replace = false } = {}) {
   const path = sectionPath(sectionId);
   localStorage.setItem(SECTION_STORAGE_KEY, sectionId);
   syncDocumentTitle(sectionId);
-  const current = window.location.pathname.replace(/\/+$/, '') || '/';
+  const current = APP_BASE + pathInApp();
   if (current === path && !window.location.hash) return;
   const method = replace ? 'replaceState' : 'pushState';
   history[method](null, '', path);
@@ -909,7 +922,7 @@ navigateToSection(initialSection, { replace: true });
     const params = new URLSearchParams();
     params.set('page', page);
     if (child) params.set('child', child);
-    return '/sidebar?' + params.toString();
+    return `${sectionPath('sidebar')}?${params}`;
   }
 
   function setCurrent(items, match) {
@@ -955,9 +968,10 @@ navigateToSection(initialSection, { replace: true });
     if (documentEl) documentEl.textContent = documentLabel;
     if (history) writeUrl(page, child, { replace });
     if (locationEl) {
-      locationEl.textContent = sectionFromLocation() === 'sidebar'
-        ? (`${window.location.pathname}${window.location.search}` || '/sidebar')
+      const address = sectionFromLocation() === 'sidebar'
+        ? `${window.location.pathname}${window.location.search}`
         : levelsPath(page, child);
+      locationEl.textContent = address.slice(APP_BASE.length);
     }
     if (window.BasementSidebarLevels) {
       window.BasementSidebarLevels.show(root, listId, { focus });

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { margin: 20vh auto 0; max-width: 28rem; padding: 0 1.5rem; }
+    h1 { font-size: 1.25rem; }
+  </style>
+  <script>
+    // GitHub Pages has no single-page fallback and serves this file for every missing path.
+    // Basement UI page URLs (…/packages/basement-ui/icons) are not files, so render the
+    // app's index here. The address stays as typed and the app reads the page from it.
+    (() => {
+      const app = location.pathname.match(/^.*?\/packages\/basement-ui\//);
+      if (!app) return;
+      const root = document.documentElement;
+      root.hidden = true;
+      fetch(location.origin + app[0])
+        .then(response => {
+          if (!response.ok) throw new Error(`App index returned ${response.status}`);
+          return response.text();
+        })
+        .then(html => {
+          document.open();
+          document.write(html);
+          document.close();
+        })
+        .catch(error => {
+          console.error(error);
+          root.hidden = false;
+        });
+    })();
+  </script>
+</head>
+<body>
+  <h1>Page not found</h1>
+  <p>There is nothing at this address.</p>
+</body>
+</html>

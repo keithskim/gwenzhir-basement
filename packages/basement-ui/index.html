@@ -4,7 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <title>Basement UI</title>
-  <base href="/">
+  <script>
+    // Local dev serves the app at the domain root, GitHub Pages from a subfolder.
+    // A static <base> would let the preload scanner fetch from the wrong place.
+    (() => {
+      const [path] = location.pathname.match(/^.*?\/packages\/basement-ui\//) || ['/'];
+      const base = document.createElement('base');
+      base.href = location.origin + path;
+      document.head.append(base);
+    })();
+  </script>
   <script src="src/components/theme.js"></script>
   <link rel="preload" as="font" type="font/woff2" crossorigin
     href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.2.5/files/inter-latin-wght-normal.woff2">
