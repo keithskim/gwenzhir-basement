@@ -4,7 +4,7 @@ Shared design foundation for Gwenzhir projects. The only package is **Basement U
 
 **Reference:** [Basement UI](https://keithskim.github.io/gwenzhir-basement/packages/basement-ui/)
 
-Basement UI is for dense internal tools and admin interfaces. Shared tokens and components compose into layout patterns. The work is project-agnostic, for use across @gwenzhir projects.
+Basement UI is a simplified UI for practical apps. Shared tokens and components compose into layout patterns. The work is project-agnostic, for use across @gwenzhir projects.
 
 ## Intent
 
