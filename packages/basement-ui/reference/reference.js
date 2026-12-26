@@ -879,7 +879,7 @@ const initialSection = sectionFromLocation()
 navigateToSection(initialSection, { replace: true });
 
 (function initSidebarLevelsDemo() {
-  const demo = document.querySelector('[data-sidebar-levels-demo]');
+  const demo = document.querySelector('[data-sidebar-demo]');
   const root = demo?.querySelector('[data-sidebar-levels]');
   if (!demo || !root) return;
 
@@ -927,20 +927,29 @@ navigateToSection(initialSection, { replace: true });
     history[replace ? 'replaceState' : 'pushState'](null, '', path);
   }
 
+  function paramFromHref(el, name) {
+    if (!el || !el.href) return null;
+    try {
+      return new URL(el.href, window.location.origin).searchParams.get(name);
+    } catch (err) {
+      return null;
+    }
+  }
+
   function paint(page, child, { focus = false, history = false, replace = false } = {}) {
     const pageMeta = PAGES[page] || PAGES.inbox;
     if (pageMeta.children && child) lastChild[page] = child;
-    const level = pageMeta.children && !browsingPages ? 2 : 1;
+    const listId = pageMeta.children && !browsingPages ? page : 'root';
     setCurrent(
-      [...root.querySelectorAll('[data-sidebar-levels-open]')],
-      item => item.getAttribute('data-sidebar-levels-open') === page,
+      [...root.querySelectorAll('[data-sidebar-list="root"] .sidebar-item[href]')],
+      item => paramFromHref(item, 'page') === page,
     );
     setCurrent(
-      [...root.querySelectorAll('[data-sidebar-levels-child]')],
-      item => !!child && item.getAttribute('data-sidebar-levels-child') === child,
+      [...root.querySelectorAll('[data-sidebar-list="projects"] .sidebar-item[href]')],
+      item => !!child && paramFromHref(item, 'child') === child,
     );
-    const documentEl = demo.querySelector('[data-sidebar-levels-document]');
-    const locationEl = demo.querySelector('[data-sidebar-levels-location]');
+    const documentEl = demo.querySelector('[data-sidebar-document]');
+    const locationEl = demo.querySelector('[data-sidebar-location]');
     const documentLabel = child ? CHILDREN[child] : pageMeta.label;
     if (documentEl) documentEl.textContent = documentLabel;
     if (history) writeUrl(page, child, { replace });
@@ -950,7 +959,7 @@ navigateToSection(initialSection, { replace: true });
         : levelsPath(page, child);
     }
     if (window.BasementSidebarLevels) {
-      window.BasementSidebarLevels.setLevel(root, level, { focus });
+      window.BasementSidebarLevels.show(root, listId, { focus });
     }
   }
 
@@ -962,10 +971,10 @@ navigateToSection(initialSection, { replace: true });
 
   demo.addEventListener('click', event => {
     if (isModifiedClick(event)) return;
-    const opener = event.target.closest('[data-sidebar-levels-open]');
+    const opener = event.target.closest('[data-sidebar-list="root"] .sidebar-item[href]');
     if (opener && root.contains(opener)) {
       event.preventDefault();
-      const page = opener.getAttribute('data-sidebar-levels-open');
+      const page = paramFromHref(opener, 'page');
       const pageMeta = PAGES[page];
       if (!pageMeta) return;
       browsingPages = false;
@@ -973,17 +982,17 @@ navigateToSection(initialSection, { replace: true });
       paint(page, child, { focus: true, history: true });
       return;
     }
-    const childLink = event.target.closest('[data-sidebar-levels-child]');
+    const childLink = event.target.closest('[data-sidebar-list="projects"] .sidebar-item[href]');
     if (childLink && root.contains(childLink)) {
       event.preventDefault();
       browsingPages = false;
-      const child = childLink.getAttribute('data-sidebar-levels-child');
+      const child = paramFromHref(childLink, 'child');
       paint('projects', child, { focus: true, history: true });
     }
   });
 
-  root.addEventListener('basement:sidebar-levels', event => {
-    if (event.detail && event.detail.level === 1) browsingPages = true;
+  root.addEventListener('basement-sidebar-levels', event => {
+    if (event.detail && event.detail.id === 'root') browsingPages = true;
   });
 
   window.addEventListener('popstate', () => {

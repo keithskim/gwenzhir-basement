@@ -9374,14 +9374,14 @@ console.log(label);</code></pre>
         <h3 class="subsection-label">Two levels</h3>
         <p class="type-paragraph">The second list uses the same column. Back returns to the full list without changing the page or its address. Hide stays in the title row; Show is a matching round caret before the page title. Hide and Show slide the list and the page together. The app owns the current page and child selection.</p>
         <div class="box pattern-stage pattern-stage--levels" style="width: 100%;">
-          <div class="panel-host panel-host--demo" data-sidebar-levels-demo>
+          <div class="panel-host panel-host--demo" data-sidebar-demo>
             <aside class="panel panel--left sidebar" id="sidebarLevelsDemo" data-sidebar-levels data-level="1" style="--panel-width: 14.5rem;">
               <div class="panel-title-row panel-title-row--top">
-                <div class="sidebar-heading" data-level="1">
+                <div class="sidebar-heading">
                   <div class="sidebar-heading-title">
                     <h1 class="sidebar-title sidebar-title--app">Workspace</h1>
                   </div>
-                  <button type="button" class="sidebar-item" data-sidebar-levels-back>
+                  <button type="button" class="sidebar-item" data-sidebar-back>
                     <i class="ph ph-arrow-left sidebar-item-icon" aria-hidden="true"></i>
                     <span class="sidebar-item-label">Workspace</span>
                   </button>
@@ -9391,19 +9391,19 @@ console.log(label);</code></pre>
                 </button>
               </div>
               <div class="sidebar-levels">
-                <div class="sidebar-track" data-level="1">
-                  <nav class="sidebar-nav sidebar-nav--flush" data-sidebar-levels-root aria-label="Pages">
+                <div class="sidebar-track">
+                  <nav class="sidebar-nav sidebar-nav--flush" data-sidebar-list="root" aria-label="Pages">
                     <div class="sidebar-group">
                       <div class="sidebar-group-label">Workspace</div>
-                      <a href="/sidebar?page=inbox" class="sidebar-item is-active" data-sidebar-levels-open="inbox" aria-current="page">
+                      <a href="/sidebar?page=inbox" class="sidebar-item is-active" aria-current="page">
                         <i class="ph ph-tray sidebar-item-icon" aria-hidden="true"></i>
                         <span class="sidebar-item-label">Inbox</span>
                       </a>
-                      <a href="/sidebar?page=projects" class="sidebar-item" data-sidebar-levels-open="projects">
+                      <a href="/sidebar?page=projects" class="sidebar-item" data-sidebar-drill="projects">
                         <i class="ph ph-folder sidebar-item-icon" aria-hidden="true"></i>
                         <span class="sidebar-item-label">Projects</span>
                       </a>
-                      <a href="/sidebar?page=team" class="sidebar-item" data-sidebar-levels-open="team">
+                      <a href="/sidebar?page=team" class="sidebar-item">
                         <i class="ph ph-users sidebar-item-icon" aria-hidden="true"></i>
                         <span class="sidebar-item-label">Team</span>
                         <span class="sidebar-item-tags">
@@ -9412,19 +9412,19 @@ console.log(label);</code></pre>
                       </a>
                     </div>
                   </nav>
-                  <nav class="sidebar-nav sidebar-nav--flush" data-sidebar-levels-children aria-label="Projects">
+                  <nav class="sidebar-nav sidebar-nav--flush" data-sidebar-list="projects" aria-label="Projects">
                     <div class="sidebar-group">
                       <div class="sidebar-group-label sidebar-page">
                         <i class="ph ph-folder" aria-hidden="true"></i>
                         <span>Projects</span>
                       </div>
-                      <a href="/sidebar?page=projects&amp;child=overview" class="sidebar-item" data-sidebar-levels-child="overview">
+                      <a href="/sidebar?page=projects&amp;child=overview" class="sidebar-item">
                         <span class="sidebar-item-label">Overview</span>
                       </a>
-                      <a href="/sidebar?page=projects&amp;child=archive" class="sidebar-item" data-sidebar-levels-child="archive">
+                      <a href="/sidebar?page=projects&amp;child=archive" class="sidebar-item">
                         <span class="sidebar-item-label">Archive</span>
                       </a>
-                      <a href="/sidebar?page=projects&amp;child=settings" class="sidebar-item" data-sidebar-levels-child="settings">
+                      <a href="/sidebar?page=projects&amp;child=settings" class="sidebar-item">
                         <span class="sidebar-item-label">Settings</span>
                       </a>
                     </div>
@@ -9443,9 +9443,9 @@ console.log(label);</code></pre>
                 <button type="button" class="btn btn--2xs btn--default btn--icon btn--round sidebar-toggle" data-panel-expand="sidebarLevelsDemo" aria-label="Show sidebar" aria-expanded="false" inert aria-hidden="true">
                   <i class="ph ph-caret-right" aria-hidden="true"></i>
                 </button>
-                <h2 class="sheet-title" data-sidebar-levels-document>Inbox</h2>
+                <h2 class="sheet-title" data-sidebar-document>Inbox</h2>
               </div>
-              <p class="type-caption" data-sidebar-levels-location style="margin: 0;">/sidebar?page=inbox</p>
+              <p class="type-caption" data-sidebar-location style="margin: 0;">/sidebar?page=inbox</p>
             </div>
           </div>
         </div>

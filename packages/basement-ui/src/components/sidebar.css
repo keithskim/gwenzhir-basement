@@ -456,7 +456,7 @@ html.is-dark .sidebar-item--fixed[aria-expanded='true'] {
   box-sizing: border-box;
 }
 
-.sidebar-track[data-level='2'] {
+.sidebar[data-level='2'] .sidebar-track {
   transform: translateX(-100%);
 }
 
@@ -509,13 +509,13 @@ html.is-dark .sidebar-item--fixed[aria-expanded='true'] {
   line-height: var(--line-height-s);
 }
 
-.sidebar-heading[data-level='2'] > .sidebar-heading-title {
+.sidebar[data-level='2'] .sidebar-heading > .sidebar-heading-title {
   visibility: hidden;
   transform: translateX(-100%);
   pointer-events: none;
 }
 
-.sidebar-heading:not([data-level='2']) > .sidebar-item {
+.sidebar:not([data-level='2']) .sidebar-heading > .sidebar-item {
   visibility: hidden;
   transform: translateX(100%);
   pointer-events: none;

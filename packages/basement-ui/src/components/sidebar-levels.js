@@ -3,21 +3,22 @@
  * Back only changes the list being browsed.
  *
  * Markup:
- *   <aside class="sidebar" data-sidebar-levels>
+ *   <aside class="sidebar" data-sidebar-levels data-level="1">
  *     <div class="panel-title-row">
- *       <div class="sidebar-heading" data-level="1">
+ *       <div class="sidebar-heading">
  *         <div class="sidebar-heading-title">…</div>
- *         <button type="button" class="sidebar-item" data-sidebar-levels-back>…</button>
+ *         <button type="button" class="sidebar-item" data-sidebar-back>…</button>
  *       </div>
  *     </div>
  *     <div class="sidebar-levels">
- *       <div class="sidebar-track" data-level="1">
- *         <nav class="sidebar-nav" data-sidebar-levels-root>…</nav>
- *         <nav class="sidebar-nav" data-sidebar-levels-children>…</nav>
+ *       <div class="sidebar-track">
+ *         <nav class="sidebar-nav" data-sidebar-list="root">…</nav>
+ *         <nav class="sidebar-nav" data-sidebar-list="projects">…</nav>
  *       </div>
  *     </div>
- *     <div class="sidebar-footer">…</div>
  *   </aside>
+ *
+ * show(root, id, { focus }) shows that list. show(root, 'root') goes back.
  */
 (function () {
   function setInert(el, on) {
@@ -26,8 +27,18 @@
     else el.removeAttribute('inert');
   }
 
-  function getLevel(root) {
-    return root && root.getAttribute('data-level') === '2' ? 2 : 1;
+  function listEl(root, id) {
+    if (!root || !id) return null;
+    return root.querySelector('[data-sidebar-list="' + id + '"]');
+  }
+
+  function currentList(root) {
+    if (!root) return 'root';
+    if (root.getAttribute('data-level') === '2') {
+      var child = root.querySelector('[data-sidebar-list]:not([data-sidebar-list="root"])');
+      return (child && child.getAttribute('data-sidebar-list')) || 'root';
+    }
+    return 'root';
   }
 
   function focusActive(list) {
@@ -43,56 +54,54 @@
     }
   }
 
-  function applyInert(root, level) {
+  function applyInert(root, id) {
     var title = root.querySelector('.sidebar-heading-title');
-    var back = root.querySelector('[data-sidebar-levels-back]');
-    var full = root.querySelector('[data-sidebar-levels-root]');
-    var children = root.querySelector('[data-sidebar-levels-children]');
+    var back = root.querySelector('[data-sidebar-back]');
     var footer = root.querySelector(':scope > .sidebar-footer');
-    setInert(title, level === 2);
-    setInert(back, level !== 2);
-    setInert(full, level === 2);
-    setInert(children, level !== 2);
-    setInert(footer, level === 2);
+    var isRoot = id === 'root';
+    setInert(title, !isRoot);
+    setInert(back, isRoot);
+    setInert(footer, !isRoot);
+    root.querySelectorAll('[data-sidebar-list]').forEach(function (list) {
+      setInert(list, list.getAttribute('data-sidebar-list') !== id);
+    });
   }
 
-  function setLevel(root, level, options) {
-    if (!root) return;
-    level = level === 2 ? 2 : 1;
-    var focus = !options || options.focus !== false;
-    var heading = root.querySelector('.sidebar-heading');
-    var track = root.querySelector('.sidebar-track');
-    root.setAttribute('data-level', String(level));
-    if (heading) heading.setAttribute('data-level', String(level));
-    if (track) track.setAttribute('data-level', String(level));
-    applyInert(root, level);
-    if (!focus) return;
-    focusActive(
-      root.querySelector(level === 2 ? '[data-sidebar-levels-children]' : '[data-sidebar-levels-root]'),
+  function emit(root, id) {
+    root.dispatchEvent(
+      new CustomEvent('basement-sidebar-levels', {
+        bubbles: true,
+        detail: { id: id },
+      }),
     );
+  }
+
+  function show(root, id, options) {
+    if (!root) return;
+    id = id || 'root';
+    var target = id === 'root' ? listEl(root, 'root') : listEl(root, id);
+    if (id !== 'root' && !target) return;
+    var focus = !options || options.focus !== false;
+    var level = id === 'root' ? 1 : 2;
+    root.setAttribute('data-level', String(level));
+    applyInert(root, id);
+    if (focus) focusActive(target || listEl(root, 'root'));
   }
 
   function wire(root) {
     if (!root || root.__basementSidebarLevels) return;
     root.__basementSidebarLevels = true;
     if (!root.getAttribute('data-level')) {
-      var track = root.querySelector('.sidebar-track');
-      var fromTrack = track && track.getAttribute('data-level') === '2' ? 2 : 1;
-      setLevel(root, fromTrack, { focus: false });
+      show(root, 'root', { focus: false });
     } else {
-      applyInert(root, getLevel(root));
+      applyInert(root, currentList(root));
     }
     root.addEventListener('click', function (event) {
-      var back = event.target.closest('[data-sidebar-levels-back]');
+      var back = event.target.closest('[data-sidebar-back]');
       if (!back || !root.contains(back)) return;
       event.preventDefault();
-      setLevel(root, 1);
-      root.dispatchEvent(
-        new CustomEvent('basement:sidebar-levels', {
-          bubbles: true,
-          detail: { level: 1 },
-        }),
-      );
+      show(root, 'root');
+      emit(root, 'root');
     });
   }
 
@@ -105,7 +114,7 @@
     init(root);
     var scope = root && root.querySelectorAll ? root : document;
     scope.querySelectorAll('[data-sidebar-levels]').forEach(function (el) {
-      applyInert(el, getLevel(el));
+      applyInert(el, currentList(el));
     });
   }
 
@@ -113,8 +122,7 @@
     init: init,
     wire: wire,
     refresh: refresh,
-    setLevel: setLevel,
-    getLevel: getLevel,
+    show: show,
   };
 
   function observeLateMounts() {
