@@ -136,6 +136,7 @@
   letter-spacing: -0.01em;
   color: var(--theme-fg);
   text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .sheet-heading > .btn {
@@ -144,6 +145,52 @@
   top: 50%;
   flex-shrink: 0;
   transform: translateY(-50%);
+}
+
+.sheet-heading > .sheet-back,
+.sheet-heading > [data-sheet-back] {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+}
+
+.sheet-heading > .btn[hidden] {
+  display: none;
+}
+
+.sheet-heading-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sheet-subtitle {
+  margin: 0;
+  font-size: var(--font-size-2xs);
+  line-height: var(--line-height-2xs);
+  color: var(--theme-fg-secondary);
+  text-align: center;
+}
+
+.sheet-heading:has(> .btn) .sheet-title,
+.sheet-heading:has(> .btn) .sheet-heading-copy {
+  padding-inline: calc(var(--size-s) + var(--spacing-xs));
+}
+
+.sheet-heading:has(> .sheet-back):not(:has(> [data-sheet-close], > .btn:not(.sheet-back))) .sheet-title,
+.sheet-heading:has(> [data-sheet-back]):not(:has(> [data-sheet-close])) .sheet-title {
+  padding-inline-start: calc(var(--size-s) + var(--spacing-xs));
+  padding-inline-end: 0;
+}
+
+.sheet-note {
+  margin: 0;
+  flex: 0 0 auto;
+  font-size: var(--font-size-2xs);
+  line-height: var(--line-height-2xs);
+  color: var(--theme-fg-secondary);
+  text-align: center;
 }
 
 .sheet-body {

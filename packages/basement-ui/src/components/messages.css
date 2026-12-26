@@ -183,6 +183,21 @@
   visibility: hidden;
 }
 
+/* Follow rows may omit the avatar. Keep the shared sender gutter. */
+.chat-message--follow:not(:has(> .avatar)) {
+  padding-inline-start: calc(1.5rem + var(--chat-avatar-gap));
+}
+
+.chat-message--self.chat-message--follow:not(:has(> .avatar)) {
+  padding-inline-start: 0;
+  padding-inline-end: calc(1.5rem + var(--chat-avatar-gap));
+}
+
+.chat-message-gutter {
+  flex: 0 0 1.5rem;
+  width: 1.5rem;
+}
+
 .chat-message--follow .chat-message-meta {
   display: none;
 }
@@ -222,6 +237,19 @@
   line-height: var(--line-height-2xs);
   /* Gray, a step lighter than secondary text, in both themes (matches Chat rooms). */
   color: var(--color-gray);
+}
+
+/* Time under the note, aligned with the message body. */
+.chat-message--meta-below .chat-message-time,
+.chat-message-time--below {
+  display: block;
+  margin-block-start: 0.125rem;
+}
+
+.chat-message--self.chat-message--meta-below .chat-message-time,
+.chat-message--self .chat-message-time--below {
+  align-self: flex-end;
+  text-align: end;
 }
 
 /* Compact leading (.type-compact): size + 0.25rem. */

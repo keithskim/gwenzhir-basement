@@ -422,3 +422,13 @@ html.is-dark .sidebar-item--fixed[aria-expanded='true'] {
 .sidebar-item[aria-expanded='true']::before {
   background: var(--sidebar-item-selected-bg);
 }
+
+.sidebar-stack {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sidebar-stack-pane[hidden] {
+  display: none;
+}

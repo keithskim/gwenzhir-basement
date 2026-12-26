@@ -836,3 +836,131 @@ const initialSection = sectionFromHash()
   || localStorage.getItem(SECTION_STORAGE_KEY)
   || DEFAULT_SECTION;
 navigateToSection(initialSection, { replace: true });
+
+(function initIssuePatternDemos() {
+  let menuOpens = 0;
+  let drawerToggles = 0;
+  const menuHost = document.getElementById('lifecycleMenuHost');
+  const menuCount = document.getElementById('lifecycleMenuCount');
+  const drawerHost = document.getElementById('lifecycleDrawerHost');
+  const drawerCount = document.getElementById('lifecycleDrawerCount');
+
+  function menuMarkup() {
+    return (
+      '<div class="dropdown" id="lifecycleMenu">' +
+        '<button type="button" class="btn btn--xs btn--default dropdown-trigger" aria-expanded="false" aria-haspopup="menu">' +
+          'Open lifecycle menu' +
+          '<i class="ph ph-caret-down dropdown-caret dropdown-caret--down" aria-hidden="true"></i>' +
+          '<i class="ph ph-caret-up dropdown-caret dropdown-caret--up" aria-hidden="true"></i>' +
+        '</button>' +
+        '<div class="menu" role="menu" hidden>' +
+          '<button type="button" class="menu-item" role="menuitem">First</button>' +
+          '<button type="button" class="menu-item" role="menuitem">Second</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function mountMenu() {
+    if (!menuHost) return;
+    menuHost.innerHTML = menuMarkup();
+    const root = document.getElementById('lifecycleMenu');
+    root?.addEventListener('click', event => {
+      if (event.target.closest('.dropdown-trigger')) {
+        menuOpens += 1;
+        if (menuCount) menuCount.textContent = 'Opens: ' + menuOpens;
+      }
+    });
+  }
+
+  document.getElementById('lifecycleMountMenu')?.addEventListener('click', mountMenu);
+  document.getElementById('lifecycleRemoveMenu')?.addEventListener('click', () => {
+    const root = document.getElementById('lifecycleMenu');
+    if (root && window.BasementDropdown) window.BasementDropdown.destroy(root);
+    if (menuHost) menuHost.innerHTML = '';
+  });
+  mountMenu();
+
+  function drawerMarkup() {
+    return (
+      '<aside class="panel panel--left panel--drawer" id="lifecycleDrawer" style="--panel-width: 10rem; --panel-drawer-at: 80rem;">' +
+        '<div class="panel-title-row">' +
+          '<h2 class="sidebar-title">Drawer</h2>' +
+          '<button type="button" class="btn btn--subtle btn--icon btn--xs panel-close" aria-label="Close panel"><i class="ph ph-x" aria-hidden="true"></i></button>' +
+        '</div>' +
+        '<nav class="sidebar-nav sidebar-nav--flush"><button type="button" class="sidebar-item">Item</button></nav>' +
+      '</aside>' +
+      '<div class="panel-host-main">' +
+        '<button type="button" class="btn btn--xs btn--default panel-toggle panel-toggle--left" data-panel-toggle="lifecycleDrawer" aria-label="Open drawer">Open drawer</button>' +
+      '</div>' +
+      '<div class="panel-backdrop" aria-hidden="true"></div>'
+    );
+  }
+
+  function mountDrawer() {
+    if (!drawerHost) return;
+    drawerHost.innerHTML = drawerMarkup();
+    drawerHost.querySelector('[data-panel-toggle]')?.addEventListener('click', () => {
+      drawerToggles += 1;
+      if (drawerCount) drawerCount.textContent = 'Toggles: ' + drawerToggles;
+    });
+  }
+
+  document.getElementById('lifecycleMountDrawer')?.addEventListener('click', mountDrawer);
+  mountDrawer();
+  document.getElementById('lifecycleRemoveDrawer')?.addEventListener('click', () => {
+    const panel = document.getElementById('lifecycleDrawer');
+    if (panel && window.BasementPanel) window.BasementPanel.destroy(panel);
+    if (drawerHost) drawerHost.innerHTML = '';
+  });
+
+  const directory = document.getElementById('directoryWorkspace');
+  directory?.addEventListener('click', event => {
+    const row = event.target.closest('[data-workspace-row]');
+    if (!row || !directory.contains(row)) return;
+    const title = row.querySelector('.content-row-title')?.textContent?.trim();
+    const meta = row.querySelector('.content-row-meta')?.textContent?.trim();
+    const heading = directory.querySelector('[data-workspace-focus]');
+    const copy = directory.querySelector('.workspace-detail .type-paragraph');
+    if (heading && title) heading.textContent = title;
+    if (copy && title) copy.textContent = (meta ? meta + ' · ' : '') + 'Inspector detail for ' + title + '.';
+  });
+
+  const followLog = document.getElementById('followLatestLog');
+  document.getElementById('followLatestSend')?.addEventListener('click', () => {
+    if (!followLog) return;
+    const article = document.createElement('article');
+    article.className = 'chat-message chat-message--self';
+    article.innerHTML = '<div class="chat-message-body"><p class="chat-message-text">Newest note stays in view when you are at the bottom.</p></div>';
+    followLog.appendChild(article);
+    if (window.BasementMessages) window.BasementMessages.refresh(followLog);
+  });
+
+  const steps = document.getElementById('sheetSteps');
+  const nextBtn = document.getElementById('sheetStepsNext');
+  const backBtn = steps?.querySelector('[data-sheet-back]');
+  function showStep(step) {
+    if (!steps) return;
+    const plan = steps.querySelector('[data-sheet-step="plan"]');
+    const confirm = steps.querySelector('[data-sheet-step="confirm"]');
+    const title = document.getElementById('sheetStepsTitle');
+    const sub = steps.querySelector('.sheet-subtitle');
+    const onConfirm = step === 'confirm';
+    if (plan) plan.hidden = onConfirm;
+    if (confirm) confirm.hidden = !onConfirm;
+    if (backBtn) backBtn.hidden = !onConfirm;
+    if (title) title.textContent = onConfirm ? 'Confirm plan' : 'Choose a plan';
+    if (sub) sub.textContent = onConfirm ? 'Step 2 of 2' : 'Step 1 of 2';
+    if (nextBtn) nextBtn.textContent = onConfirm ? 'Done' : 'Continue';
+    title?.focus();
+  }
+  nextBtn?.addEventListener('click', () => {
+    const confirm = steps?.querySelector('[data-sheet-step="confirm"]');
+    if (confirm && !confirm.hidden) {
+      if (window.BasementSheet) window.BasementSheet.close(steps);
+      return;
+    }
+    showStep('confirm');
+  });
+  backBtn?.addEventListener('click', () => showStep('plan'));
+})();
