@@ -70,7 +70,7 @@ ol.type-list {
 .type-list li + li,
 .table--document li + li {
   margin-block-start: 0.25rem;
-}}
+}
 
 /* ── Body types ── */
 .type-paragraph {
