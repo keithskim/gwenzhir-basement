@@ -20,13 +20,14 @@
   .chat-room-main,
   .activity-item,
   .list-row,
-  .content-row-main
+  .content-row-main,
+  .tab-bar-item
 ):focus-visible {
   outline: max(0.125rem, var(--hairline)) solid var(--color-light-gray-a);
   outline-offset: -0.125rem;
 }
 
-:is(.link, .table-sort, .sidebar-title, .tab, .navbar-item, .navbar-brand, .footer-link):focus-visible {
+:is(.link, .table-sort, .sidebar-title, .tab, .navbar-item, .navbar-brand, .footer-link, .tab-bar-item):focus-visible {
   border-radius: var(--border-radius-s);
 }
 
