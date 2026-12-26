@@ -8717,7 +8717,7 @@ console.log(label);</code></pre>
     <!-- ── Sidebar ── -->
     <section class="section section--component" id="sidebar">
       <h2 class="section-label">Sidebar</h2>
-      <p class="type-paragraph">Vertical nav for tools: a title, grouped items, and optional dropdowns that open a Menu beside the list so the panel is not clipped by the sidebar. A child list can replace the parent list (drill-in); Back restores focus to the item that opened it. A fixed item sits below the list at the bottom of the sidebar, shaped like a button. My profile pins a Profile item in a Box above the menu groups (after the title). XS snaps to the items; larger sizes keep Profile spacing. The list fades at the clipped edges instead of hard-cutting.</p>
+      <p class="type-paragraph">Vertical nav for tools: a title, grouped items, and optional dropdowns that open a Menu beside the list so the panel is not clipped by the sidebar. A child list can replace the parent list (drill-in); Back restores focus to the item that opened it. Two levels share one column: the full list slides aside for destinations within a page, and Back returns to the full list without changing the page. A fixed item sits below the list at the bottom of the sidebar, shaped like a button. My profile pins a Profile item in a Box above the menu groups (after the title). XS snaps to the items; larger sizes keep Profile spacing. The list fades at the clipped edges instead of hard-cutting.</p>
 
       <div class="border-group">
         <h3 class="subsection-label">Types</h3>
@@ -9367,6 +9367,89 @@ console.log(label);</code></pre>
               <span class="sample-meta-detail">Replaces parent items · Back restores focus</span>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Two levels</h3>
+        <p class="type-paragraph">The second list uses the same column. Back returns to the full list without changing the page or its address. Hide sidebar is separate from Back. The app owns the current page and child selection.</p>
+        <div class="box pattern-stage pattern-stage--levels" style="width: 100%;">
+          <div class="panel-host panel-host--demo" data-sidebar-levels-demo>
+            <aside class="panel panel--left sidebar" id="sidebarLevelsDemo" data-sidebar-levels data-level="1" style="--panel-width: 14.5rem;">
+              <div class="panel-title-row">
+                <div class="sidebar-heading" data-level="1">
+                  <div class="sidebar-heading-title">
+                    <h1 class="sidebar-title sidebar-title--app">Workspace</h1>
+                  </div>
+                  <button type="button" class="sidebar-item" data-sidebar-levels-back>
+                    <i class="ph ph-arrow-left sidebar-item-icon" aria-hidden="true"></i>
+                    <span class="sidebar-item-label">Workspace</span>
+                  </button>
+                </div>
+                <button type="button" class="btn btn--2xs btn--default btn--icon btn--round" data-panel-collapse="sidebarLevelsDemo" aria-label="Hide sidebar" aria-expanded="true">
+                  <i class="ph ph-caret-left" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="sidebar-levels">
+                <div class="sidebar-track" data-level="1">
+                  <nav class="sidebar-nav sidebar-nav--flush" data-sidebar-levels-root aria-label="Pages">
+                    <div class="sidebar-group">
+                      <div class="sidebar-group-label">Workspace</div>
+                      <a href="/sidebar?page=inbox" class="sidebar-item is-active" data-sidebar-levels-open="inbox" aria-current="page">
+                        <i class="ph ph-tray sidebar-item-icon" aria-hidden="true"></i>
+                        <span class="sidebar-item-label">Inbox</span>
+                      </a>
+                      <a href="/sidebar?page=projects" class="sidebar-item" data-sidebar-levels-open="projects">
+                        <i class="ph ph-folder sidebar-item-icon" aria-hidden="true"></i>
+                        <span class="sidebar-item-label">Projects</span>
+                      </a>
+                      <a href="/sidebar?page=team" class="sidebar-item" data-sidebar-levels-open="team">
+                        <i class="ph ph-users sidebar-item-icon" aria-hidden="true"></i>
+                        <span class="sidebar-item-label">Team</span>
+                        <span class="sidebar-item-tags">
+                          <span class="tag tag--2xs tag--compact">Beta</span>
+                        </span>
+                      </a>
+                    </div>
+                  </nav>
+                  <nav class="sidebar-nav sidebar-nav--flush" data-sidebar-levels-children aria-label="Projects">
+                    <div class="sidebar-group">
+                      <div class="sidebar-group-label sidebar-page">
+                        <i class="ph ph-folder" aria-hidden="true"></i>
+                        <span>Projects</span>
+                      </div>
+                      <a href="/sidebar?page=projects&amp;child=overview" class="sidebar-item" data-sidebar-levels-child="overview">
+                        <span class="sidebar-item-label">Overview</span>
+                      </a>
+                      <a href="/sidebar?page=projects&amp;child=archive" class="sidebar-item" data-sidebar-levels-child="archive">
+                        <span class="sidebar-item-label">Archive</span>
+                      </a>
+                      <a href="/sidebar?page=projects&amp;child=settings" class="sidebar-item" data-sidebar-levels-child="settings">
+                        <span class="sidebar-item-label">Settings</span>
+                      </a>
+                    </div>
+                  </nav>
+                </div>
+              </div>
+              <div class="sidebar-footer">
+                <button type="button" class="btn btn--xs btn--subtle">
+                  <i class="ph ph-gear" aria-hidden="true"></i>
+                  Settings
+                </button>
+              </div>
+            </aside>
+            <div class="panel-host-main">
+              <div class="panel-demo-bar">
+                <button type="button" class="btn btn--xs btn--default" data-panel-expand="sidebarLevelsDemo">Show sidebar</button>
+              </div>
+              <p class="type-paragraph" data-sidebar-levels-document style="margin: 0;">Inbox</p>
+              <p class="type-caption" data-sidebar-levels-location style="margin: 0;">/sidebar?page=inbox</p>
+            </div>
+          </div>
+        </div>
+        <div class="sample-meta">
+          <span class="sample-meta-label">Within a page</span>
+          <span class="sample-meta-detail">Slide in the column · Back keeps the page · Hide is separate</span>
         </div>
       </div>
 
@@ -13257,6 +13340,7 @@ console.log(label);</code></pre>
   <script src="src/components/messages.js" defer></script>
   <script src="src/components/panel.js" defer></script>
   <script src="src/components/sidebar-stack.js" defer></script>
+  <script src="src/components/sidebar-levels.js" defer></script>
   <script src="src/components/dialog.js" defer></script>
   <script src="src/components/sheet.js" defer></script>
   <script src="src/components/toast.js" defer></script>

@@ -432,3 +432,113 @@ html.is-dark .sidebar-item--fixed[aria-expanded='true'] {
 .sidebar-stack-pane[hidden] {
   display: none;
 }
+
+/* Two-level lists share one column. The track slides; the panel stays put. */
+.sidebar-levels {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sidebar-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.24s ease-in-out;
+}
+
+.sidebar-track > .sidebar-nav {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin-top: 0;
+  box-sizing: border-box;
+}
+
+.sidebar-track[data-level='2'] {
+  transform: translateX(-100%);
+}
+
+.sidebar-page {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.sidebar-page .ph {
+  font-size: 0.75rem;
+}
+
+.sidebar-heading {
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  align-items: start;
+  overflow: hidden;
+}
+
+.panel-title-row > .sidebar-heading {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.sidebar-heading[data-level='2'] {
+  min-height: calc(2 * var(--line-height-s));
+}
+
+.sidebar-heading > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transition: transform 0.24s ease-in-out, visibility 0.24s;
+}
+
+.sidebar-heading-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.sidebar-heading .sidebar-title {
+  flex: none;
+  width: 100%;
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-s);
+}
+
+.sidebar-title--app {
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-s);
+}
+
+.sidebar-heading[data-level='2'] > .sidebar-heading-title {
+  visibility: hidden;
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+.sidebar-heading:not([data-level='2']) > .sidebar-item {
+  visibility: hidden;
+  transform: translateX(100%);
+  pointer-events: none;
+}
+
+.sidebar-item-tags {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--spacing-xs);
+  margin-inline-start: auto;
+}
+
+.sidebar[data-level='2'] > .sidebar-footer {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-track,
+  .sidebar-heading > * {
+    transition: none;
+  }
+}

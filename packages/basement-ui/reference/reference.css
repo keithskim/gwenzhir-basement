@@ -2621,6 +2621,36 @@ html.is-dark .swatch-face--gray-extra-dark-a { border-color: var(--theme-border)
   min-height: 0;
 }
 
+#sidebar .pattern-stage--levels {
+  height: 22rem;
+  padding: 0;
+  overflow: hidden;
+}
+
+#sidebar .pattern-stage--levels .panel-host--demo {
+  height: 100%;
+  width: 100%;
+}
+
+#sidebar .pattern-stage--levels .panel-host-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-s);
+}
+
+#sidebar .pattern-stage--levels .sidebar-levels {
+  min-height: 0;
+}
+
+#sidebar .pattern-stage--levels .panel-demo-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-s);
+}
+
 #panel .pattern-stage--panel {
   height: 18rem;
   padding: 0;

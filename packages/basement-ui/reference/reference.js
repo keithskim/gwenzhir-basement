@@ -116,6 +116,8 @@ function isModifiedClick(event) {
   return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
 }
 
+let syncSidebarLevelsDemoFromLocation = () => {};
+
 function navigateToSection(sectionId, { replace = false } = {}) {
   sectionId = resolveSectionId(sectionId);
   if (!activateSection(sectionId)) return;
@@ -127,6 +129,7 @@ function navigateToSection(sectionId, { replace = false } = {}) {
   if (current === path && !window.location.hash) return;
   const method = replace ? 'replaceState' : 'pushState';
   history[method](null, '', path);
+  if (sectionId === 'sidebar') syncSidebarLevelsDemoFromLocation();
 }
 
 navItems.forEach(item => {
@@ -874,6 +877,125 @@ const initialSection = sectionFromLocation()
   || localStorage.getItem(SECTION_STORAGE_KEY)
   || DEFAULT_SECTION;
 navigateToSection(initialSection, { replace: true });
+
+(function initSidebarLevelsDemo() {
+  const demo = document.querySelector('[data-sidebar-levels-demo]');
+  const root = demo?.querySelector('[data-sidebar-levels]');
+  if (!demo || !root) return;
+
+  const PAGES = {
+    inbox: { label: 'Inbox', children: false },
+    projects: { label: 'Projects', children: true },
+    team: { label: 'Team', children: false },
+  };
+  const CHILDREN = {
+    overview: 'Overview',
+    archive: 'Archive',
+    settings: 'Settings',
+  };
+  const lastChild = {};
+  let browsingPages = false;
+
+  function readState() {
+    const params = new URLSearchParams(window.location.search);
+    const page = PAGES[params.get('page')] ? params.get('page') : 'inbox';
+    const childParam = params.get('child');
+    const child = PAGES[page]?.children && CHILDREN[childParam] ? childParam : null;
+    return { page, child };
+  }
+
+  function levelsPath(page, child) {
+    const params = new URLSearchParams();
+    params.set('page', page);
+    if (child) params.set('child', child);
+    return '/sidebar?' + params.toString();
+  }
+
+  function setCurrent(items, match) {
+    items.forEach(item => {
+      const on = match(item);
+      item.classList.toggle('is-active', on);
+      if (on) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
+    });
+  }
+
+  function writeUrl(page, child, { replace = false } = {}) {
+    const path = levelsPath(page, child);
+    const current = `${window.location.pathname}${window.location.search}`;
+    if (current === path) return;
+    history[replace ? 'replaceState' : 'pushState'](null, '', path);
+  }
+
+  function paint(page, child, { focus = false, history = false, replace = false } = {}) {
+    const pageMeta = PAGES[page] || PAGES.inbox;
+    if (pageMeta.children && child) lastChild[page] = child;
+    const level = pageMeta.children && !browsingPages ? 2 : 1;
+    setCurrent(
+      [...root.querySelectorAll('[data-sidebar-levels-open]')],
+      item => item.getAttribute('data-sidebar-levels-open') === page,
+    );
+    setCurrent(
+      [...root.querySelectorAll('[data-sidebar-levels-child]')],
+      item => !!child && item.getAttribute('data-sidebar-levels-child') === child,
+    );
+    const documentEl = demo.querySelector('[data-sidebar-levels-document]');
+    const locationEl = demo.querySelector('[data-sidebar-levels-location]');
+    const documentLabel = child ? CHILDREN[child] : pageMeta.label;
+    if (documentEl) documentEl.textContent = documentLabel;
+    if (history) writeUrl(page, child, { replace });
+    if (locationEl) {
+      locationEl.textContent = sectionFromLocation() === 'sidebar'
+        ? (`${window.location.pathname}${window.location.search}` || '/sidebar')
+        : levelsPath(page, child);
+    }
+    if (window.BasementSidebarLevels) {
+      if (focus) root.__basementSidebarLevelsMoving = true;
+      window.BasementSidebarLevels.setLevel(root, level, { focus });
+    }
+  }
+
+  function applyFromLocation({ focus = false, history = false } = {}) {
+    browsingPages = false;
+    const { page, child } = readState();
+    paint(page, child, { focus, history });
+  }
+
+  demo.addEventListener('click', event => {
+    if (isModifiedClick(event)) return;
+    const opener = event.target.closest('[data-sidebar-levels-open]');
+    if (opener && root.contains(opener)) {
+      event.preventDefault();
+      const page = opener.getAttribute('data-sidebar-levels-open');
+      const pageMeta = PAGES[page];
+      if (!pageMeta) return;
+      browsingPages = false;
+      const child = pageMeta.children ? lastChild[page] || null : null;
+      paint(page, child, { focus: true, history: true });
+      return;
+    }
+    const childLink = event.target.closest('[data-sidebar-levels-child]');
+    if (childLink && root.contains(childLink)) {
+      event.preventDefault();
+      browsingPages = false;
+      const child = childLink.getAttribute('data-sidebar-levels-child');
+      paint('projects', child, { focus: true, history: true });
+    }
+  });
+
+  root.addEventListener('basement:sidebar-levels', event => {
+    if (event.detail && event.detail.level === 1) browsingPages = true;
+  });
+
+  window.addEventListener('popstate', () => {
+    if (sectionFromLocation() !== 'sidebar') return;
+    applyFromLocation();
+  });
+
+  syncSidebarLevelsDemoFromLocation = () => applyFromLocation();
+  if (sectionFromLocation() === 'sidebar') applyFromLocation();
+  else paint('inbox', null);
+})();
 
 (function initIssuePatternDemos() {
   let menuOpens = 0;
