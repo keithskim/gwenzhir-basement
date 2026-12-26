@@ -1,8 +1,9 @@
 /**
  * Overflow-safe floating panels — portal to body with flip/shift placement.
- * `placement` is `bottom` (default), `end`, or `start`.
+ * `placement` is `bottom` (default), `top`, `end`, or `start`.
+ * `top` prefers the side above the anchor and flips only when that side cannot fit.
  * Dialog mode locks nested scroll parents and re-places on page scroll/resize;
- * tooltip mode closes on scroll.
+ * if the anchor leaves the clamp box, the panel closes. Tooltip mode closes on scroll.
  */
 (function () {
   var floatState = new WeakMap();
@@ -56,7 +57,7 @@
     var state = floatState.get(panel);
     var align = (state && state.align) || 'start';
     var placement = (state && state.placement) || 'bottom';
-    var shrinkable = panel.classList.contains('menu');
+    var shrinkable = panel.classList.contains('menu') || panel.classList.contains('popover-panel');
 
     if (placement === 'end' || placement === 'start') {
       var rtl = getComputedStyle(anchor).direction === 'rtl';
@@ -103,7 +104,15 @@
     var spaceBelow = Math.max(0, box.bottom - (ar.bottom + FLOAT_GAP));
     var spaceAbove = Math.max(0, ar.top - FLOAT_GAP - box.top);
     var placeBelow = true;
-    if (naturalH <= spaceBelow) {
+    if (placement === 'top') {
+      if (spaceAbove >= 48 || spaceAbove >= spaceBelow) {
+        placeBelow = false;
+      } else if (naturalH <= spaceBelow) {
+        placeBelow = true;
+      } else {
+        placeBelow = spaceBelow > spaceAbove;
+      }
+    } else if (naturalH <= spaceBelow) {
       placeBelow = true;
     } else if (naturalH <= spaceAbove) {
       placeBelow = false;
@@ -193,7 +202,22 @@
       state.onScroll = function (event) {
         if (!floatState.has(panel)) return;
         // Ignore scrolling inside the panel itself (e.g. tall menus).
-        if (event && event.target && panel.contains(event.target)) return;
+        if (event && event.target && event.target.nodeType === 1 && panel.contains(event.target)) return;
+        if (!anchor.isConnected) {
+          close(panel);
+          return;
+        }
+        var ar = anchor.getBoundingClientRect();
+        var box = clampBox(anchor);
+        var gone =
+          ar.bottom < box.top ||
+          ar.top > box.bottom ||
+          ar.right < box.left ||
+          ar.left > box.right;
+        if (gone) {
+          close(panel);
+          return;
+        }
         schedulePlace(state, anchor, panel);
       };
       window.addEventListener('scroll', state.onScroll, true);

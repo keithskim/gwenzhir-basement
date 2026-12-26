@@ -1546,7 +1546,10 @@ html.is-dark .swatch-face--gray-extra-dark-a { border-color: var(--theme-border)
 #layout .sample-box > .layout-grid-demo,
 #layout .sample-box > .layout-stack-demo,
 #layout .sample-box > .cluster,
-#layout .sample-box > .toolbar {
+#layout .sample-box > .toolbar,
+#layout .sample-box > .page-header,
+#layout .sample-box > .content-row,
+#layout .sample-box > details.content-row-disclose {
   grid-column: 1 / -1;
   margin-inline: var(--chart-inset);
   min-width: 0;

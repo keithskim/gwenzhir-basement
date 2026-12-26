@@ -266,3 +266,28 @@
     display: none;
   }
 }
+
+/* Docked collapse: width goes to the main pane. Drawer mode ignores this. */
+.panel.is-collapsed {
+  --panel-width: 0px;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  padding: 0;
+  border-width: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel--drawer,
+  .panel--left.panel--drawer,
+  .panel--left.panel--drawer.is-open,
+  .panel--right.panel--drawer,
+  .panel--right.panel--drawer.is-open,
+  .panel-backdrop,
+  .panel-resize-handle::after {
+    transition: none;
+  }
+}

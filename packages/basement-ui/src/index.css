@@ -53,5 +53,6 @@
 @import url('./patterns/app-frame.css');
 @import url('./patterns/page.css');
 @import url('./patterns/layout.css');
+@import url('./patterns/workspace.css');
 @import url('./components/keyboard.css');
 @import url('./components/mockup.css');

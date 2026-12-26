@@ -261,6 +261,11 @@
   }
 
   function watchTabsCollapse(tabsEl) {
+    if (!tabsEl || tabsEl.__tabsWatched) {
+      if (tabsEl) syncTabsCollapse(tabsEl);
+      return;
+    }
+    tabsEl.__tabsWatched = true;
     var sync = function () {
       syncTabsCollapse(tabsEl);
     };
@@ -271,29 +276,77 @@
       // Parent capacity is what overflow cares about. Observing the tabs el
       // re-enters on our own stacked/dropdown toggles and freezes the UI.
       if (tabsEl.parentElement) observer.observe(tabsEl.parentElement);
+      tabsEl.__tabsResize = observer;
     }
 
+    if (typeof MutationObserver === 'function') {
+      tabsEl.__tabsMut = new MutationObserver(sync);
+      tabsEl.__tabsMut.observe(tabsEl, { childList: true, subtree: true, characterData: true });
+    }
+
+    tabsEl.__tabsOnResize = sync;
     window.addEventListener('resize', sync);
   }
 
+  function destroyTabs(tabsEl) {
+    if (!tabsEl) return;
+    if (tabsEl.__tabsResize) {
+      tabsEl.__tabsResize.disconnect();
+      tabsEl.__tabsResize = null;
+    }
+    if (tabsEl.__tabsMut) {
+      tabsEl.__tabsMut.disconnect();
+      tabsEl.__tabsMut = null;
+    }
+    if (tabsEl.__tabsOnResize) {
+      window.removeEventListener('resize', tabsEl.__tabsOnResize);
+      tabsEl.__tabsOnResize = null;
+    }
+    tabsEl.__tabsWatched = false;
+  }
+
+  var liveTabs = new Set();
+
   function initTabsCollapse(root) {
     var scope = root && root.querySelectorAll ? root : document;
-    scope.querySelectorAll('.tabs').forEach(watchTabsCollapse);
+    Array.from(liveTabs).forEach(function (tabsEl) {
+      if (!tabsEl.isConnected) {
+        destroyTabs(tabsEl);
+        liveTabs.delete(tabsEl);
+      }
+    });
+    scope.querySelectorAll('.tabs').forEach(function (tabsEl) {
+      watchTabsCollapse(tabsEl);
+      liveTabs.add(tabsEl);
+    });
   }
 
   window.BasementTabs = {
     sync: syncTabsCollapse,
     watch: watchTabsCollapse,
     init: initTabsCollapse,
+    refresh: syncTabsCollapse,
+    destroy: destroyTabs,
     fitDropdownMenuHeight: fitDropdownMenuHeight,
   };
+
+  function observeLateMounts() {
+    if (window.__basementTabsObserve || typeof MutationObserver !== 'function') return;
+    window.__basementTabsObserve = true;
+    var observer = new MutationObserver(function () {
+      initTabsCollapse(document);
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       initTabsCollapse(document);
+      observeLateMounts();
     });
   } else {
     initTabsCollapse(document);
+    observeLateMounts();
   }
 
   document.addEventListener('click', function () {
