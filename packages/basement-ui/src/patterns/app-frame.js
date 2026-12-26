@@ -1,6 +1,6 @@
 /**
  * Multi-pane app frame — sheet layout helpers.
- * Left/right pane chrome (panel, drawer, one drawer at a time, resize) is owned by BasementPanel.
+ * The left pane is a Sidebar and the right pane a Panel. BasementPanel owns hide, show, drawers, and resize.
  */
 (function () {
   function panes(root) {
@@ -8,7 +8,7 @@
   }
 
   function leftPanel(root) {
-    return root.querySelector('.panel--left, .app-frame-side');
+    return root.querySelector('.panel--left');
   }
 
   function rightPanel(root) {
@@ -16,9 +16,7 @@
   }
 
   function closePanel(panel) {
-    if (!panel) return;
-    if (window.BasementPanel) window.BasementPanel.close(panel);
-    else panel.classList.remove('is-open');
+    if (panel && window.BasementPanel) window.BasementPanel.close(panel);
   }
 
   function closeDrawers(root) {

@@ -10429,7 +10429,7 @@ console.log(label);</code></pre>
     <!-- ── Panel ── -->
     <section class="section section--component" id="panel">
       <h2 class="section-label">Panel</h2>
-      <p class="type-paragraph">Side chrome for tool layouts: bordered surface on the left or right, optional drawer with toggle (defined width by default, or fullscreen), and an edge resize handle. Same pieces used in App frame.</p>
+      <p class="type-paragraph">Side chrome for tool layouts: bordered surface on the left or right, optional drawer with toggle (defined width by default, or fullscreen), hide and show at every width, and an edge resize handle. Sidebar and App frame are built on it.</p>
 
       <div class="border-group">
         <h3 class="subsection-label">Types</h3>
@@ -10463,7 +10463,7 @@ console.log(label);</code></pre>
                   </nav>
                 </aside>
                 <div class="panel-host-main">
-                  <p class="type-paragraph" style="margin: 0;">Sheet body beside a left panel.</p>
+                  <h2 class="sheet-title">Inbox</h2>
                 </div>
               </div>
             </div>
@@ -10476,7 +10476,7 @@ console.log(label);</code></pre>
             <div class="box pattern-stage pattern-stage--panel">
               <div class="panel-host panel-host--demo">
                 <div class="panel-host-main">
-                  <p class="type-paragraph" style="margin: 0;">Sheet body beside a right panel.</p>
+                  <h2 class="sheet-title">Inbox</h2>
                 </div>
                 <aside class="panel panel--right" style="--panel-width: 14rem; --panel-min-width: 12rem;">
                   <div class="panel-body">
@@ -10537,7 +10537,7 @@ console.log(label);</code></pre>
                 <div class="panel-host-main">
                   <div class="panel-demo-bar">
                     <button type="button" class="btn btn--subtle btn--icon btn--xs panel-toggle panel-toggle--left" data-panel-toggle="panelDrawerLeftDemo" aria-controls="panelDrawerLeftDemo" aria-expanded="false" aria-label="Open sidebar"><i class="ph ph-list" aria-hidden="true"></i></button>
-                    <span class="type-caption">Narrow below 37.5 rem for the left drawer toggle.</span>
+                    <h2 class="sheet-title">Inbox</h2>
                   </div>
                 </div>
                 <div class="panel-backdrop" aria-hidden="true"></div>
@@ -10546,7 +10546,7 @@ console.log(label);</code></pre>
             </div>
             <div class="sample-meta">
               <span class="sample-meta-label">Drawer · Left</span>
-              <span class="sample-meta-detail">Defined width · Overlay · Shadow when open</span>
+              <span class="sample-meta-detail">Below 37.5 rem · Defined width · Overlay</span>
             </div>
           </div>
           <div class="pattern-demo">
@@ -10554,7 +10554,8 @@ console.log(label);</code></pre>
               <div class="panel-host panel-host--demo">
                 <div class="panel-host-main">
                   <div class="panel-demo-bar">
-                    <span class="type-caption">Narrow below 56.25 rem for the right drawer toggle.</span>
+                    <h2 class="sheet-title">Inbox</h2>
+                    <span class="sheet-spacer"></span>
                     <button type="button" class="btn btn--subtle btn--icon btn--xs panel-toggle panel-toggle--right" data-panel-toggle="panelDrawerRightDemo" aria-controls="panelDrawerRightDemo" aria-expanded="false" aria-label="Open detail"><i class="ph ph-dots-three-vertical" aria-hidden="true"></i></button>
                   </div>
                 </div>
@@ -10567,7 +10568,7 @@ console.log(label);</code></pre>
                         <button type="button" class="btn btn--subtle btn--icon btn--xs panel-close" aria-label="Close detail"><i class="ph ph-x" aria-hidden="true"></i></button>
                       </div>
                     </div>
-                    <p class="type-paragraph" style="margin: 0;">Detail pane becomes a right drawer on a medium-narrow host.</p>
+                    <p class="type-paragraph" style="margin: 0;">Three open notes.</p>
                   </div>
                 </aside>
                 <div class="panel-backdrop" aria-hidden="true"></div>
@@ -10576,7 +10577,7 @@ console.log(label);</code></pre>
             </div>
             <div class="sample-meta">
               <span class="sample-meta-label">Drawer · Right</span>
-              <span class="sample-meta-detail">Toggle · Overlay · Shadow when open</span>
+              <span class="sample-meta-detail">Below 56.25 rem · Toggle · Overlay</span>
             </div>
           </div>
           <div class="pattern-demo">
@@ -10608,7 +10609,7 @@ console.log(label);</code></pre>
                 <div class="panel-host-main">
                   <div class="panel-demo-bar">
                     <button type="button" class="btn btn--subtle btn--icon btn--xs panel-toggle panel-toggle--left" data-panel-toggle="panelDrawerFullDemo" aria-controls="panelDrawerFullDemo" aria-expanded="false" aria-label="Open sidebar"><i class="ph ph-list" aria-hidden="true"></i></button>
-                    <span class="type-caption">Narrow the box, then open — the drawer covers the host.</span>
+                    <h2 class="sheet-title">Inbox</h2>
                   </div>
                 </div>
                 <div class="panel-backdrop" aria-hidden="true"></div>
@@ -10617,7 +10618,7 @@ console.log(label);</code></pre>
             </div>
             <div class="sample-meta">
               <span class="sample-meta-label">Drawer · Fullscreen</span>
-              <span class="sample-meta-detail">Covers host · Backdrop behind</span>
+              <span class="sample-meta-detail">Below 37.5 rem · Covers the host</span>
             </div>
           </div>
           <div class="pattern-demo">
@@ -10647,14 +10648,14 @@ console.log(label);</code></pre>
                   <button type="button" class="panel-resize-handle" aria-label="Resize panel"></button>
                 </aside>
                 <div class="panel-host-main">
-                  <p class="type-paragraph" style="margin: 0;">Drag the left panel’s end-edge handle.</p>
+                  <h2 class="sheet-title">Inbox</h2>
                 </div>
                 <aside class="panel panel--right panel--resizable" style="--panel-width: 12rem; --panel-min-width: 10rem; --panel-max-width: 18rem;">
                   <div class="panel-body">
                     <div class="panel-title-row">
                       <h2>North studio</h2>
                     </div>
-                    <p class="type-paragraph" style="margin: 0;">Drag the right panel’s start-edge handle.</p>
+                    <p class="type-paragraph" style="margin: 0;">Three open notes.</p>
                   </div>
                   <button type="button" class="panel-resize-handle" aria-label="Resize panel"></button>
                 </aside>
@@ -13462,43 +13463,53 @@ console.log(label);</code></pre>
 
     <section class="section section--component" id="app-frame">
       <h2 class="section-label">App frame</h2>
-      <p class="type-paragraph">Fixed-height frame for local tools: left Panel, sheet body, and optional right Panel — or a Nav bar over a left Panel and sheet. Narrow the example box to turn side panes into drawers.</p>
+      <p class="type-paragraph">Fixed-height frame for local tools: a Sidebar, the sheet, and an optional right Panel — or a Nav bar over a Sidebar and sheet. The left pane is the same markup as Sidebar, with its two levels, footer, and hide and show. Narrow the example box to turn the side panes into drawers.</p>
 
       <div class="border-group">
         <h3 class="subsection-label">Three panes</h3>
         <div class="box box--resizable pattern-app-frame" data-box-min-width="20rem" data-box-max-width="100%">
           <div class="app-frame panel-host is-detail-available" id="patternFrameDemo">
-            <aside class="panel panel--left panel--drawer panel--resizable app-frame-side" id="patternFrameSide" style="--panel-width: 12rem;">
-              <div class="panel-title-row">
-                <h1 class="sidebar-title">Sample tool</h1>
-                <button type="button" class="btn btn--subtle btn--icon btn--xs panel-close" aria-label="Close sidebar"><i class="ph ph-x" aria-hidden="true"></i></button>
-              </div>
-              <nav class="sidebar-nav sidebar-nav--flush">
-                <div class="sidebar-group">
-                  <button type="button" class="sidebar-item is-active">Inbox</button>
-                  <div class="dropdown">
-                    <button type="button" class="sidebar-item dropdown-trigger" aria-expanded="false" aria-haspopup="menu">
-                      <span class="sidebar-item-label">Archive</span>
-                      <i class="ph ph-caret-right dropdown-caret" aria-hidden="true"></i>
-                    </button>
-                    <div class="menu" role="menu" hidden>
-                      <button type="button" class="menu-item" role="menuitem">This month</button>
-                      <button type="button" class="menu-item" role="menuitem">Last quarter</button>
-                      <button type="button" class="menu-item" role="menuitem">All mail</button>
-                    </div>
+            <aside class="panel panel--left panel--drawer panel--collapsible panel--resizable sidebar" id="patternFrameSide" data-sidebar-levels data-level="1" style="--panel-width: 12rem;">
+              <div class="panel-title-row panel-title-row--top">
+                <div class="sidebar-heading">
+                  <div class="sidebar-heading-title">
+                    <h1 class="sidebar-title sidebar-title--app">Sample tool</h1>
                   </div>
-                  <button type="button" class="sidebar-item">Drafts</button>
+                  <button type="button" class="sidebar-item" data-sidebar-back>
+                    <i class="ph ph-arrow-left sidebar-item-icon" aria-hidden="true"></i>
+                    <span class="sidebar-item-label">Sample tool</span>
+                  </button>
                 </div>
-                <div class="sidebar-group sidebar-group--bottom">
-                  <button type="button" class="sidebar-item">Settings</button>
+                <button type="button" class="btn btn--2xs btn--default btn--icon btn--round panel-close" aria-label="Hide sidebar"><i class="ph ph-caret-left" aria-hidden="true"></i></button>
+              </div>
+              <div class="sidebar-levels">
+                <div class="sidebar-track">
+                  <nav class="sidebar-nav sidebar-nav--flush" data-sidebar-list="root" aria-label="Mail">
+                    <div class="sidebar-group">
+                      <button type="button" class="sidebar-item is-active">Inbox</button>
+                      <button type="button" class="sidebar-item" data-sidebar-drill="archive">Archive</button>
+                      <button type="button" class="sidebar-item">Drafts</button>
+                    </div>
+                  </nav>
+                  <nav class="sidebar-nav sidebar-nav--flush" data-sidebar-list="archive" aria-label="Archive">
+                    <div class="sidebar-group">
+                      <div class="sidebar-group-label">Archive</div>
+                      <button type="button" class="sidebar-item">This month</button>
+                      <button type="button" class="sidebar-item">Last quarter</button>
+                      <button type="button" class="sidebar-item">All mail</button>
+                    </div>
+                  </nav>
                 </div>
-              </nav>
+              </div>
+              <div class="sidebar-footer">
+                <button type="button" class="btn btn--xs btn--subtle"><i class="ph ph-gear" aria-hidden="true"></i>Settings</button>
+              </div>
               <button type="button" class="panel-resize-handle" aria-label="Resize sidebar"></button>
             </aside>
             <main class="app-frame-main">
               <div class="app-frame-maincol">
                 <header class="sheet-bar">
-                  <button type="button" class="btn btn--subtle btn--icon btn--xs panel-toggle panel-toggle--left" data-panel-toggle="patternFrameSide" aria-controls="patternFrameSide" aria-expanded="false" aria-label="Open sidebar"><i class="ph ph-list" aria-hidden="true"></i></button>
+                  <button type="button" class="btn btn--2xs btn--default btn--icon btn--round panel-toggle panel-toggle--left" data-panel-toggle="patternFrameSide" aria-label="Show sidebar" aria-expanded="true"><i class="ph ph-caret-right" aria-hidden="true"></i></button>
                   <h2 class="sheet-title">Inbox</h2>
                   <span class="sheet-meta"><span class="status-chip">12 open</span></span>
                   <span class="sheet-spacer"></span>
@@ -13552,7 +13563,7 @@ console.log(label);</code></pre>
                         <span class="status-chip">Open</span>
                         <div class="tooltip tooltip--bottom">
                           <button type="button" class="tooltip-trigger btn btn--ghost btn--icon btn--xs" aria-label="About this panel"><i class="ph ph-info icon--m" aria-hidden="true"></i></button>
-                          <div class="tooltip-content" role="tooltip">Detail pane for the selected row. Scrolls independently of the sheet body.</div>
+                          <div class="tooltip-content" role="tooltip">Details for the selected row.</div>
                         </div>
                         <button type="button" class="btn btn--subtle btn--icon btn--xs panel-close" aria-label="Close detail"><i class="ph ph-x" aria-hidden="true"></i></button>
                       </div>
@@ -13571,7 +13582,7 @@ console.log(label);</code></pre>
                       <div class="pair"><dt class="pair-key">Account</dt><dd class="pair-value">Operating</dd></div>
                     </dl>
                   </div>
-                  <p class="type-paragraph">Optional sections stack below the sticky title and tabs. On narrow screens this panel becomes a right drawer with a backdrop.</p>
+                  <p class="type-paragraph">Renewal terms are agreed. The signed copy is due on Friday.</p>
                 </div>
                 <button type="button" class="panel-resize-handle" aria-label="Resize detail"></button>
               </aside>
@@ -13582,7 +13593,7 @@ console.log(label);</code></pre>
         </div>
         <div class="sample-meta">
           <span class="sample-meta-label sample-meta-label--wide">Three panes</span>
-          <span class="sample-meta-detail">Left and right Panel · Sticky title and tabs · Drawers below 56.25 / 37.5 rem · Sheet bar</span>
+          <span class="sample-meta-detail">Sidebar with two levels · Right Panel with sticky title and tabs · Drawers below 37.5 / 56.25 rem</span>
         </div>
       </div>
 
@@ -13645,7 +13656,7 @@ console.log(label);</code></pre>
               </div>
             </nav>
             <div class="app-frame-panes panel-host">
-              <aside class="panel panel--left panel--drawer panel--resizable app-frame-side" id="patternFrameNavSide">
+              <aside class="panel panel--left panel--drawer panel--resizable sidebar" id="patternFrameNavSide">
                 <div class="panel-title-row">
                   <button type="button" class="btn btn--subtle btn--icon btn--xs panel-close" aria-label="Close sidebar"><i class="ph ph-x" aria-hidden="true"></i></button>
                 </div>
@@ -13665,10 +13676,10 @@ console.log(label);</code></pre>
                     </div>
                     <button type="button" class="sidebar-item">Drafts</button>
                   </div>
-                  <div class="sidebar-group sidebar-group--bottom">
-                    <button type="button" class="sidebar-item">Settings</button>
-                  </div>
                 </nav>
+                <div class="sidebar-footer">
+                  <button type="button" class="btn btn--xs btn--subtle"><i class="ph ph-gear" aria-hidden="true"></i>Settings</button>
+                </div>
                 <button type="button" class="panel-resize-handle" aria-label="Resize sidebar"></button>
               </aside>
               <main class="app-frame-main">
@@ -13716,7 +13727,7 @@ console.log(label);</code></pre>
           <button type="button" class="box-resize-handle" aria-label="Resize example"></button>
         </div>
         <div class="sample-meta">
-          <span class="sample-meta-label sample-meta-label--wide">Nav bar · Left Panel · Sheet</span>
+          <span class="sample-meta-label sample-meta-label--wide">Nav bar · Sidebar · Sheet</span>
           <span class="sample-meta-detail">Primary items line up with the sheet · Drawers stay under the bar</span>
         </div>
       </div>
@@ -13729,7 +13740,7 @@ console.log(label);</code></pre>
               <h2 class="sheet-title">Inbox</h2>
             </header>
             <div class="app-frame-body">
-              <p class="type-paragraph" style="margin: var(--spacing-s);">The primary action sits in the bottom bar with the tabs, above the home indicator.</p>
+              <p class="type-paragraph" style="margin: var(--spacing-s);">No unread messages.</p>
               <label class="field" style="margin: 0 var(--spacing-s);">
                 <span class="field-label">Search</span>
                 <input class="input" type="search" placeholder="Find" aria-label="Find">
