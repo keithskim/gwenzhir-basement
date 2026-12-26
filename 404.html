@@ -26,6 +26,27 @@
         .then(html => {
           document.open();
           document.write(html);
+          // Browsers paint a written document before its stylesheets and deferred scripts
+          // finish, so unstyled HTML or Home would flash. WebKit fires DOMContentLoaded
+          // before stylesheets load, so wait for both.
+          const page = document.documentElement;
+          const settled = new Set();
+          let scriptsRan = false;
+          const show = () => {
+            const links = [...document.querySelectorAll('link[rel="stylesheet"]')];
+            if (scriptsRan && links.every(link => settled.has(link))) page.style.visibility = '';
+          };
+          page.style.visibility = 'hidden';
+          ['load', 'error'].forEach(type => {
+            document.addEventListener(type, event => {
+              settled.add(event.target);
+              show();
+            }, true);
+          });
+          document.addEventListener('DOMContentLoaded', () => {
+            scriptsRan = true;
+            show();
+          });
           document.close();
         })
         .catch(error => {
