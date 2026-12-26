@@ -969,6 +969,16 @@ html.is-sidebar-locked {
   #app-icon .col-row--icons > * {
     grid-column: span 1;
   }
+
+  /* Gallery class names stay readable; tiles keep two columns. */
+  #icons .icon-group .col-row--icons > * {
+    grid-column: span 2;
+  }
+}
+
+#icons .icon-group .token-name {
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 /* ── Sample box ──
