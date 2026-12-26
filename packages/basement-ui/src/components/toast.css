@@ -11,7 +11,7 @@
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.2s ease, visibility 0.2s ease;
+  transition: opacity var(--motion-fade) ease, visibility var(--motion-fade) ease;
 }
 
 .toast-host.is-toast-open {
@@ -35,10 +35,4 @@
   line-height: var(--line-height-xs);
   color: var(--color-white);
   -webkit-font-smoothing: antialiased;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .toast-host {
-    transition: none;
-  }
 }

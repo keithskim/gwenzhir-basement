@@ -183,9 +183,12 @@
   --size-l:  8rem;
   --size-xl: 16rem;
 
-  /* Slide — Sheet and the mockup keyboard share one travel time. */
-  --motion-slide: 0.28s;
-  --motion-slide-ease: ease;
+  /* Motion — fast: hover, press, small reveals. Fade: appears in place.
+     Slide: travels, with whatever moves alongside it. */
+  --motion-fast: 0.15s;
+  --motion-fade: 0.2s;
+  --motion-slide: 0.24s;
+  --motion-slide-ease: ease-in-out;
 
   /* Stacking — floated popups sit above sheets and dialogs. */
   --z-modal: 1100;
@@ -272,6 +275,16 @@
 @media (display-mode: standalone), (display-mode: fullscreen) {
   :root {
     --safe-area-standalone-extra: var(--spacing-xs);
+  }
+}
+
+/* Reduced motion is settled here, so components do not repeat it. !important keeps
+   an app's own :root value from turning motion back on. Keyframe loops opt out where they live. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0s !important;
+    --motion-fade: 0s !important;
+    --motion-slide: 0s !important;
   }
 }
 
