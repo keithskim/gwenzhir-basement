@@ -212,6 +212,12 @@
   min-width: 0;
 }
 
+/* Joined field and button: one shadow on the group, not on the button. */
+.text-input-group:has(.btn--default, .btn--accent) {
+  border-radius: var(--border-radius-s);
+  box-shadow: var(--shadow-s);
+}
+
 .text-input-group .input {
   border-start-end-radius: 0;
   border-end-end-radius: 0;
@@ -223,6 +229,7 @@
   border-start-start-radius: 0;
   border-end-start-radius: 0;
   margin-inline-start: -0.0625rem;
+  box-shadow: none;
 }
 
 .text-input-group .text-input {
