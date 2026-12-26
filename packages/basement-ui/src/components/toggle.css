@@ -242,28 +242,14 @@
   border-radius: calc(var(--border-radius-s) - 0.0625rem);
 }
 
-/* Icon above the label, same arrangement as icon Tabs. */
+/* Icon sits beside the label, in a row and when stacked. */
 .segmented-select--icon .segmented-select-label {
-  flex-direction: column;
+  flex-direction: row;
   gap: 0.25rem;
-  min-width: 4rem;
-  padding: 0.5rem 0.375rem 0.375rem;
-  font-size: var(--font-size-2xs);
-  line-height: 1;
 }
 
 .segmented-select--icon .segmented-select-label .ph,
 .segmented-select--icon .segmented-select-label .ph-fill {
   font-size: 1rem;
   line-height: 1;
-}
-
-.segmented-select--stacked.segmented-select--icon .segmented-select-label {
-  flex-direction: row;
-  justify-content: flex-start;
-  gap: var(--spacing-xs);
-  min-width: 0;
-  padding: 0.25rem 0.625rem;
-  font-size: var(--font-size-xs);
-  line-height: calc(1em + 0.25rem);
 }

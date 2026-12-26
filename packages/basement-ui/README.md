@@ -133,7 +133,7 @@ Optional IIFE helpers expose `window.Basement*` APIs. Load order matters for flo
 
 **Button group** — `.btn-group` joins buttons in a row; `.btn-group--column` stacks them. Shared outer radius, square inner corners, overlapping borders. Not a segmented choice — each control stays a Button.
 
-**Segmented select** — `.segmented-select` for two to four short choices. The selected choice uses the same outline as Tabs. `.segmented-select--stacked` stacks the choices and start-aligns the labels. `.segmented-select--icon` places an icon with the label: above it in a row, beside it when stacked.
+**Segmented select** — `.segmented-select` for two to four short choices. The selected choice uses the same outline as Tabs. `.segmented-select--stacked` stacks the choices and start-aligns the labels. `.segmented-select--icon` places an icon beside the label, including when the choices are stacked.
 
 **Rating** — `.rating-star` is a Gray outline star that turns theme foreground and filled on hover, active, or selected. `.rating` is a row of five; fill runs through the chosen (or hovered) star. CSS only — checkbox for one star, radios for five.
 
