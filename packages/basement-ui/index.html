@@ -4744,7 +4744,7 @@
     <!-- ── Settings list ── -->
     <section class="section section--component" id="settings-list">
       <h2 class="section-label">Settings list</h2>
-      <p class="type-paragraph">For a page of settings. Each row has a label and one control, chosen to fit what it sets. Group related rows into sections.</p>
+      <p class="type-paragraph">For a page of settings. Each row has a label and one control, chosen to fit what it sets. Group related rows into sections. Rows are spaced apart, with no rules unless the list asks for them.</p>
 
       <div class="border-group">
         <h3 class="subsection-label">Mixed list</h3>
@@ -5094,6 +5094,114 @@
       </div>
 
       <div class="border-group">
+        <h3 class="subsection-label">Spacing and dividers</h3>
+        <div class="settings-demos">
+          <div class="type-sample-item settings-demo">
+            <div class="box sample-box sample-box--fit">
+              <ul class="settings-list" role="list">
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <label class="field-label" for="setting-48">Show previews</label>
+                  </div>
+                  <div class="settings-item-control">
+                    <input class="toggle-switch" id="setting-48" type="checkbox" role="switch" checked>
+                  </div>
+                </li>
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <label class="field-label" for="setting-49">Play sounds</label>
+                  </div>
+                  <div class="settings-item-control">
+                    <input class="toggle-switch" id="setting-49" type="checkbox" role="switch">
+                  </div>
+                </li>
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <label class="field-label" for="setting-50">Open links in a new tab</label>
+                  </div>
+                  <div class="settings-item-control">
+                    <input class="toggle-switch" id="setting-50" type="checkbox" role="switch" checked>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Default</span>
+              <span class="sample-meta-detail">Spaced rows, with no rules</span>
+            </div>
+          </div>
+          <div class="type-sample-item settings-demo">
+            <div class="box sample-box sample-box--fit">
+              <ul class="settings-list settings-list--compact" role="list">
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <label class="field-label" for="setting-51">Show previews</label>
+                  </div>
+                  <div class="settings-item-control">
+                    <input class="toggle-switch" id="setting-51" type="checkbox" role="switch" checked>
+                  </div>
+                </li>
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <label class="field-label" for="setting-52">Play sounds</label>
+                  </div>
+                  <div class="settings-item-control">
+                    <input class="toggle-switch" id="setting-52" type="checkbox" role="switch">
+                  </div>
+                </li>
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <label class="field-label" for="setting-53">Open links in a new tab</label>
+                  </div>
+                  <div class="settings-item-control">
+                    <input class="toggle-switch" id="setting-53" type="checkbox" role="switch" checked>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Compact</span>
+              <span class="sample-meta-detail">Tighter rows, still with no rules</span>
+            </div>
+          </div>
+          <div class="type-sample-item settings-demo">
+            <div class="box sample-box sample-box--fit">
+              <ul class="settings-list settings-list--divided" role="list">
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <label class="field-label" for="setting-54">Show previews</label>
+                  </div>
+                  <div class="settings-item-control">
+                    <input class="toggle-switch" id="setting-54" type="checkbox" role="switch" checked>
+                  </div>
+                </li>
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <label class="field-label" for="setting-55">Play sounds</label>
+                  </div>
+                  <div class="settings-item-control">
+                    <input class="toggle-switch" id="setting-55" type="checkbox" role="switch">
+                  </div>
+                </li>
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <label class="field-label" for="setting-56">Open links in a new tab</label>
+                  </div>
+                  <div class="settings-item-control">
+                    <input class="toggle-switch" id="setting-56" type="checkbox" role="switch" checked>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Divided</span>
+              <span class="sample-meta-detail">A rule between rows, none at the ends</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-group">
         <h3 class="subsection-label">Control types</h3>
         <div class="settings-demos">
           <div class="type-sample-item settings-demo">
@@ -5423,11 +5531,19 @@ North studio</textarea>
                     <input class="toggle-switch" id="setting-32" type="checkbox" role="switch" aria-describedby="setting-32-hint" checked>
                   </div>
                 </li>
+                <li class="settings-item">
+                  <div class="settings-item-copy">
+                    <label class="field-label" for="setting-47">Display name</label>
+                  </div>
+                  <div class="settings-item-control">
+                    <input class="input" id="setting-47" type="text" value="Keith">
+                  </div>
+                </li>
               </ul>
             </div>
             <div class="sample-meta">
               <span class="sample-meta-label">Copy</span>
-              <span class="sample-meta-detail">The first line lines up with the control, however long the copy is</span>
+              <span class="sample-meta-detail">One line sits in the middle of its control. A taller label or control stays at the top</span>
             </div>
           </div>
         </div>
@@ -15146,6 +15262,7 @@ console.log(label);</code></pre>
   <script src="src/components/sheet.js" defer></script>
   <script src="src/components/toast.js" defer></script>
   <script src="src/components/float.js" defer></script>
+  <script src="src/components/settings-list.js" defer></script>
   <script src="src/components/dropdown.js" defer></script>
   <script src="src/components/slider.js" defer></script>
   <script src="src/components/datetime.js" defer></script>
