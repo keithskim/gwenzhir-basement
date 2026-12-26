@@ -2385,23 +2385,17 @@
         </div>
         <div class="type-sample-list" style="margin-top: var(--spacing-s);">
           <div class="type-sample-item">
-            <div class="box sample-box">
+            <div class="box sample-box sample-box--fit">
               <div class="tabs-demo" data-tabs-demo>
                 <div class="tabs tabs--icon" role="tablist" aria-label="Chat tabs" data-tabs-collapse="off">
-                  <button type="button" class="tab is-active" id="tab-icon-style-chat" role="tab" aria-selected="true" aria-controls="panel-icon-style-chat">
+                  <button type="button" class="tab is-active" id="tab-icon-style-chat" role="tab" aria-selected="true">
                     <i class="ph ph-fill ph-chat-circle icon--m" aria-hidden="true"></i>
                     <span class="tab-label">Chat</span>
                   </button>
-                  <button type="button" class="tab" id="tab-icon-style-home" role="tab" aria-selected="false" aria-controls="panel-icon-style-home" tabindex="-1">
+                  <button type="button" class="tab" id="tab-icon-style-home" role="tab" aria-selected="false" tabindex="-1">
                     <i class="ph ph-house icon--m" aria-hidden="true"></i>
                     <span class="tab-label">Home</span>
                   </button>
-                </div>
-                <div class="tab-panel tabs-demo-panel" id="panel-icon-style-chat" role="tabpanel" aria-labelledby="tab-icon-style-chat">
-                  Selected tab uses Bold.
-                </div>
-                <div class="tab-panel tabs-demo-panel" id="panel-icon-style-home" role="tabpanel" aria-labelledby="tab-icon-style-home" hidden>
-                  Resting tab uses Linear.
                 </div>
               </div>
             </div>
@@ -3370,18 +3364,9 @@
             <div class="box box--resizable sample-box" data-box-min-width="8rem" data-box-max-width="100%" style="width: 100%;">
               <div class="tabs-demo" data-tabs-demo>
                 <div class="tabs" role="tablist" aria-label="Project pages">
-                  <button type="button" class="tab is-active" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview">Overview</button>
-                  <button type="button" class="tab" id="tab-activity" role="tab" aria-selected="false" aria-controls="panel-activity" tabindex="-1">Activity</button>
-                  <button type="button" class="tab" id="tab-settings" role="tab" aria-selected="false" aria-controls="panel-settings" tabindex="-1">Settings</button>
-                </div>
-                <div class="tab-panel tabs-demo-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
-                  Project summary and recent progress.
-                </div>
-                <div class="tab-panel tabs-demo-panel" id="panel-activity" role="tabpanel" aria-labelledby="tab-activity" hidden>
-                  Recent updates from your team.
-                </div>
-                <div class="tab-panel tabs-demo-panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
-                  Project preferences and access.
+                  <button type="button" class="tab is-active" id="tab-overview" role="tab" aria-selected="true">Overview</button>
+                  <button type="button" class="tab" id="tab-activity" role="tab" aria-selected="false" tabindex="-1">Activity</button>
+                  <button type="button" class="tab" id="tab-settings" role="tab" aria-selected="false" tabindex="-1">Settings</button>
                 </div>
               </div>
               <button type="button" class="box-resize-handle" aria-label="Resize"></button>
@@ -3395,18 +3380,9 @@
             <div class="box box--resizable sample-box" data-box-min-width="8rem" data-box-max-width="100%" style="width: 100%;">
               <div class="tabs-demo" data-tabs-demo>
                 <div class="tabs tabs--underline" role="tablist" aria-label="Record pages">
-                  <button type="button" class="tab is-active" id="tab-details" role="tab" aria-selected="true" aria-controls="panel-details">Details</button>
-                  <button type="button" class="tab" id="tab-notes" role="tab" aria-selected="false" aria-controls="panel-notes" tabindex="-1">Notes</button>
-                  <button type="button" class="tab" id="tab-history" role="tab" aria-selected="false" aria-controls="panel-history" tabindex="-1">History</button>
-                </div>
-                <div class="tab-panel tabs-demo-panel" id="panel-details" role="tabpanel" aria-labelledby="tab-details">
-                  Core information for this record.
-                </div>
-                <div class="tab-panel tabs-demo-panel" id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
-                  Notes shared by your team.
-                </div>
-                <div class="tab-panel tabs-demo-panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
-                  Changes made to this record.
+                  <button type="button" class="tab is-active" id="tab-details" role="tab" aria-selected="true">Details</button>
+                  <button type="button" class="tab" id="tab-notes" role="tab" aria-selected="false" tabindex="-1">Notes</button>
+                  <button type="button" class="tab" id="tab-history" role="tab" aria-selected="false" tabindex="-1">History</button>
                 </div>
               </div>
               <button type="button" class="box-resize-handle" aria-label="Resize"></button>
@@ -3420,18 +3396,9 @@
             <div class="box sample-box">
               <div class="tabs-demo" data-tabs-demo>
                 <div class="tabs tabs--full" role="tablist" aria-label="Workspace views">
-                  <button type="button" class="tab is-active" id="tab-board" role="tab" aria-selected="true" aria-controls="panel-board">Board</button>
-                  <button type="button" class="tab" id="tab-list" role="tab" aria-selected="false" aria-controls="panel-list" tabindex="-1">List</button>
-                  <button type="button" class="tab" id="tab-calendar" role="tab" aria-selected="false" aria-controls="panel-calendar" tabindex="-1">Calendar</button>
-                </div>
-                <div class="tab-panel tabs-demo-panel" id="panel-board" role="tabpanel" aria-labelledby="tab-board">
-                  Work organized across a visual board.
-                </div>
-                <div class="tab-panel tabs-demo-panel" id="panel-list" role="tabpanel" aria-labelledby="tab-list" hidden>
-                  Work organized in a compact list.
-                </div>
-                <div class="tab-panel tabs-demo-panel" id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar" hidden>
-                  Work organized by date.
+                  <button type="button" class="tab is-active" id="tab-board" role="tab" aria-selected="true">Board</button>
+                  <button type="button" class="tab" id="tab-list" role="tab" aria-selected="false" tabindex="-1">List</button>
+                  <button type="button" class="tab" id="tab-calendar" role="tab" aria-selected="false" tabindex="-1">Calendar</button>
                 </div>
               </div>
             </div>
@@ -3450,7 +3417,7 @@
                     id="tab-icon-home"
                     role="tab"
                     aria-selected="true"
-                    aria-controls="panel-icon-home"
+                   
                   >
                     <i class="ph ph-fill ph-house icon--m" aria-hidden="true"></i>
                     <span class="tab-label">Home</span>
@@ -3461,7 +3428,7 @@
                     id="tab-icon-search"
                     role="tab"
                     aria-selected="false"
-                    aria-controls="panel-icon-search"
+                   
                     tabindex="-1"
                   >
                     <i class="ph ph-magnifying-glass icon--m" aria-hidden="true"></i>
@@ -3473,7 +3440,7 @@
                     id="tab-icon-calendar"
                     role="tab"
                     aria-selected="false"
-                    aria-controls="panel-icon-calendar"
+                   
                     tabindex="-1"
                   >
                     <i class="ph ph-calendar icon--m" aria-hidden="true"></i>
@@ -3485,24 +3452,12 @@
                     id="tab-icon-settings"
                     role="tab"
                     aria-selected="false"
-                    aria-controls="panel-icon-settings"
+                   
                     tabindex="-1"
                   >
                     <i class="ph ph-gear icon--m" aria-hidden="true"></i>
                     <span class="tab-label">Settings</span>
                   </button>
-                </div>
-                <div class="tab-panel tabs-demo-panel" id="panel-icon-home" role="tabpanel" aria-labelledby="tab-icon-home">
-                  Home overview and shortcuts.
-                </div>
-                <div class="tab-panel tabs-demo-panel" id="panel-icon-search" role="tabpanel" aria-labelledby="tab-icon-search" hidden>
-                  Search and jump to your latest items.
-                </div>
-                <div class="tab-panel tabs-demo-panel" id="panel-icon-calendar" role="tabpanel" aria-labelledby="tab-icon-calendar" hidden>
-                  Plan and review events at a glance.
-                </div>
-                <div class="tab-panel tabs-demo-panel" id="panel-icon-settings" role="tabpanel" aria-labelledby="tab-icon-settings" hidden>
-                  Personalize your preferences and access.
                 </div>
               </div>
             </div>
