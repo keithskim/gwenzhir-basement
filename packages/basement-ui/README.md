@@ -42,8 +42,8 @@ npm run check
 `npm run check` runs three checks:
 
 - `npm run check:css` parses every CSS file in the repository and fails on syntax errors such as a stray or missing brace.
-- `npm run check:pages` serves the repository the way GitHub Pages does, from the repo root under `/gwenzhir-basement/`, including the root `404.html`. It opens every reference page directly, including `/avatar` and `/icons` as real page URLs, and fails on missing files, failed requests, script errors, or a page that does not show its section. The Avatar page must show its samples, and the Icons page must show its gallery. The Avatar failed-image sample is allowed to 404, because that sample falls back to initials. It then repeats the same page loads with `npm run dev` style serving at the domain root.
-- `npm run check:behavior` uses Chromium to assert sidebar hide and show, two sidebar levels with the footer staying put, Panel docked and drawer modes, sheets opening and closing, and keyboard focus moving through controls.
+- `npm run check:pages` serves the repository the way GitHub Pages does, from the repo root under `/gwenzhir-basement/`, including the root `404.html`. It opens every reference page directly, including section pages such as `/navigation` and component pages such as `/avatar` and `/icons`, as real page URLs, and fails on missing files, failed requests, script errors, or a page that does not show its section. The Avatar page must show its samples, and the Icons page must show its gallery. The Avatar failed-image sample is allowed to 404, because that sample falls back to initials. It then repeats the same page loads with `npm run dev` style serving at the domain root.
+- `npm run check:behavior` uses Chromium to assert the reference sidebar’s two levels, hide and show, two sidebar levels with the footer staying put, Panel docked and drawer modes, sheets opening and closing, and keyboard focus moving through controls.
 
 `npm test` runs the same checks.
 
