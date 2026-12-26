@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Basement UI</title>
   <script src="src/components/theme.js"></script>
   <link rel="preload" as="font" type="font/woff2" crossorigin
@@ -3714,6 +3714,7 @@
     <!-- ── Text Input ── -->
     <section class="section section--component" id="text-input">
       <h2 class="section-label">Text Input</h2>
+      <p class="type-paragraph">Compact type on a fine pointer. On a coarse pointer the field uses 1rem type so focusing it does not zoom the page.</p>
 
       <div class="border-group">
         <h3 class="subsection-label">Types</h3>
@@ -6661,6 +6662,7 @@ console.log(label);</code></pre>
     <!-- ── Datetime ── -->
     <section class="section section--component" id="datetime">
       <h2 class="section-label">Datetime</h2>
+      <p class="type-paragraph">The field value is the day that was chosen, stored as <span class="code code--xs">data-value</span> (<span class="code code--xs">YYYY-MM-DD</span>, or <span class="code code--xs">YYYY-MM</span> in year-month mode). Read it from the field, from <span class="code code--xs">field.value</span>, or from <span class="code code--xs">BasementDatetime.getValue</span>. Set it with <span class="code code--xs">BasementDatetime.setValue</span>; the label and the next popup follow, including when the value is cleared. A change event fires after a choice.</p>
 
       <div class="border-group">
         <h3 class="subsection-label">Types</h3>
@@ -6724,6 +6726,51 @@ console.log(label);</code></pre>
             <div class="sample-meta">
               <span class="sample-meta-label">Year–month</span>
               <span class="sample-meta-detail">Month and year only · No day grid</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Value</h3>
+        <div class="type-sample-list">
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <div class="datetime" id="datetimeValueDemo" data-value="2026-03-04">
+                <button type="button" class="datetime-input input" aria-haspopup="dialog" aria-expanded="false" aria-label="Choose date">
+                  <span class="datetime-value"></span>
+                  <span class="datetime-placeholder">Select date</span>
+                  <i class="ph ph-calendar datetime-icon" aria-hidden="true"></i>
+                </button>
+                <div class="datetime-popup" role="dialog" aria-label="Choose date" hidden></div>
+              </div>
+              <p class="type-caption" style="margin: var(--spacing-xs) 0 0;">Stored value: <span class="code code--xs tnum" id="datetimeValueReadout">2026-03-04</span></p>
+              <div class="cluster" style="margin-top: var(--spacing-xs);">
+                <button type="button" class="btn btn--xs btn--default" id="datetimeValueSet">Set 2026-01-15</button>
+                <button type="button" class="btn btn--xs btn--default" id="datetimeValueClear">Clear</button>
+                <button type="button" class="btn btn--xs btn--default" id="datetimeValueRerender">Empty the label</button>
+              </div>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Read and set</span>
+              <span class="sample-meta-detail">Chosen day on the field · Script set · Label restored after a re-render</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <div class="datetime" id="datetimeValueEmpty">
+                <button type="button" class="datetime-input input" aria-haspopup="dialog" aria-expanded="false" aria-label="Choose date">
+                  <span class="datetime-value"></span>
+                  <span class="datetime-placeholder">Select date</span>
+                  <i class="ph ph-calendar datetime-icon" aria-hidden="true"></i>
+                </button>
+                <div class="datetime-popup" role="dialog" aria-label="Choose date" hidden></div>
+              </div>
+              <p class="type-caption" style="margin: var(--spacing-xs) 0 0;">Stored value: <span class="code code--xs tnum" id="datetimeEmptyReadout">(empty)</span></p>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Empty start</span>
+              <span class="sample-meta-detail">No initial day · Choice becomes the stored value</span>
             </div>
           </div>
         </div>
@@ -8073,6 +8120,95 @@ console.log(label);</code></pre>
           </div>
         </div>
       </div>
+      <div class="border-group">
+        <h3 class="subsection-label">Shared columns</h3>
+        <p class="type-paragraph">Tables with <span class="code code--xs">table--columns</span> share one column grid. Date, amount, and status use the column tokens. The name column flexes. An empty kept cell still holds its place. <span class="code code--xs">col-narrow</span> stays content-sized.</p>
+        <div class="box sample-box">
+          <div class="table-wrap">
+            <table class="table table--columns" id="tableColumnsA">
+              <thead>
+                <tr>
+                  <th class="col-flex" scope="col">Name</th>
+                  <th class="col-date" scope="col">Date</th>
+                  <th class="col-status" scope="col">Status</th>
+                  <th class="col-amount num" scope="col">Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-flex">North studio lease</td>
+                  <td class="col-date tnum">2026-06-01</td>
+                  <td class="col-status">Open</td>
+                  <td class="col-amount num tnum">12</td>
+                </tr>
+                <tr>
+                  <td class="col-flex">Vendor credit with a longer name</td>
+                  <td class="col-date tnum">2026-06-10</td>
+                  <td class="col-status col-keep"></td>
+                  <td class="col-amount num tnum">1,240.50</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table class="table table--columns" id="tableColumnsB">
+              <thead>
+                <tr>
+                  <th class="col-flex" scope="col">Name</th>
+                  <th class="col-date" scope="col">Date</th>
+                  <th class="col-status" scope="col">Status</th>
+                  <th class="col-amount num" scope="col">Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-flex">Short</td>
+                  <td class="col-date tnum">2026-05-12</td>
+                  <td class="col-status">Paused</td>
+                  <td class="col-amount num tnum">8</td>
+                </tr>
+                <tr>
+                  <td class="col-flex">Docs</td>
+                  <td class="col-date tnum">2026-04-28</td>
+                  <td class="col-status">Done</td>
+                  <td class="col-amount num tnum">96,000.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="sample-meta">
+          <span class="sample-meta-label">Aligned tables</span>
+          <span class="sample-meta-detail"><span class="code code--xs">table--columns</span> · Shared roles · Empty kept cell · Flex name</span>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">List row</h3>
+        <div class="box sample-box">
+          <button type="button" class="list-row">
+            <i class="ph ph-folder list-row-icon icon--l" aria-hidden="true"></i>
+            <span class="list-row-title">North studio archive with a longer title that can wrap</span>
+            <span class="list-row-trail">
+              <span class="tag tag--xs tag--compact">Open</span>
+              <span class="type-caption tnum">12</span>
+            </span>
+          </button>
+          <a class="list-row" href="#table">
+            <i class="ph ph-file list-row-icon icon--m" aria-hidden="true"></i>
+            <span class="list-row-title">Export notes</span>
+            <span class="list-row-trail">
+              <span class="type-caption">CSV</span>
+              <i class="ph ph-caret-right icon--m" aria-hidden="true"></i>
+            </span>
+          </a>
+        </div>
+        <div class="sample-meta">
+          <span class="sample-meta-label">List row</span>
+          <span class="sample-meta-detail">Icon · Title · Trailing group · Button or link</span>
+        </div>
+      </div>
+
     </section>
 
     <!-- ── Timeline ── -->
@@ -9508,12 +9644,66 @@ console.log(label);</code></pre>
           </div>
         </div>
       </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Popups above the dialog</h3>
+        <div class="pattern-demo-list">
+          <div class="pattern-demo">
+            <div class="box pattern-stage pattern-stage--dialog">
+              <div class="dialog-demo-chrome">
+                <p class="type-paragraph" style="margin: 0;">Open the dialog, then a date, a menu, and a tip from inside it.</p>
+                <button type="button" class="btn btn--xs btn--default" data-dialog-open="dialogPopupStack">Open dialog</button>
+              </div>
+              <div class="dialog-host dialog-host--demo" id="dialogPopupStack">
+                <div class="dialog-backdrop" aria-hidden="true"></div>
+                <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogPopupStackTitle">
+                  <div class="dialog-heading">
+                    <h2 class="dialog-title" id="dialogPopupStackTitle">Popups above the dialog</h2>
+                    <button type="button" class="btn btn--subtle btn--icon btn--xs" data-dialog-close aria-label="Close">
+                      <i class="ph ph-x" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                  <div class="dialog-body">
+                    <div class="datetime" id="dialogStackDate" data-value="2026-06-10">
+                      <button type="button" class="datetime-input input" aria-haspopup="dialog" aria-expanded="false" aria-label="Choose date">
+                        <span class="datetime-value"></span>
+                        <span class="datetime-placeholder">Select date</span>
+                        <i class="ph ph-calendar datetime-icon" aria-hidden="true"></i>
+                      </button>
+                      <div class="datetime-popup" role="dialog" aria-label="Choose date" hidden></div>
+                    </div>
+                    <div class="dropdown">
+                      <button type="button" class="btn btn--xs btn--default dropdown-trigger" aria-expanded="false" aria-haspopup="menu">
+                        <span class="dropdown-label">Status</span>
+                        <i class="ph ph-caret-down dropdown-caret dropdown-caret--down" aria-hidden="true"></i>
+                        <i class="ph ph-caret-up dropdown-caret dropdown-caret--up" aria-hidden="true"></i>
+                      </button>
+                      <div class="menu" role="menu" hidden>
+                        <button type="button" class="menu-item" role="menuitem" data-value="open">Open</button>
+                        <button type="button" class="menu-item" role="menuitem" data-value="paused">Paused</button>
+                      </div>
+                    </div>
+                    <div class="tooltip tooltip--top">
+                      <button type="button" class="tooltip-trigger btn btn--ghost btn--xs">Hover for a tip</button>
+                      <div class="tooltip-content" role="tooltip">This tip paints above the dialog.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Stacked popups</span>
+              <span class="sample-meta-detail">Datetime · Dropdown · Tooltip · Above the modal</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ── Sheet ── -->
     <section class="section section--component" id="sheet">
       <h2 class="section-label">Sheet</h2>
-      <p class="type-paragraph">A panel anchored to the bottom, over a blurry overlay. On a wide page it stays phone width and centered. The title is centered. Actions run as one full-width group. Content height hugs what is inside and leaves a strip of the surface behind visible. Half height covers half the page, or half the region it sits in. In a region it fills that region and shares its side edges. The top corners are rounded, and the container covers the other edges. The overlay there is flat so the edge stays sharp. The body scrolls. The heading and actions stay put. Closed, it takes no space in the layout. Fixed height keeps one footprint while the content changes, as when payment details turn into a confirmation: the heading and actions hold their places, long details scroll, and a single status centers in the body. Escape and the overlay both dismiss it, or keep just one of those, or leave closing to the app. Place it in a region to cover only that region. On the page it covers the whole screen, including the sidebar. It slides up from the bottom and back down in the same time as the mockup keyboard (<span class="code code--xs">--motion-slide</span>, 280 ms), or at once with reduced motion. Opening moves focus into the panel and makes everything behind it inert. Closing returns focus and the content at once, and the panel stays in place until it has slid out, so an app can unmount it then.</p>
+      <p class="type-paragraph">A panel anchored to the bottom, over a blurry overlay. On a wide page it stays phone width and centered. The title is centered. A start-aligned heading can hold a leading icon and a dismiss button. A sectioned body uses a larger gap than the default field gap. A responsive host is a bottom sheet on a narrow viewport and a centered dialog from 44rem. A modal drawer slides from the end edge at every width. A full-page sheet fills the screen. Actions run as one full-width group. Content height hugs what is inside and leaves a strip of the surface behind visible. Half height covers half the page, or half the region it sits in. In a region it fills that region and shares its side edges. The top corners are rounded, and the container covers the other edges. The overlay there is flat so the edge stays sharp. The body scrolls. The heading and actions stay put. Closed, it takes no space in the layout. Fixed height keeps one footprint while the content changes, as when payment details turn into a confirmation: the heading and actions hold their places, long details scroll, and a single status centers in the body. Escape and the overlay both dismiss it, or keep just one of those, or leave closing to the app. Place it in a region to cover only that region. On the page it covers the whole screen, including the sidebar. It slides up from the bottom and back down in the same time as the mockup keyboard (<span class="code code--xs">--motion-slide</span>, 280 ms), or at once with reduced motion. Opening moves focus into the panel and makes everything behind it inert. Closing returns focus and the content at once, and the panel stays in place until it has slid out, so an app can unmount it then.</p>
 
       <div class="border-group">
         <h3 class="subsection-label">Types</h3>
@@ -9788,6 +9978,179 @@ console.log(label);</code></pre>
           <div class="sheet-heading"><h2 class="sheet-title" id="sheetPageBackdropTitle">Overlay closes this</h2></div>
           <div class="sheet-body"><p class="dialog-description">Escape leaves it open.</p></div>
           <div class="sheet-actions"><button type="button" class="btn btn--xs btn--default" data-sheet-close>Close</button></div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Overlay variants</h3>
+        <div class="pattern-demo-list">
+          <div class="pattern-demo">
+            <div class="box pattern-stage pattern-stage--sheet overlay-root">
+              <div class="sheet-demo-chrome" aria-hidden="true">
+                <p class="type-paragraph" style="margin: 0;">Start heading, leading icon, dismiss on the end.</p>
+              </div>
+              <div class="sheet-host is-sheet-open" data-sheet-static data-overlay-dismiss="none">
+                <div class="sheet-backdrop" aria-hidden="true"></div>
+                <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetStartTitle">
+                  <div class="sheet-heading sheet-heading--start">
+                    <i class="ph ph-pencil-simple sheet-heading-icon icon--m" aria-hidden="true"></i>
+                    <h2 class="sheet-title" id="sheetStartTitle">Rename this long project title</h2>
+                    <button type="button" class="btn btn--subtle btn--icon btn--xs" aria-label="Close">
+                      <i class="ph ph-x" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                  <div class="sheet-body">
+                    <label class="field">
+                      <span class="field-label">Name</span>
+                      <input class="input" type="text" value="North studio" aria-label="Name">
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Start heading</span>
+              <span class="sample-meta-detail"><span class="code code--xs">sheet-heading--start</span> · Icon · Title clear of dismiss</span>
+            </div>
+          </div>
+          <div class="pattern-demo">
+            <div class="box pattern-stage pattern-stage--sheet overlay-root">
+              <div class="sheet-demo-chrome" aria-hidden="true">
+                <p class="type-paragraph" style="margin: 0;">A description, then groups, with the section gap.</p>
+              </div>
+              <div class="sheet-host is-sheet-open" data-sheet-static data-overlay-dismiss="none">
+                <div class="sheet-backdrop" aria-hidden="true"></div>
+                <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetSectionsTitle">
+                  <div class="sheet-heading">
+                    <h2 class="sheet-title" id="sheetSectionsTitle">Filter results</h2>
+                  </div>
+                  <div class="sheet-body sheet-body--sections">
+                    <p class="dialog-description">Choose what this list should include.</p>
+                    <div class="sheet-section">
+                      <span class="field-label">Status</span>
+                      <label class="control-row"><input class="checkbox" type="checkbox" checked> Open</label>
+                      <label class="control-row"><input class="checkbox" type="checkbox"> Done</label>
+                    </div>
+                    <div class="sheet-section">
+                      <span class="field-label">Owner</span>
+                      <label class="control-row"><input class="radio" type="radio" name="sheet-section-owner" checked> Anyone</label>
+                      <label class="control-row"><input class="radio" type="radio" name="sheet-section-owner"> Me</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Sectioned body</span>
+              <span class="sample-meta-detail"><span class="code code--xs">sheet-body--sections</span> · Description · Groups</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Page overlays</h3>
+        <div class="box sample-box">
+          <p class="type-paragraph" style="margin: 0 0 var(--spacing-xs);">These cover the page. Resize the window while the responsive overlay is open: below 44rem it is a sheet, at and above 44rem it is a centered dialog, and the same panel stays mounted.</p>
+          <div class="cluster">
+            <button type="button" class="btn btn--xs btn--default" data-sheet-open="sheetResponsive">Responsive overlay</button>
+            <button type="button" class="btn btn--xs btn--default" data-sheet-open="sheetDrawer">Side drawer</button>
+            <button type="button" class="btn btn--xs btn--default" data-sheet-open="sheetFull">Full-page sheet</button>
+            <button type="button" class="btn btn--xs btn--default" data-sheet-open="sheetPopupStack">Sheet with popups</button>
+            <button type="button" class="btn btn--xs btn--default" id="sheetMountOpen">Mount already open</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-host sheet-host--responsive" id="sheetResponsive">
+        <div class="sheet-backdrop" aria-hidden="true"></div>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetResponsiveTitle">
+          <div class="sheet-heading sheet-heading--start">
+            <h2 class="sheet-title" id="sheetResponsiveTitle">Edit item</h2>
+            <button type="button" class="btn btn--subtle btn--icon btn--xs" data-sheet-close aria-label="Close">
+              <i class="ph ph-x" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="sheet-body">
+            <label class="field">
+              <span class="field-label">Name</span>
+              <input class="input" id="sheetResponsiveName" type="text" value="North studio" aria-label="Name">
+            </label>
+          </div>
+          <div class="sheet-actions">
+            <button type="button" class="btn btn--xs btn--default" data-sheet-close>Cancel</button>
+            <button type="button" class="btn btn--xs btn--default" data-sheet-close>Save</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-host sheet-host--drawer" id="sheetDrawer">
+        <div class="sheet-backdrop" aria-hidden="true"></div>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetDrawerTitle">
+          <div class="sheet-heading sheet-heading--start">
+            <h2 class="sheet-title" id="sheetDrawerTitle">Details</h2>
+            <button type="button" class="btn btn--subtle btn--icon btn--xs" data-sheet-close aria-label="Close">
+              <i class="ph ph-x" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="sheet-body">
+            <p class="dialog-description">This drawer slides from the end edge on a phone-width page and on a wide page.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-host sheet-host--full" id="sheetFull">
+        <div class="sheet-backdrop" aria-hidden="true"></div>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetFullTitle">
+          <div class="sheet-heading sheet-heading--start">
+            <h2 class="sheet-title" id="sheetFullTitle">Full page</h2>
+            <button type="button" class="btn btn--subtle btn--icon btn--xs" data-sheet-close aria-label="Close">
+              <i class="ph ph-x" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="sheet-body">
+            <p class="dialog-description">The sheet fills the screen, including the area a sidebar would occupy.</p>
+          </div>
+          <div class="sheet-actions">
+            <button type="button" class="btn btn--xs btn--default" data-sheet-close>Done</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-host" id="sheetPopupStack">
+        <div class="sheet-backdrop" aria-hidden="true"></div>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetPopupStackTitle">
+          <div class="sheet-heading">
+            <h2 class="sheet-title" id="sheetPopupStackTitle">Popups above the sheet</h2>
+          </div>
+          <div class="sheet-body sheet-body--sections">
+            <div class="datetime" id="sheetStackDate" data-value="2026-06-10">
+              <button type="button" class="datetime-input input" aria-haspopup="dialog" aria-expanded="false" aria-label="Choose date">
+                <span class="datetime-value"></span>
+                <span class="datetime-placeholder">Select date</span>
+                <i class="ph ph-calendar datetime-icon" aria-hidden="true"></i>
+              </button>
+              <div class="datetime-popup" role="dialog" aria-label="Choose date" hidden></div>
+            </div>
+            <div class="dropdown">
+              <button type="button" class="btn btn--xs btn--default dropdown-trigger" aria-expanded="false" aria-haspopup="menu">
+                <span class="dropdown-label">Status</span>
+                <i class="ph ph-caret-down dropdown-caret dropdown-caret--down" aria-hidden="true"></i>
+                <i class="ph ph-caret-up dropdown-caret dropdown-caret--up" aria-hidden="true"></i>
+              </button>
+              <div class="menu" role="menu" hidden>
+                <button type="button" class="menu-item" role="menuitem" data-value="open">Open</button>
+                <button type="button" class="menu-item" role="menuitem" data-value="paused">Paused</button>
+              </div>
+            </div>
+            <div class="tooltip tooltip--top">
+              <button type="button" class="tooltip-trigger btn btn--ghost btn--xs">Hover for a tip</button>
+              <div class="tooltip-content" role="tooltip">This tip paints above the sheet.</div>
+            </div>
+          </div>
+          <div class="sheet-actions">
+            <button type="button" class="btn btn--xs btn--default" data-sheet-close>Close</button>
+          </div>
         </div>
       </div>
     </section>
@@ -11823,6 +12186,36 @@ console.log(label);</code></pre>
         <div class="sample-meta">
           <span class="sample-meta-label sample-meta-label--wide">Nav bar · Left Panel · Sheet</span>
           <span class="sample-meta-detail">Primary items line up with the sheet · Drawers stay under the bar</span>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Tab bar</h3>
+        <div class="box pattern-app-frame" style="height: 22rem;">
+          <div class="app-frame app-frame--shell" id="patternFrameTabDemo">
+            <header class="sheet-bar">
+              <h2 class="sheet-title">Inbox</h2>
+            </header>
+            <div class="app-frame-body">
+              <p class="type-paragraph" style="margin: var(--spacing-s);">The primary action sits in the bottom bar with the tabs, above the home indicator.</p>
+              <label class="field" style="margin: 0 var(--spacing-s);">
+                <span class="field-label">Search</span>
+                <input class="input" type="search" placeholder="Find" aria-label="Find">
+              </label>
+            </div>
+            <div class="app-tab-bar">
+              <div class="tabs tabs--full" role="tablist" aria-label="Destinations">
+                <button type="button" class="tab is-active" role="tab" aria-selected="true">Home</button>
+                <button type="button" class="tab" role="tab" aria-selected="false">Inbox</button>
+                <button type="button" class="tab" role="tab" aria-selected="false">You</button>
+              </div>
+              <button type="button" class="btn btn--xs btn--accent app-tab-bar-action">New</button>
+            </div>
+          </div>
+        </div>
+        <div class="sample-meta">
+          <span class="sample-meta-label sample-meta-label--wide">Tab bar</span>
+          <span class="sample-meta-detail"><span class="code code--xs">app-tab-bar</span> · Tabs · One primary action · Safe-area padding</span>
         </div>
       </div>
     </section>

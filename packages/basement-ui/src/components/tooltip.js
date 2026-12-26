@@ -88,12 +88,23 @@
 
   window.BasementTooltip = { init: init, wire: wireTooltip };
 
+  function observeLateMounts() {
+    if (window.__basementTooltipObserve || typeof MutationObserver !== 'function') return;
+    window.__basementTooltipObserve = true;
+    var observer = new MutationObserver(function () {
+      init(document);
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       init(document);
+      observeLateMounts();
     });
   } else {
     init(document);
+    observeLateMounts();
   }
 
   document.addEventListener('keydown', function (event) {

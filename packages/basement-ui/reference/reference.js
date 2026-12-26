@@ -565,6 +565,61 @@ function initSheetStepDemo() {
 
 initSheetStepDemo();
 
+function initOverlayShellDemos() {
+  const field = document.getElementById('datetimeValueDemo');
+  const readout = document.getElementById('datetimeValueReadout');
+  const emptyField = document.getElementById('datetimeValueEmpty');
+  const emptyReadout = document.getElementById('datetimeEmptyReadout');
+  const sync = () => {
+    if (field && readout && window.BasementDatetime) {
+      readout.textContent = window.BasementDatetime.getValue(field) || '(empty)';
+    }
+    if (emptyField && emptyReadout && window.BasementDatetime) {
+      emptyReadout.textContent = window.BasementDatetime.getValue(emptyField) || '(empty)';
+    }
+  };
+  field?.addEventListener('change', sync);
+  emptyField?.addEventListener('change', sync);
+  document.getElementById('datetimeValueSet')?.addEventListener('click', () => {
+    window.BasementDatetime?.setValue(field, '2026-01-15');
+    sync();
+  });
+  document.getElementById('datetimeValueClear')?.addEventListener('click', () => {
+    window.BasementDatetime?.setValue(field, '');
+    sync();
+  });
+  document.getElementById('datetimeValueRerender')?.addEventListener('click', () => {
+    const label = field?.querySelector('.datetime-value');
+    if (label) label.textContent = '';
+    sync();
+    requestAnimationFrame(sync);
+  });
+  sync();
+
+  document.getElementById('sheetMountOpen')?.addEventListener('click', () => {
+    document.getElementById('sheetMountedOpen')?.remove();
+    const host = document.createElement('div');
+    host.className = 'sheet-host is-sheet-open';
+    host.id = 'sheetMountedOpen';
+    host.innerHTML = `
+      <div class="sheet-backdrop" aria-hidden="true"></div>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetMountedOpenTitle">
+        <div class="sheet-heading">
+          <h2 class="sheet-title" id="sheetMountedOpenTitle">Mounted open</h2>
+        </div>
+        <div class="sheet-body">
+          <p class="dialog-description">This host was inserted already marked open and still slides from below the edge.</p>
+        </div>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn--xs btn--default" data-sheet-close>Close</button>
+        </div>
+      </div>`;
+    document.body.appendChild(host);
+  });
+}
+
+initOverlayShellDemos();
+
 // ── Pattern demos: edge fades ──
 function initPatternEdgeFades() {
   if (!window.BasementEdgeFade) return;

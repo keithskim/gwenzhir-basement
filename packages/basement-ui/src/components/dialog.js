@@ -26,6 +26,9 @@
  * Dismissal: data-overlay-dismiss="both" (default), "escape", "backdrop", or "none".
  * data-dialog-static is an alias of none and also keeps the demo from closing.
  * Inside .overlay-root the host covers that box instead of the page.
+ * A host inserted after this script loads is wired without a retry loop.
+ * close() releases the inert state this dialog set, and leaves inert that
+ * another open overlay still owns. Closing also hides popups the dialog opened.
  */
 (function () {
   function hostFor(el) {
@@ -135,10 +138,17 @@
     }
   }
 
+  function closeFloats(host) {
+    if (window.BasementFloat && typeof window.BasementFloat.closeWithin === 'function') {
+      window.BasementFloat.closeWithin(host);
+    }
+  }
+
   function close(hostOrDialog) {
     var host = hostFor(hostOrDialog) || hostOrDialog;
     if (!host || !host.classList.contains('dialog-host')) return;
     if (isStatic(host)) return;
+    closeFloats(host);
     host.classList.remove('is-dialog-open');
     syncAria(host);
     syncDialogInert(host, false);
@@ -237,6 +247,15 @@
     wire(root || document);
   }
 
+  function observeLateMounts() {
+    if (window.__basementDialogObserve || typeof MutationObserver !== 'function') return;
+    window.__basementDialogObserve = true;
+    var observer = new MutationObserver(function () {
+      wire(document);
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  }
+
   if (!window.__basementDialogEsc) {
     window.__basementDialogEsc = true;
     document.addEventListener('keydown', function (event) {
@@ -259,8 +278,10 @@
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       init(document);
+      observeLateMounts();
     });
   } else {
     init(document);
+    observeLateMounts();
   }
 })();

@@ -12,7 +12,7 @@
 .menu.is-float-open {
   position: fixed;
   inset: auto;
-  z-index: 1000;
+  z-index: var(--z-float, 1200);
   margin: 0;
   transform: none;
   opacity: 1;

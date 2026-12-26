@@ -31,6 +31,40 @@ function parseYearMonthValue(value) {
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
+function formatDateValue(date) {
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, '0'),
+    String(date.getDate()).padStart(2, '0'),
+  ].join('-');
+}
+
+function formatYearMonthValue(date) {
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, '0'),
+  ].join('-');
+}
+
+function fieldFrom(el) {
+  if (!el) return null;
+  if (el.classList && (el.classList.contains('datetime-field') || el.classList.contains('datetime'))) {
+    if (el.classList.contains('datetime--duration')) {
+      return el.querySelector('.datetime-field');
+    }
+    return el;
+  }
+  return el.closest ? (el.closest('.datetime-field') || el.closest('.datetime')) : null;
+}
+
+function readStoredValue(field) {
+  if (!field) return '';
+  if (typeof field.value === 'string' && field.dataset.basementDatetimeValue === '1') {
+    return field.value;
+  }
+  return field.getAttribute('data-value') || '';
+}
+
 function sameDay(a, b) {
   return (
     a.getFullYear() === b.getFullYear()
@@ -217,20 +251,62 @@ function floatStateHas(panel) {
   return Boolean(panel && panel.classList.contains('is-float-open'));
 }
 
+function storedValueFor(state, date) {
+  if (!date) return '';
+  return state.variant === 'year-month' ? formatYearMonthValue(date) : formatDateValue(date);
+}
+
+function writeStoredValue(field, value) {
+  field.dataset.basementDatetimeSilent = '1';
+  if (value) field.setAttribute('data-value', value);
+  else field.setAttribute('data-value', '');
+  try {
+    field.value = value;
+  } catch (e) {
+    /* Host may already define value. */
+  }
+  field.dataset.basementDatetimeValue = '1';
+  delete field.dataset.basementDatetimeSilent;
+}
+
 function setFieldValue(field, state, date) {
   state.selectedDate = date;
+  const stored = storedValueFor(state, date);
+  writeStoredValue(field, stored);
+  paintFieldValue(field, state);
+}
+
+function paintFieldValue(field, state) {
   const input = field.querySelector('.datetime-input');
   const valueEl = field.querySelector('.datetime-value');
   if (!input || !valueEl) return;
+  const date = state.selectedDate;
 
   if (date) {
-    valueEl.textContent = state.variant === 'year-month'
+    const label = state.variant === 'year-month'
       ? formatYearMonth(date)
       : formatDate(date);
+    if (valueEl.textContent !== label) valueEl.textContent = label;
     input.classList.add('has-value');
   } else {
-    valueEl.textContent = '';
+    if (valueEl.textContent !== '') valueEl.textContent = '';
     input.classList.remove('has-value');
+  }
+}
+
+function applyStoredValue(field, state, raw) {
+  const value = raw == null ? '' : String(raw).trim();
+  const date = state.variant === 'year-month'
+    ? parseYearMonthValue(value)
+    : parseDateValue(value);
+  state.selectedDate = date;
+  if (date) state.viewDate = new Date(date);
+  writeStoredValue(field, storedValueFor(state, date));
+  paintFieldValue(field, state);
+  const popup = getDatetimePopup(field);
+  if (popup && field.classList.contains('is-open')) {
+    if (state.variant === 'year-month') renderYearMonthPopup(field, state);
+    else renderDayPopup(field, state);
   }
 }
 
@@ -291,13 +367,85 @@ function closeField(field) {
   if (popup) popup.hidden = true;
 }
 
+function bindValueProperty(field, state) {
+  if (field._datetimeValueBound) return;
+  field._datetimeValueBound = true;
+  try {
+    Object.defineProperty(field, 'value', {
+      configurable: true,
+      enumerable: true,
+      get() {
+        return field.getAttribute('data-value') || '';
+      },
+      set(next) {
+        applyStoredValue(field, field._datetimeState || state, next);
+      },
+    });
+  } catch (e) {
+    /* Leave a native value alone. */
+  }
+}
+
+function restoreFieldChrome(field) {
+  const state = field._datetimeState;
+  if (!state) return;
+  const popup = field.querySelector('.datetime-popup');
+  if (popup) field._datetimePopup = popup;
+  paintFieldValue(field, state);
+}
+
+function observeField(field) {
+  if (field._datetimeObserver || typeof MutationObserver !== 'function') return;
+  field._datetimeObserver = new MutationObserver(() => {
+    if (field.dataset.basementDatetimeSilent === '1') return;
+    const state = field._datetimeState;
+    if (!state) return;
+    const attr = field.getAttribute('data-value') || '';
+    const current = storedValueFor(state, state.selectedDate);
+    if (attr !== current) {
+      applyStoredValue(field, state, attr);
+      return;
+    }
+    restoreFieldChrome(field);
+  });
+  field._datetimeObserver.observe(field, {
+    attributes: true,
+    attributeFilter: ['data-value'],
+    childList: true,
+    subtree: true,
+    characterData: true,
+  });
+}
+
 function initDatetimeField(field, variant) {
   const input = field.querySelector('.datetime-input');
-  const popup = field.querySelector('.datetime-popup');
-  if (!input || !popup) return;
+  const popup = field.querySelector('.datetime-popup') || field._datetimePopup;
+  if (!input || !popup) {
+    if (field._datetimeState) restoreFieldChrome(field);
+    return;
+  }
+
+  if (field._datetimeState) {
+    if (field._datetimePopup !== popup) {
+      const kept = field.getAttribute('data-value') || storedValueFor(field._datetimeState, field._datetimeState.selectedDate);
+      field._datetimeState = null;
+      field._datetimePopup = null;
+      field._datetimeValueBound = false;
+      if (field._datetimeObserver) {
+        field._datetimeObserver.disconnect();
+        field._datetimeObserver = null;
+      }
+      field.setAttribute('data-value', kept);
+      initDatetimeField(field, variant);
+      return;
+    }
+    restoreFieldChrome(field);
+    return;
+  }
+
   field._datetimePopup = popup;
 
-  const initialValue = field.dataset.value || '';
+  const initialValue = field.getAttribute('data-value') || '';
   const selectedDate = variant === 'year-month'
     ? parseYearMonthValue(initialValue)
     : parseDateValue(initialValue);
@@ -307,47 +455,55 @@ function initDatetimeField(field, variant) {
     selectedDate,
     viewDate: selectedDate ? new Date(selectedDate) : new Date(),
   };
+  field._datetimeState = state;
+  bindValueProperty(field, state);
 
   if (selectedDate) {
     setFieldValue(field, state, selectedDate);
+  } else {
+    writeStoredValue(field, '');
+    paintFieldValue(field, state);
   }
 
   field._closeDatetime = () => closeField(field);
+  observeField(field);
 
   input.addEventListener('click', event => {
     event.stopPropagation();
+    const live = field._datetimeState || state;
     const isOpen = field.classList.contains('is-open');
     if (isOpen) {
       closeField(field);
       return;
     }
-    if (state.selectedDate) {
-      state.viewDate = new Date(state.selectedDate);
+    if (live.selectedDate) {
+      live.viewDate = new Date(live.selectedDate);
     }
-    openField(field, state);
+    openField(field, live);
   });
 
   popup.addEventListener('click', event => {
     event.stopPropagation();
+    const live = field._datetimeState || state;
 
     const navButton = event.target.closest('.datetime-nav');
     if (navButton) {
       event.stopPropagation();
       const direction = navButton.dataset.nav === 'prev' ? -1 : 1;
-      if (state.variant === 'year-month') {
-        state.viewDate = new Date(
-          state.viewDate.getFullYear() + direction,
-          state.viewDate.getMonth(),
+      if (live.variant === 'year-month') {
+        live.viewDate = new Date(
+          live.viewDate.getFullYear() + direction,
+          live.viewDate.getMonth(),
           1,
         );
-        renderYearMonthPopup(field, state);
+        renderYearMonthPopup(field, live);
       } else {
-        state.viewDate = new Date(
-          state.viewDate.getFullYear(),
-          state.viewDate.getMonth() + direction,
+        live.viewDate = new Date(
+          live.viewDate.getFullYear(),
+          live.viewDate.getMonth() + direction,
           1,
         );
-        renderDayPopup(field, state);
+        renderDayPopup(field, live);
       }
       return;
     }
@@ -357,7 +513,7 @@ function initDatetimeField(field, variant) {
       event.stopPropagation();
       const date = parseDateValue(dayButton.dataset.date);
       if (!date) return;
-      setFieldValue(field, state, date);
+      setFieldValue(field, live, date);
       closeField(field);
       field.dispatchEvent(new Event('change', { bubbles: true }));
       return;
@@ -367,8 +523,8 @@ function initDatetimeField(field, variant) {
     if (monthButton) {
       event.stopPropagation();
       const monthIndex = Number(monthButton.dataset.month);
-      const date = new Date(state.viewDate.getFullYear(), monthIndex, 1);
-      setFieldValue(field, state, date);
+      const date = new Date(live.viewDate.getFullYear(), monthIndex, 1);
+      setFieldValue(field, live, date);
       closeField(field);
       field.dispatchEvent(new Event('change', { bubbles: true }));
     }
@@ -376,6 +532,11 @@ function initDatetimeField(field, variant) {
 }
 
 function initDatetime(root) {
+  if (!root) return;
+  if (root.classList.contains('datetime-field') && !root.classList.contains('datetime')) {
+    initDatetimeField(root, 'date');
+    return;
+  }
   if (root.classList.contains('datetime--duration')) {
     root.querySelectorAll('.datetime-field').forEach(field => {
       initDatetimeField(field, 'date');
@@ -389,7 +550,25 @@ function initDatetime(root) {
   initDatetimeField(root, variant);
 }
 
-document.querySelectorAll('.datetime').forEach(initDatetime);
+function initAll(scope) {
+  const root = scope && scope.querySelectorAll ? scope : document;
+  root.querySelectorAll('.datetime').forEach(initDatetime);
+}
+
+function getValue(fieldOrRoot) {
+  const field = fieldFrom(fieldOrRoot);
+  if (!field) return '';
+  return field.getAttribute('data-value') || '';
+}
+
+function setValue(fieldOrRoot, value) {
+  const field = fieldFrom(fieldOrRoot);
+  if (!field) return;
+  if (!field._datetimeState) initDatetime(field.closest('.datetime') || field);
+  const state = field._datetimeState;
+  if (!state) return;
+  applyStoredValue(field, state, value);
+}
 
 document.addEventListener('click', () => {
   closeAllDatetimes();
@@ -403,5 +582,27 @@ document.addEventListener('keydown', event => {
 
 window.BasementDatetime = {
   init: initDatetime,
+  initAll: initAll,
   closeAll: closeAllDatetimes,
+  getValue: getValue,
+  setValue: setValue,
 };
+
+function observeLateMounts() {
+  if (window.__basementDatetimeObserve || typeof MutationObserver !== 'function') return;
+  window.__basementDatetimeObserve = true;
+  const observer = new MutationObserver(() => {
+    initAll(document);
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    initAll(document);
+    observeLateMounts();
+  });
+} else {
+  initAll(document);
+  observeLateMounts();
+}

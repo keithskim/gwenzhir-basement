@@ -15,6 +15,8 @@
  * Side flyout: `dropdown--side` or `data-dropdown-placement="end|start"` (sidebar items default to end).
  * Opt out of auto-init with `data-dropdown="off"`. Tabs overflow owns its own control.
  * Uses BasementFloat when present (boundary via data-float-boundary).
+ * Choosing an item writes data-value on the root. getValue() reads it after a re-render.
+ * A root inserted after this script loads is wired without a retry loop.
  */
 (function () {
   var ITEM_SEL = '.menu-item, [role="menuitem"]';
@@ -293,8 +295,74 @@
     }
   }
 
+  function choiceValue(item) {
+    if (!item) return '';
+    var raw = item.getAttribute('data-value');
+    if (raw != null && raw !== '') return raw;
+    var label = item.querySelector('.menu-item-label');
+    return ((label && label.textContent) || item.textContent || '').trim();
+  }
+
+  function rememberChoice(root, item) {
+    if (!root || !item) return;
+    var value = choiceValue(item);
+    root.dataset.basementDropdownSilent = '1';
+    root.setAttribute('data-value', value);
+    root._dropdownChoice = value;
+    root._dropdownChoiceLabel = ((item.querySelector('.menu-item-label') || item).textContent || '').trim();
+    delete root.dataset.basementDropdownSilent;
+    root.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  function restoreChoice(root) {
+    if (!root) return;
+    var kept = root._dropdownChoice;
+    if (kept == null) kept = root.getAttribute('data-value');
+    if (kept == null || kept === '') return;
+    if (root.getAttribute('data-value') !== kept) {
+      root.dataset.basementDropdownSilent = '1';
+      root.setAttribute('data-value', kept);
+      delete root.dataset.basementDropdownSilent;
+    }
+    var trigger = getTrigger(root);
+    var label = trigger && trigger.querySelector('.dropdown-label');
+    if (label && root._dropdownChoiceLabel && label.textContent !== root._dropdownChoiceLabel) {
+      label.textContent = root._dropdownChoiceLabel;
+    }
+  }
+
+  function getValue(root) {
+    if (!root) return '';
+    if (root._dropdownChoice != null && root._dropdownChoice !== '') return root._dropdownChoice;
+    return root.getAttribute('data-value') || '';
+  }
+
+  function observeRoot(root) {
+    if (!root || root._dropdownObserver || typeof MutationObserver !== 'function') return;
+    root._dropdownObserver = new MutationObserver(function () {
+      if (root.dataset.basementDropdownSilent === '1') return;
+      restoreChoice(root);
+      var panel = root.querySelector(':scope > .menu') || root.querySelector('.menu');
+      if (panel && panel !== root._dropdownPanel && !panel.classList.contains('is-float-open')) {
+        root.dataset.basementDropdown = '';
+        delete root.dataset.basementDropdown;
+        wire(root);
+      }
+    });
+    root._dropdownObserver.observe(root, {
+      attributes: true,
+      attributeFilter: ['data-value'],
+      childList: true,
+      subtree: true,
+    });
+  }
+
   function wire(root) {
-    if (!root || root.dataset.basementDropdown) return;
+    if (!root) return;
+    if (root.dataset.basementDropdown) {
+      restoreChoice(root);
+      return;
+    }
     if (root.getAttribute('data-dropdown') === 'off') return;
     if (isTabsControl(root)) return;
     var trigger = getTrigger(root);
@@ -303,6 +371,11 @@
 
     root.dataset.basementDropdown = '1';
     root._dropdownPanel = panel;
+    if (root._dropdownChoice == null && root.hasAttribute('data-value')) {
+      root._dropdownChoice = root.getAttribute('data-value') || '';
+    }
+    observeRoot(root);
+    restoreChoice(root);
     ensureIds(root, trigger, panel);
     if (!trigger.hasAttribute('aria-expanded')) {
       trigger.setAttribute('aria-expanded', 'false');
@@ -331,6 +404,7 @@
       var item = event.target.closest(ITEM_SEL);
       if (!item || !panel.contains(item)) return;
       if (item.closest('[data-dropdown-keep-open]')) return;
+      rememberChoice(root, item);
       var isLink = item.tagName === 'A' && item.getAttribute('href');
       close(root, { restoreFocus: !isLink });
     });
@@ -382,13 +456,25 @@
     close: close,
     closeAll: closeAll,
     isOpen: isOpen,
+    getValue: getValue,
   };
+
+  function observeLateMounts() {
+    if (window.__basementDropdownObserve || typeof MutationObserver !== 'function') return;
+    window.__basementDropdownObserve = true;
+    var observer = new MutationObserver(function () {
+      init(document);
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       init(document);
+      observeLateMounts();
     });
   } else {
     init(document);
+    observeLateMounts();
   }
 })();

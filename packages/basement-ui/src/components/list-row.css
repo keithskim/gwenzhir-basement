@@ -1,0 +1,56 @@
+/* List row — leading icon and title on the start, a trailing group on the end. */
+
+.list-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--spacing-xs);
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: var(--spacing-xs) 0;
+  border: 0;
+  background: transparent;
+  color: var(--theme-fg);
+  font-family: var(--font-base-family);
+  font-weight: var(--font-base-weight);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+  text-align: start;
+  text-decoration: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+button.list-row,
+a.list-row {
+  cursor: pointer;
+}
+
+.list-row-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--theme-fg);
+}
+
+.list-row-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.list-row-trail {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--list-row-gap, 0.25rem);
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  min-width: 0;
+}
+
+.list-row:is(:hover, [data-presentation-state="hover"]) {
+  color: var(--theme-fg);
+}
