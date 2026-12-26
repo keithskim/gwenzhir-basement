@@ -1729,12 +1729,6 @@ html.is-dark .swatch-face--gray-extra-dark-a { border-color: var(--theme-border)
   place-items: center;
 }
 
-#avatar > .type-paragraph {
-  font-size: var(--font-size-xs);
-  line-height: var(--line-height-xs);
-  color: var(--theme-fg-secondary);
-}
-
 /* Avatar samples sit on an even column grid. The box fills its column so a row lines up. */
 #avatar .type-sample-list {
   grid-template-columns: minmax(0, 1fr);
