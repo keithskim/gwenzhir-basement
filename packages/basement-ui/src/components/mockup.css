@@ -179,7 +179,7 @@
   line-height: 1;
 }
 
-/* Keyboard — blank white keys with gray borders. Add .is-closed to slide it out. */
+/* Keyboard — blank keys on a deck that follows the theme. Add .is-closed to slide it out. */
 
 .mockup-keyboard {
   --mockup-keyboard-h: calc(1.5rem + (2.125rem * 4) + (0.375rem * 3) + 1px);
@@ -216,8 +216,9 @@
   gap: 0.375rem;
   box-sizing: border-box;
   padding: 0.5rem 0.25rem 1rem;
-  border-block-start: var(--hairline) solid var(--color-light-gray);
-  background: var(--color-white);
+  border-block-start: var(--hairline) solid var(--theme-border);
+  background: var(--theme-surface);
+  color: var(--theme-fg);
 }
 
 .mockup-keyboard-row {
@@ -234,9 +235,10 @@
   flex: 1 1 0;
   box-sizing: border-box;
   height: 2.125rem;
-  border: var(--hairline) solid var(--color-light-gray);
+  border: var(--hairline) solid var(--theme-border);
   border-radius: 0.3125rem;
-  background: var(--color-white);
+  background: var(--theme-surface);
+  color: var(--theme-fg);
 }
 
 .mockup-keyboard-key--wide {
