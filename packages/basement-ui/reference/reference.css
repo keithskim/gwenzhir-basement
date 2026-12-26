@@ -1722,6 +1722,16 @@ html.is-dark .swatch-face--gray-extra-dark-a { border-color: var(--theme-border)
   place-items: center;
 }
 
+#avatar .sample-box {
+  overflow: visible;
+}
+
+#avatar > .type-paragraph {
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+  color: var(--theme-fg-secondary);
+}
+
 :is(#tag, #status-chip, #mention, #avatar, #spinner, #app-icon, #rating) .sample-box > * {
   /* Span the full subgrid so justify-self centers in the box, not column 1 */
   grid-column: 1 / -1;

@@ -68,7 +68,7 @@
         <a href="/status-chip" class="sidebar-item" data-section="status-chip">Status Chip</a>
         <a href="/pairs" class="sidebar-item" data-section="pairs">Pairs</a>
         <a href="/mention" class="sidebar-item" data-section="mention">Mention<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/avatar" class="sidebar-item" data-section="avatar">Avatar</a>
+        <a href="/avatar" class="sidebar-item" data-section="avatar">Avatar<span class="tag tag--counter" aria-label="New">N</span></a>
         <a href="/profile" class="sidebar-item" data-section="profile">Profile<span class="tag tag--counter" aria-label="New">N</span></a>
         <a href="/app-icon" class="sidebar-item" data-section="app-icon">App Icon</a>
         <a href="/progress" class="sidebar-item" data-section="progress">Progress</a>
@@ -6893,13 +6893,104 @@ console.log(label);</code></pre>
     <!-- ── Avatar ── -->
     <section class="section section--component" id="avatar">
       <h2 class="section-label">Avatar</h2>
+      <p class="type-paragraph">A person or group in a list, chat, or profile. Use a photo when you have one, initials when you know the name, and the icon when you have neither. Circle is the default; squircle suits a mark that sits with app icons. XL and 2XL are for a profile header.</p>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Shapes</h3>
+        <div class="type-sample-list">
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <span class="avatar avatar--l" role="img" aria-label="Gwenzhir"><span class="avatar-fallback" aria-hidden="true">G</span></span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Circle</span>
+              <span class="sample-meta-detail">Default · People in lists and chat</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <span class="avatar avatar--l avatar--squircle" role="img" aria-label="Gwenzhir"><span class="avatar-fallback" aria-hidden="true">G</span></span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Squircle</span>
+              <span class="sample-meta-detail">Rounded square · Beside app icons</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Variants</h3>
+        <div class="type-sample-list">
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <span class="avatar avatar--l" role="img" aria-label="Hills above a road">
+                <img class="avatar-image" src="reference/photos/hills.jpg" alt="">
+                <span class="avatar-fallback" aria-hidden="true">G</span>
+              </span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Image</span>
+              <span class="sample-meta-detail">Photo cropped to fill · Stays centered</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <span class="avatar avatar--l" role="img" aria-label="Gwenzhir"><span class="avatar-fallback" aria-hidden="true">G</span></span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Initial</span>
+              <span class="sample-meta-detail">One letter · Small sizes</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <span class="avatar avatar--l" role="img" aria-label="Gwenzhir Kim"><span class="avatar-fallback" aria-hidden="true">GK</span></span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Initials</span>
+              <span class="sample-meta-detail">Two letters · Name is known</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <span class="avatar avatar--l" role="img" aria-label="Unknown person"><i class="ph ph-user" aria-hidden="true"></i></span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Icon</span>
+              <span class="sample-meta-detail">Fallback · No photo and no name</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <span class="avatar avatar--l" role="img" aria-label="Gwenzhir">
+                <img class="avatar-image" src="reference/photos/missing-avatar.jpg" alt="">
+                <span class="avatar-fallback" aria-hidden="true">G</span>
+              </span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Failed image</span>
+              <span class="sample-meta-detail">Falls back to initials · Layout stays</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <span class="avatar avatar--l" aria-hidden="true"><span class="avatar-fallback">G</span></span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Decorative</span>
+              <span class="sample-meta-detail">Hidden · Name is already shown</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <div class="border-group">
         <h3 class="subsection-label">Sizes</h3>
         <div class="type-sample-list type-sample-list--sizes">
           <div class="type-sample-item">
             <div class="box sample-box">
-              <span class="avatar avatar--2xs"><span class="avatar-fallback">G</span></span>
+              <span class="avatar avatar--2xs" aria-hidden="true"><span class="avatar-fallback">G</span></span>
             </div>
             <div class="sample-meta">
               <span class="sample-meta-label">2XS</span>
@@ -6907,7 +6998,7 @@ console.log(label);</code></pre>
           </div>
           <div class="type-sample-item">
             <div class="box sample-box">
-              <span class="avatar avatar--xs"><span class="avatar-fallback">G</span></span>
+              <span class="avatar avatar--xs" aria-hidden="true"><span class="avatar-fallback">G</span></span>
             </div>
             <div class="sample-meta">
               <span class="sample-meta-label">XS</span>
@@ -6915,7 +7006,7 @@ console.log(label);</code></pre>
           </div>
           <div class="type-sample-item">
             <div class="box sample-box">
-              <span class="avatar avatar--s"><span class="avatar-fallback">G</span></span>
+              <span class="avatar avatar--s" aria-hidden="true"><span class="avatar-fallback">G</span></span>
             </div>
             <div class="sample-meta">
               <span class="sample-meta-label">S</span>
@@ -6923,7 +7014,7 @@ console.log(label);</code></pre>
           </div>
           <div class="type-sample-item">
             <div class="box sample-box">
-              <span class="avatar avatar--m"><span class="avatar-fallback">G</span></span>
+              <span class="avatar avatar--m" aria-hidden="true"><span class="avatar-fallback">G</span></span>
             </div>
             <div class="sample-meta">
               <span class="sample-meta-label">M</span>
@@ -6931,10 +7022,131 @@ console.log(label);</code></pre>
           </div>
           <div class="type-sample-item">
             <div class="box sample-box">
-              <span class="avatar avatar--l"><span class="avatar-fallback">G</span></span>
+              <span class="avatar avatar--l" aria-hidden="true"><span class="avatar-fallback">G</span></span>
             </div>
             <div class="sample-meta">
               <span class="sample-meta-label">L</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <span class="avatar avatar--xl" aria-hidden="true"><span class="avatar-fallback">G</span></span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">XL</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <span class="avatar avatar--2xl" aria-hidden="true"><span class="avatar-fallback">GK</span></span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">2XL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Squircle sizes</h3>
+        <div class="type-sample-list type-sample-list--sizes">
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <span class="avatar avatar--2xs avatar--squircle" aria-hidden="true"><span class="avatar-fallback">G</span></span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">2XS</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <span class="avatar avatar--xs avatar--squircle" aria-hidden="true"><span class="avatar-fallback">G</span></span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">XS</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <span class="avatar avatar--s avatar--squircle" aria-hidden="true"><span class="avatar-fallback">G</span></span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">S</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <span class="avatar avatar--m avatar--squircle" aria-hidden="true"><span class="avatar-fallback">G</span></span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">M</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <span class="avatar avatar--l avatar--squircle" aria-hidden="true"><span class="avatar-fallback">G</span></span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">L</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <span class="avatar avatar--xl avatar--squircle" aria-hidden="true"><span class="avatar-fallback">G</span></span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">XL</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <span class="avatar avatar--2xl avatar--squircle" aria-hidden="true"><span class="avatar-fallback">GK</span></span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">2XL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Status</h3>
+        <div class="type-sample-list">
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <span class="avatar avatar--l" role="img" aria-label="Gwenzhir, online">
+                <span class="avatar-fallback" aria-hidden="true">G</span>
+                <span class="avatar-status avatar-status--affirm" aria-hidden="true"></span>
+              </span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Online</span>
+              <span class="sample-meta-detail">Affirm badge · Presence on a person</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <span class="avatar avatar--xl avatar--squircle" role="img" aria-label="Gwenzhir Kim, away">
+                <img class="avatar-image" src="reference/photos/camp.jpg" alt="">
+                <span class="avatar-fallback" aria-hidden="true">GK</span>
+                <span class="avatar-status avatar-status--warn" aria-hidden="true"></span>
+              </span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">XL squircle</span>
+              <span class="sample-meta-detail">Warn badge · Scales with the portrait</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <span class="avatar avatar--2xl" role="img" aria-label="Unknown person, offline">
+                <i class="ph ph-user" aria-hidden="true"></i>
+                <span class="avatar-status" aria-hidden="true"></span>
+              </span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">2XL icon</span>
+              <span class="sample-meta-detail">Neutral badge · Icon fallback at 2XL</span>
             </div>
           </div>
         </div>
@@ -14826,6 +15038,7 @@ console.log(label);</code></pre>
   <script src="src/components/timeline-axis.js" defer></script>
   <script src="src/components/graph-density.js" defer></script>
   <script src="src/components/calendar.js" defer></script>
+  <script src="src/components/avatar.js" defer></script>
   <script src="reference/reference.js" defer></script>
 
 </body>

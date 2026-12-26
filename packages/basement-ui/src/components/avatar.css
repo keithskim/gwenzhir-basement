@@ -1,4 +1,8 @@
+/* Avatar — portrait, initials, or a fallback icon. Circle by default. */
+
 .avatar {
+  --avatar-status-size: 0.375rem;
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -8,17 +12,75 @@
   border-radius: 50%;
   background: var(--theme-bg-subtle);
   border: var(--hairline) solid var(--theme-border);
-  overflow: hidden;
+  overflow: visible;
   flex-shrink: 0;
+  color: var(--theme-fg-secondary);
+  vertical-align: middle;
+}
+
+.avatar--squircle {
+  border-radius: var(--border-radius-s);
 }
 
 .avatar-fallback {
   font-size: var(--font-size-2xs);
   line-height: 1;
   color: var(--theme-fg-secondary);
+  letter-spacing: 0;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.avatar-image,
+.avatar > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+}
+
+.avatar > img[hidden],
+.avatar-image[hidden] {
+  display: none;
+}
+
+.avatar .ph,
+.avatar .ph-fill {
+  font-size: 0.75rem;
+  line-height: 1;
+  color: inherit;
+}
+
+.avatar-status {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  width: var(--avatar-status-size);
+  height: var(--avatar-status-size);
+  border-radius: 50%;
+  background: var(--theme-fg-secondary);
+  box-shadow: 0 0 0 var(--hairline) var(--theme-bg);
+  transform: translate(20%, 20%);
+  pointer-events: none;
+}
+
+.avatar-status--affirm {
+  background: var(--color-green);
+}
+
+.avatar-status--warn {
+  background: var(--color-yellow);
+}
+
+.avatar-status--destructive {
+  background: var(--color-red);
 }
 
 .avatar--2xs {
+  --avatar-status-size: 0.3125rem;
   width: 0.75rem;
   height: 0.75rem;
 }
@@ -27,21 +89,52 @@
   font-size: var(--font-size-2xs);
 }
 
+.avatar--2xs .avatar-fallback--pair {
+  font-size: 0.375rem;
+}
+
+.avatar--2xs .ph,
+.avatar--2xs .ph-fill {
+  font-size: 0.5rem;
+}
+
 .avatar--xs {
+  --avatar-status-size: 0.375rem;
   width: var(--size-xs);
   height: var(--size-xs);
 }
 
+.avatar--xs .ph,
+.avatar--xs .ph-fill {
+  font-size: 0.625rem;
+}
+
+.avatar--xs .avatar-fallback--pair {
+  font-size: 0.5rem;
+}
+
 .avatar--s {
+  --avatar-status-size: 0.4375rem;
   width: 1.25rem;
   height: 1.25rem;
+}
+
+.avatar--s.avatar--squircle,
+.avatar--m.avatar--squircle {
+  border-radius: var(--border-radius-m);
 }
 
 .avatar--s .avatar-fallback {
   font-size: var(--font-size-xs);
 }
 
+.avatar--s .ph,
+.avatar--s .ph-fill {
+  font-size: 0.75rem;
+}
+
 .avatar--m {
+  --avatar-status-size: 0.5rem;
   width: 1.5rem;
   height: 1.5rem;
 }
@@ -50,11 +143,65 @@
   font-size: var(--font-size-s);
 }
 
+.avatar--m .avatar-fallback--pair {
+  font-size: var(--font-size-hxs);
+}
+
+.avatar--m .ph,
+.avatar--m .ph-fill {
+  font-size: 1rem;
+}
+
 .avatar--l {
+  --avatar-status-size: 0.625rem;
   width: 2rem;
   height: 2rem;
 }
 
+.avatar--l.avatar--squircle {
+  border-radius: var(--border-radius-m);
+}
+
+.avatar--xl.avatar--squircle,
+.avatar--2xl.avatar--squircle {
+  border-radius: var(--border-radius-l);
+}
+
 .avatar--l .avatar-fallback {
   font-size: var(--font-size-s);
+}
+
+.avatar--l .ph,
+.avatar--l .ph-fill {
+  font-size: 1.25rem;
+}
+
+.avatar--xl {
+  --avatar-status-size: 0.75rem;
+  width: 3rem;
+  height: 3rem;
+}
+
+.avatar--xl .avatar-fallback {
+  font-size: var(--font-size-hs);
+}
+
+.avatar--xl .ph,
+.avatar--xl .ph-fill {
+  font-size: 1.5rem;
+}
+
+.avatar--2xl {
+  --avatar-status-size: 1rem;
+  width: var(--size-m);
+  height: var(--size-m);
+}
+
+.avatar--2xl .avatar-fallback {
+  font-size: var(--font-size-m);
+}
+
+.avatar--2xl .ph,
+.avatar--2xl .ph-fill {
+  font-size: 2.25rem;
 }
