@@ -43,96 +43,148 @@
       <i class="ph ph-x icon--m sidebar-toggle-icon sidebar-toggle-icon--close" aria-hidden="true"></i>
     </button>
 
-  <aside class="panel panel--left panel--drawer panel--drawer-full sidebar" id="appSidebar">
-    <a href="/" class="sidebar-title is-active" id="sidebarHomeBtn" aria-label="Basement UI">
-      <i class="ph ph-bounding-box icon--2xl" aria-hidden="true"></i>
-    </a>
-    <div class="sidebar-byline">@gwenzhir</div>
-    <nav class="sidebar-nav">
-      <div class="sidebar-group">
-        <div class="sidebar-group-label">Foundation</div>
-        <a href="/colors" class="sidebar-item" data-section="colors">Colors</a>
-        <a href="/typography" class="sidebar-item" data-section="typography">Typography<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/measure" class="sidebar-item" data-section="measure">Measure</a>
-        <a href="/motion" class="sidebar-item" data-section="motion">Motion<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/layout" class="sidebar-item" data-section="layout">Layout</a>
-        <a href="/icons" class="sidebar-item" data-section="icons">Icons<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/graphics" class="sidebar-item" data-section="graphics">Graphics<span class="tag tag--counter" aria-label="New">N</span></a>
+  <aside class="panel panel--left panel--drawer panel--drawer-full sidebar" id="appSidebar" data-sidebar-levels data-level="1">
+    <div class="panel-title-row">
+      <div class="sidebar-heading">
+        <div class="sidebar-heading-title">
+          <a href="/" class="sidebar-title is-active" id="sidebarHomeBtn" aria-label="Basement UI">
+            <i class="ph ph-bounding-box icon--2xl" aria-hidden="true"></i>
+          </a>
+          <div class="sidebar-byline">@gwenzhir</div>
+        </div>
+        <button type="button" class="sidebar-item" data-sidebar-back>
+          <i class="ph ph-arrow-left sidebar-item-icon" aria-hidden="true"></i>
+          <span class="sidebar-item-label">Basement UI</span>
+        </button>
       </div>
-      <div class="sidebar-group">
-        <div class="sidebar-group-label">Base</div>
-        <a href="/box" class="sidebar-item" data-section="box">Box<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/button" class="sidebar-item" data-section="button">Button<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/tag" class="sidebar-item" data-section="tag">Tag<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/code" class="sidebar-item" data-section="code">Code</a>
-        <a href="/status-chip" class="sidebar-item" data-section="status-chip">Status Chip</a>
-        <a href="/pairs" class="sidebar-item" data-section="pairs">Pairs</a>
-        <a href="/mention" class="sidebar-item" data-section="mention">Mention<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/avatar" class="sidebar-item" data-section="avatar">Avatar<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/profile" class="sidebar-item" data-section="profile">Profile<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/app-icon" class="sidebar-item" data-section="app-icon">App Icon</a>
-        <a href="/progress" class="sidebar-item" data-section="progress">Progress</a>
-        <a href="/spinner" class="sidebar-item" data-section="spinner">Spinner</a>
+    </div>
+    <div class="sidebar-levels">
+      <div class="sidebar-track">
+        <nav class="sidebar-nav sidebar-nav--flush" data-sidebar-list="root" aria-label="Sections">
+          <div class="sidebar-group">
+            <a href="/foundation" class="sidebar-item" data-section="foundation" data-sidebar-drill="foundation">Foundation</a>
+            <a href="/basics" class="sidebar-item" data-section="basics" data-sidebar-drill="basics">Basics</a>
+            <a href="/controls" class="sidebar-item" data-section="controls" data-sidebar-drill="controls">Controls</a>
+            <a href="/navigation" class="sidebar-item" data-section="navigation" data-sidebar-drill="navigation">Navigation</a>
+            <a href="/overlay" class="sidebar-item" data-section="overlay" data-sidebar-drill="overlay">Overlay</a>
+            <a href="/feedback" class="sidebar-item" data-section="feedback" data-sidebar-drill="feedback">Feedback</a>
+            <a href="/chat" class="sidebar-item" data-section="chat" data-sidebar-drill="chat">Chat</a>
+            <a href="/data" class="sidebar-item" data-section="data" data-sidebar-drill="data">Data</a>
+            <a href="/patterns" class="sidebar-item" data-section="patterns" data-sidebar-drill="patterns">Patterns</a>
+          </div>
+        </nav>
+        <nav class="sidebar-nav sidebar-nav--flush" data-sidebar-list="foundation" aria-label="Foundation">
+          <div class="sidebar-group">
+            <div class="sidebar-group-label sidebar-page">Foundation</div>
+            <a href="/foundation" class="sidebar-item" data-section="foundation">Overview</a>
+            <a href="/colors" class="sidebar-item" data-section="colors">Colors</a>
+            <a href="/typography" class="sidebar-item" data-section="typography">Typography<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/measure" class="sidebar-item" data-section="measure">Measure</a>
+            <a href="/motion" class="sidebar-item" data-section="motion">Motion<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/layout" class="sidebar-item" data-section="layout">Layout</a>
+            <a href="/icons" class="sidebar-item" data-section="icons">Icons<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/graphics" class="sidebar-item" data-section="graphics">Graphics<span class="tag tag--counter" aria-label="New">N</span></a>
+          </div>
+        </nav>
+        <nav class="sidebar-nav sidebar-nav--flush" data-sidebar-list="basics" aria-label="Basics" hidden>
+          <div class="sidebar-group">
+            <div class="sidebar-group-label sidebar-page">Basics</div>
+            <a href="/basics" class="sidebar-item" data-section="basics">Overview</a>
+            <a href="/box" class="sidebar-item" data-section="box">Box<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/button" class="sidebar-item" data-section="button">Button<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/tag" class="sidebar-item" data-section="tag">Tag<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/code" class="sidebar-item" data-section="code">Code</a>
+            <a href="/status-chip" class="sidebar-item" data-section="status-chip">Status Chip</a>
+            <a href="/pairs" class="sidebar-item" data-section="pairs">Pairs</a>
+            <a href="/mention" class="sidebar-item" data-section="mention">Mention<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/avatar" class="sidebar-item" data-section="avatar">Avatar<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/profile" class="sidebar-item" data-section="profile">Profile<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/app-icon" class="sidebar-item" data-section="app-icon">App Icon</a>
+            <a href="/progress" class="sidebar-item" data-section="progress">Progress</a>
+            <a href="/spinner" class="sidebar-item" data-section="spinner">Spinner</a>
+          </div>
+        </nav>
+        <nav class="sidebar-nav sidebar-nav--flush" data-sidebar-list="controls" aria-label="Controls" hidden>
+          <div class="sidebar-group">
+            <div class="sidebar-group-label sidebar-page">Controls</div>
+            <a href="/controls" class="sidebar-item" data-section="controls">Overview</a>
+            <a href="/toggle" class="sidebar-item" data-section="toggle">Toggle<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/rating" class="sidebar-item" data-section="rating">Rating<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/slider" class="sidebar-item" data-section="slider">Slider</a>
+            <a href="/text-input" class="sidebar-item" data-section="text-input">Text Input</a>
+            <a href="/form" class="sidebar-item" data-section="form">Form<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/settings-list" class="sidebar-item" data-section="settings-list">Settings list<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/datetime" class="sidebar-item" data-section="datetime">Datetime</a>
+            <a href="/dropdown" class="sidebar-item" data-section="dropdown">Dropdown</a>
+            <a href="/filter" class="sidebar-item" data-section="filter">Filter</a>
+            <a href="/player" class="sidebar-item" data-section="player">Player</a>
+          </div>
+        </nav>
+        <nav class="sidebar-nav sidebar-nav--flush" data-sidebar-list="navigation" aria-label="Navigation" hidden>
+          <div class="sidebar-group">
+            <div class="sidebar-group-label sidebar-page">Navigation</div>
+            <a href="/navigation" class="sidebar-item" data-section="navigation">Overview</a>
+            <a href="/tabs" class="sidebar-item" data-section="tabs">Tabs<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/menu" class="sidebar-item" data-section="menu">Menu<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/navbar" class="sidebar-item" data-section="navbar">Nav bar<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/tab-bar" class="sidebar-item" data-section="tab-bar">Tab bar<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/sidebar" class="sidebar-item" data-section="sidebar">Sidebar<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/footer" class="sidebar-item" data-section="footer">Footer<span class="tag tag--counter" aria-label="New">N</span></a>
+          </div>
+        </nav>
+        <nav class="sidebar-nav sidebar-nav--flush" data-sidebar-list="overlay" aria-label="Overlay" hidden>
+          <div class="sidebar-group">
+            <div class="sidebar-group-label sidebar-page">Overlay</div>
+            <a href="/overlay" class="sidebar-item" data-section="overlay">Overview</a>
+            <a href="/tooltip" class="sidebar-item" data-section="tooltip">Tooltip<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/dialog" class="sidebar-item" data-section="dialog">Dialog</a>
+            <a href="/sheet" class="sidebar-item" data-section="sheet">Sheet<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/toast" class="sidebar-item" data-section="toast">Toast</a>
+            <a href="/prompt" class="sidebar-item" data-section="prompt">Prompt</a>
+          </div>
+        </nav>
+        <nav class="sidebar-nav sidebar-nav--flush" data-sidebar-list="feedback" aria-label="Feedback" hidden>
+          <div class="sidebar-group">
+            <div class="sidebar-group-label sidebar-page">Feedback</div>
+            <a href="/feedback" class="sidebar-item" data-section="feedback">Overview</a>
+            <a href="/alert" class="sidebar-item" data-section="alert">Alert</a>
+            <a href="/activity" class="sidebar-item" data-section="activity">Activity<span class="tag tag--counter" aria-label="New">N</span></a>
+          </div>
+        </nav>
+        <nav class="sidebar-nav sidebar-nav--flush" data-sidebar-list="chat" aria-label="Chat" hidden>
+          <div class="sidebar-group">
+            <div class="sidebar-group-label sidebar-page">Chat</div>
+            <a href="/chat" class="sidebar-item" data-section="chat">Overview</a>
+            <a href="/chat-rooms" class="sidebar-item" data-section="chat-rooms">Chat rooms<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/messages" class="sidebar-item" data-section="messages">Messages<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/composition" class="sidebar-item" data-section="composition">Composition<span class="tag tag--counter" aria-label="New">N</span></a>
+          </div>
+        </nav>
+        <nav class="sidebar-nav sidebar-nav--flush" data-sidebar-list="data" aria-label="Data" hidden>
+          <div class="sidebar-group">
+            <div class="sidebar-group-label sidebar-page">Data</div>
+            <a href="/data" class="sidebar-item" data-section="data">Overview</a>
+            <a href="/table" class="sidebar-item" data-section="table">Table<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/timeline" class="sidebar-item" data-section="timeline">Timeline</a>
+            <a href="/calendar" class="sidebar-item" data-section="calendar">Calendar</a>
+            <a href="/graph" class="sidebar-item" data-section="graph">Graph</a>
+          </div>
+        </nav>
+        <nav class="sidebar-nav sidebar-nav--flush" data-sidebar-list="patterns" aria-label="Patterns" hidden>
+          <div class="sidebar-group">
+            <div class="sidebar-group-label sidebar-page">Patterns</div>
+            <a href="/patterns" class="sidebar-item" data-section="patterns">Overview</a>
+            <a href="/app-frame" class="sidebar-item" data-section="app-frame">App frame</a>
+            <a href="/panel" class="sidebar-item" data-section="panel">Panel<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/content-block" class="sidebar-item" data-section="content-block">Content Block</a>
+            <a href="/mockup" class="sidebar-item" data-section="mockup">Mockup</a>
+            <a href="/edge-fade" class="sidebar-item" data-section="edge-fade">Edge fade<span class="tag tag--counter" aria-label="New">N</span></a>
+            <a href="/float" class="sidebar-item" data-section="float">Float</a>
+            <a href="/keyboard" class="sidebar-item" data-section="keyboard">Focus<span class="tag tag--counter" aria-label="New">N</span></a>
+          </div>
+        </nav>
       </div>
-      <div class="sidebar-group">
-        <div class="sidebar-group-label">Controls</div>
-        <a href="/tabs" class="sidebar-item" data-section="tabs">Tabs<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/toggle" class="sidebar-item" data-section="toggle">Toggle<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/rating" class="sidebar-item" data-section="rating">Rating<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/slider" class="sidebar-item" data-section="slider">Slider<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/text-input" class="sidebar-item" data-section="text-input">Text Input</a>
-        <a href="/form" class="sidebar-item" data-section="form">Form<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/settings-list" class="sidebar-item" data-section="settings-list">Settings list<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/datetime" class="sidebar-item" data-section="datetime">Datetime<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/filter" class="sidebar-item" data-section="filter">Filter<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/player" class="sidebar-item" data-section="player">Player</a>
-      </div>
-      <div class="sidebar-group">
-        <div class="sidebar-group-label">Navigation</div>
-        <a href="/menu" class="sidebar-item" data-section="menu">Menu<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/dropdown" class="sidebar-item" data-section="dropdown">Dropdown</a>
-        <a href="/navbar" class="sidebar-item" data-section="navbar">Nav bar<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/tab-bar" class="sidebar-item" data-section="tab-bar">Tab bar<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/sidebar" class="sidebar-item" data-section="sidebar">Sidebar<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/panel" class="sidebar-item" data-section="panel">Panel<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/footer" class="sidebar-item" data-section="footer">Footer<span class="tag tag--counter" aria-label="New">N</span></a>
-      </div>
-      <div class="sidebar-group">
-        <div class="sidebar-group-label">Overlay</div>
-        <a href="/tooltip" class="sidebar-item" data-section="tooltip">Tooltip<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/dialog" class="sidebar-item" data-section="dialog">Dialog</a>
-        <a href="/sheet" class="sidebar-item" data-section="sheet">Sheet<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/toast" class="sidebar-item" data-section="toast">Toast</a>
-        <a href="/prompt" class="sidebar-item" data-section="prompt">Prompt</a>
-      </div>
-      <div class="sidebar-group">
-        <div class="sidebar-group-label">Feedback</div>
-        <a href="/alert" class="sidebar-item" data-section="alert">Alert</a>
-        <a href="/activity" class="sidebar-item" data-section="activity">Activity<span class="tag tag--counter" aria-label="New">N</span></a>
-      </div>
-      <div class="sidebar-group">
-        <div class="sidebar-group-label">Chat</div>
-        <a href="/chat-rooms" class="sidebar-item" data-section="chat-rooms">Chat rooms<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/messages" class="sidebar-item" data-section="messages">Messages<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/composition" class="sidebar-item" data-section="composition">Composition<span class="tag tag--counter" aria-label="New">N</span></a>
-      </div>
-      <div class="sidebar-group">
-        <div class="sidebar-group-label">Visualization</div>
-        <a href="/content-block" class="sidebar-item" data-section="content-block">Content Block</a>
-        <a href="/table" class="sidebar-item" data-section="table">Table<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/timeline" class="sidebar-item" data-section="timeline">Timeline</a>
-        <a href="/calendar" class="sidebar-item" data-section="calendar">Calendar</a>
-        <a href="/graph" class="sidebar-item" data-section="graph">Graph</a>
-      </div>
-      <div class="sidebar-group">
-        <div class="sidebar-group-label">Patterns</div>
-        <a href="/app-frame" class="sidebar-item" data-section="app-frame">App frame</a>
-        <a href="/mockup" class="sidebar-item" data-section="mockup">Mockup</a>
-        <a href="/edge-fade" class="sidebar-item" data-section="edge-fade">Edge fade<span class="tag tag--counter" aria-label="New">N</span></a>
-        <a href="/float" class="sidebar-item" data-section="float">Float</a>
-        <a href="/keyboard" class="sidebar-item" data-section="keyboard">Keyboard<span class="tag tag--counter" aria-label="New">N</span></a>
-      </div>
-    </nav>
+    </div>
     <div class="sidebar-footer">
       <span class="tooltip tooltip--top">
         <button type="button" class="tooltip-trigger btn btn--xs btn--default btn--icon" id="darkModeToggle" data-theme-toggle aria-label="Dark mode" aria-describedby="darkModeTooltip" aria-pressed="false">
@@ -159,700 +211,1462 @@
 
       <div class="home-index">
         <div class="home-index-group">
-          <h3 class="home-index-label">Foundation</h3>
+          <h3 class="home-index-label"><a href="/foundation" data-section="foundation">Foundation</a></h3>
           <div class="home-index-grid">
             <a href="/colors" class="home-card" data-section="colors">
-              <span class="home-card-title">Colors</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="home-preview-swatches">
-                  <span class="home-preview-swatch home-preview-swatch--black"></span>
-                  <span class="home-preview-swatch home-preview-swatch--gray"></span>
-                  <span class="home-preview-swatch home-preview-swatch--light-gray"></span>
-                  <span class="home-preview-swatch home-preview-swatch--green"></span>
-                  <span class="home-preview-swatch home-preview-swatch--blue"></span>
+                <span class="home-card-title">Colors</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-swatches">
+                    <span class="home-preview-swatch home-preview-swatch--black"></span>
+                    <span class="home-preview-swatch home-preview-swatch--gray"></span>
+                    <span class="home-preview-swatch home-preview-swatch--light-gray"></span>
+                    <span class="home-preview-swatch home-preview-swatch--green"></span>
+                    <span class="home-preview-swatch home-preview-swatch--blue"></span>
+                  </span>
                 </span>
-              </span>
             </a>
             <a href="/typography" class="home-card" data-section="typography">
-              <span class="home-card-title">Typography</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="home-preview-type">
-                  <span class="font-size-sample font-size-sample--s">Aa</span>
-                  <span class="font-size-sample font-size-sample--m">Aa</span>
+                <span class="home-card-title">Typography</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-type">
+                    <span class="font-size-sample font-size-sample--s">Aa</span>
+                    <span class="font-size-sample font-size-sample--m">Aa</span>
+                  </span>
                 </span>
-              </span>
             </a>
             <a href="/measure" class="home-card" data-section="measure">
-              <span class="home-card-title">Measure</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="home-preview-measure">
-                  <span class="spacing-bar spacing-bar--xs"></span>
-                  <span class="spacing-bar spacing-bar--s"></span>
-                  <span class="spacing-bar spacing-bar--m"></span>
+                <span class="home-card-title">Measure</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-measure">
+                    <span class="spacing-bar spacing-bar--xs"></span>
+                    <span class="spacing-bar spacing-bar--s"></span>
+                    <span class="spacing-bar spacing-bar--m"></span>
+                  </span>
                 </span>
-              </span>
             </a>
             <a href="/motion" class="home-card" data-section="motion">
-              <span class="home-card-title">Motion</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="home-preview-motion"><span></span><span></span><span></span></span>
-              </span>
+                <span class="home-card-title">Motion</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-motion"><span></span><span></span><span></span></span>
+                </span>
             </a>
             <a href="/layout" class="home-card" data-section="layout">
-              <span class="home-card-title">Layout</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="home-preview-columns">
-                  <span></span><span></span><span></span><span></span><span></span>
+                <span class="home-card-title">Layout</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-columns">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </span>
                 </span>
-              </span>
             </a>
             <a href="/icons" class="home-card" data-section="icons">
-              <span class="home-card-title">Icons</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="home-preview-icons">
-                  <i class="ph ph-house icon--m" aria-hidden="true"></i>
-                  <i class="ph ph-gear icon--m" aria-hidden="true"></i>
-                  <i class="ph ph-magnifying-glass icon--m" aria-hidden="true"></i>
+                <span class="home-card-title">Icons</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-icons">
+                    <i class="ph ph-house icon--m" aria-hidden="true"></i>
+                    <i class="ph ph-gear icon--m" aria-hidden="true"></i>
+                    <i class="ph ph-magnifying-glass icon--m" aria-hidden="true"></i>
+                  </span>
                 </span>
-              </span>
             </a>
             <a href="/graphics" class="home-card" data-section="graphics">
-              <span class="home-card-title">Graphics</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="home-preview-photo img-placeholder">
-                  <img src="reference/photos/camp.jpg" alt="">
+                <span class="home-card-title">Graphics</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-photo img-placeholder">
+                    <img src="reference/photos/camp.jpg" alt="">
+                  </span>
                 </span>
-              </span>
             </a>
           </div>
         </div>
 
         <div class="home-index-group">
-          <h3 class="home-index-label">Base</h3>
+          <h3 class="home-index-label"><a href="/basics" data-section="basics">Basics</a></h3>
           <div class="home-index-grid">
             <a href="/box" class="home-card" data-section="box">
-              <span class="home-card-title">Box</span>
-              <span class="home-card-preview home-card-preview--text" aria-hidden="true">Notes from the spring review.</span>
+                <span class="home-card-title">Box</span>
+                <span class="home-card-preview home-card-preview--text" aria-hidden="true">Notes from the spring review.</span>
             </a>
             <a href="/button" class="home-card" data-section="button">
-              <span class="home-card-title">Button</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="btn btn--xs btn--accent">Save</span>
-              </span>
+                <span class="home-card-title">Button</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="btn btn--xs btn--accent">Save</span>
+                </span>
             </a>
             <a href="/tag" class="home-card" data-section="tag">
-              <span class="home-card-title">Tag</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="tag tag--xs">Design</span>
-              </span>
+                <span class="home-card-title">Tag</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="tag tag--xs">Design</span>
+                </span>
             </a>
             <a href="/code" class="home-card" data-section="code">
-              <span class="home-card-title">Code</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="code code--xs">token</span>
-              </span>
+                <span class="home-card-title">Code</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="code code--xs">token</span>
+                </span>
             </a>
             <a href="/status-chip" class="home-card" data-section="status-chip">
-              <span class="home-card-title">Status Chip</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="status-chip status-chip--affirm">
-                  <span class="status-chip-dot" aria-hidden="true"></span>
-                  <span class="status-chip-label">Active</span>
+                <span class="home-card-title">Status Chip</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="status-chip status-chip--affirm">
+                    <span class="status-chip-dot" aria-hidden="true"></span>
+                    <span class="status-chip-label">Active</span>
+                  </span>
                 </span>
-              </span>
             </a>
             <a href="/pairs" class="home-card" data-section="pairs">
-              <span class="home-card-title">Pairs</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="pairs">
-                  <span class="pairs-body">
-                    <span class="pair">
-                      <span class="pair-key">John Doe</span>
-                      <span class="pair-value">2026-03</span>
-                    </span>
-                    <span class="pair">
-                      <span class="pair-key">Jane Doe</span>
-                      <span class="pair-value">2026-04</span>
+                <span class="home-card-title">Pairs</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="pairs">
+                    <span class="pairs-body">
+                      <span class="pair">
+                        <span class="pair-key">John Doe</span>
+                        <span class="pair-value">2026-03</span>
+                      </span>
+                      <span class="pair">
+                        <span class="pair-key">Jane Doe</span>
+                        <span class="pair-value">2026-04</span>
+                      </span>
                     </span>
                   </span>
                 </span>
-              </span>
             </a>
             <a href="/mention" class="home-card" data-section="mention">
-              <span class="home-card-title">Mention</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="mention mention--xs">
-                  <span class="mention-label">@gwenzhir</span>
+                <span class="home-card-title">Mention</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="mention mention--xs">
+                    <span class="mention-label">@gwenzhir</span>
+                  </span>
                 </span>
-              </span>
             </a>
             <a href="/avatar" class="home-card" data-section="avatar">
-              <span class="home-card-title">Avatar</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="avatar avatar--s"><span class="avatar-fallback">G</span></span>
-              </span>
+                <span class="home-card-title">Avatar</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="avatar avatar--s"><span class="avatar-fallback">G</span></span>
+                </span>
             </a>
             <a href="/profile" class="home-card" data-section="profile">
-              <span class="home-card-title">Profile</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="profile-item profile-item--xs">
-                  <span class="avatar avatar--xs"><span class="avatar-fallback">G</span></span>
-                  <span class="profile-item-body">
-                    <span class="profile-item-name">gwenzhir</span>
+                <span class="home-card-title">Profile</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="profile-item profile-item--xs">
+                    <span class="avatar avatar--xs"><span class="avatar-fallback">G</span></span>
+                    <span class="profile-item-body">
+                      <span class="profile-item-name">gwenzhir</span>
+                    </span>
                   </span>
                 </span>
-              </span>
             </a>
             <a href="/app-icon" class="home-card" data-section="app-icon">
-              <span class="home-card-title">App Icon</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="app-icon app-icon--s"><i class="ph ph-bounding-box" aria-hidden="true"></i></span>
-              </span>
+                <span class="home-card-title">App Icon</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="app-icon app-icon--s"><i class="ph ph-bounding-box" aria-hidden="true"></i></span>
+                </span>
             </a>
             <a href="/progress" class="home-card" data-section="progress">
-              <span class="home-card-title">Progress</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="progress home-preview-progress" style="--progress: 40%;">
-                  <span class="progress-track">
-                    <span class="progress-fill"></span>
-                  </span>
-                </span>
-              </span>
-            </a>
-            <a href="/spinner" class="home-card" data-section="spinner">
-              <span class="home-card-title">Spinner</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="spinner spinner--m"></span>
-              </span>
-            </a>
-          </div>
-        </div>
-
-        <div class="home-index-group">
-          <h3 class="home-index-label">Controls</h3>
-          <div class="home-index-grid">
-            <a href="/tabs" class="home-card" data-section="tabs">
-              <span class="home-card-title">Tabs</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="tabs home-preview-tabs">
-                  <span class="tab is-active">Overview</span>
-                  <span class="tab">Activity</span>
-                </span>
-              </span>
-            </a>
-            <a href="/toggle" class="home-card" data-section="toggle">
-              <span class="home-card-title">Toggle</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="toggle-switch home-preview-toggle"></span>
-              </span>
-            </a>
-            <a href="/rating" class="home-card" data-section="rating">
-              <span class="home-card-title">Rating</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="rating">
-                  <span class="rating-star rating-star--on"><i class="ph ph-star icon--m" aria-hidden="true"></i></span>
-                  <span class="rating-star rating-star--on"><i class="ph ph-star icon--m" aria-hidden="true"></i></span>
-                  <span class="rating-star rating-star--on"><i class="ph ph-star icon--m" aria-hidden="true"></i></span>
-                  <span class="rating-star"><i class="ph ph-star icon--m" aria-hidden="true"></i></span>
-                  <span class="rating-star"><i class="ph ph-star icon--m" aria-hidden="true"></i></span>
-                </span>
-              </span>
-            </a>
-            <a href="/slider" class="home-card" data-section="slider">
-              <span class="home-card-title">Slider</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="slider home-preview-slider" style="--slider-min: 20%; --slider-max: 70%;">
-                  <span class="slider-track"><span class="slider-fill"></span></span>
-                </span>
-              </span>
-            </a>
-            <a href="/text-input" class="home-card" data-section="text-input">
-              <span class="home-card-title">Text Input</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="text-input home-preview-field">
-                  <i class="ph ph-magnifying-glass text-input-icon" aria-hidden="true"></i>
-                  <input class="input" type="search" placeholder="Search" tabindex="-1" readonly>
-                </span>
-              </span>
-            </a>
-            <a href="/form" class="home-card" data-section="form">
-              <span class="home-card-title">Form</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="control-row home-preview-control">
-                  <input class="checkbox" type="checkbox" checked tabindex="-1">
-                  Remember me
-                </span>
-              </span>
-            </a>
-            <a href="/settings-list" class="home-card" data-section="settings-list">
-              <span class="home-card-title">Settings list</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="settings-list home-preview-settings">
-                  <span class="settings-item">
-                    <span class="settings-item-copy"><span class="field-label">Mentions</span></span>
-                    <span class="settings-item-control"><input class="toggle-switch" type="checkbox" checked tabindex="-1"></span>
-                  </span>
-                  <span class="settings-item">
-                    <span class="settings-item-copy"><span class="field-label">Plan</span></span>
-                    <span class="settings-item-control"><span class="settings-item-value">Studio</span></span>
-                  </span>
-                </span>
-              </span>
-            </a>
-            <a href="/datetime" class="home-card" data-section="datetime">
-              <span class="home-card-title">Datetime</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="datetime-input input home-preview-datetime">
-                  <span class="datetime-placeholder">Jun 10, 2026</span>
-                  <i class="ph ph-calendar datetime-icon" aria-hidden="true"></i>
-                </span>
-              </span>
-            </a>
-            <a href="/filter" class="home-card" data-section="filter">
-              <span class="home-card-title">Filter</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="filter-rule-chip home-preview-filter">
-                  <span class="filter-rule-trigger">
-                    <span class="filter-rule-property">Status</span>
-                    <span class="filter-rule-value">Active</span>
-                  </span>
-                </span>
-              </span>
-            </a>
-            <a href="/player" class="home-card" data-section="player">
-              <span class="home-card-title">Player</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="player home-preview-player">
-                  <span class="btn btn--2xs btn--default btn--icon">
-                    <i class="ph ph-play icon--s" aria-hidden="true"></i>
-                  </span>
-                  <span class="progress" style="--progress: 35%;">
+                <span class="home-card-title">Progress</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="progress home-preview-progress" style="--progress: 40%;">
                     <span class="progress-track">
                       <span class="progress-fill"></span>
                     </span>
                   </span>
                 </span>
-              </span>
+            </a>
+            <a href="/spinner" class="home-card" data-section="spinner">
+                <span class="home-card-title">Spinner</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="spinner spinner--m"></span>
+                </span>
             </a>
           </div>
         </div>
 
         <div class="home-index-group">
-          <h3 class="home-index-label">Navigation</h3>
+          <h3 class="home-index-label"><a href="/controls" data-section="controls">Controls</a></h3>
           <div class="home-index-grid">
-            <a href="/menu" class="home-card" data-section="menu">
-              <span class="home-card-title">Menu</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="menu home-preview-menu">
-                  <span class="menu-item is-active">Overview</span>
-                  <span class="menu-item">Settings</span>
+            <a href="/toggle" class="home-card" data-section="toggle">
+                <span class="home-card-title">Toggle</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="toggle-switch home-preview-toggle"></span>
                 </span>
-              </span>
+            </a>
+            <a href="/rating" class="home-card" data-section="rating">
+                <span class="home-card-title">Rating</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="rating">
+                    <span class="rating-star rating-star--on"><i class="ph ph-star icon--m" aria-hidden="true"></i></span>
+                    <span class="rating-star rating-star--on"><i class="ph ph-star icon--m" aria-hidden="true"></i></span>
+                    <span class="rating-star rating-star--on"><i class="ph ph-star icon--m" aria-hidden="true"></i></span>
+                    <span class="rating-star"><i class="ph ph-star icon--m" aria-hidden="true"></i></span>
+                    <span class="rating-star"><i class="ph ph-star icon--m" aria-hidden="true"></i></span>
+                  </span>
+                </span>
+            </a>
+            <a href="/slider" class="home-card" data-section="slider">
+                <span class="home-card-title">Slider</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="slider home-preview-slider" style="--slider-min: 20%; --slider-max: 70%;">
+                    <span class="slider-track"><span class="slider-fill"></span></span>
+                  </span>
+                </span>
+            </a>
+            <a href="/text-input" class="home-card" data-section="text-input">
+                <span class="home-card-title">Text Input</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="text-input home-preview-field">
+                    <i class="ph ph-magnifying-glass text-input-icon" aria-hidden="true"></i>
+                    <input class="input" type="search" placeholder="Search" tabindex="-1" readonly>
+                  </span>
+                </span>
+            </a>
+            <a href="/form" class="home-card" data-section="form">
+                <span class="home-card-title">Form</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="control-row home-preview-control">
+                    <input class="checkbox" type="checkbox" checked tabindex="-1">
+                    Remember me
+                  </span>
+                </span>
+            </a>
+            <a href="/settings-list" class="home-card" data-section="settings-list">
+                <span class="home-card-title">Settings list</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="settings-list home-preview-settings">
+                    <span class="settings-item">
+                      <span class="settings-item-copy"><span class="field-label">Mentions</span></span>
+                      <span class="settings-item-control"><input class="toggle-switch" type="checkbox" checked tabindex="-1"></span>
+                    </span>
+                    <span class="settings-item">
+                      <span class="settings-item-copy"><span class="field-label">Plan</span></span>
+                      <span class="settings-item-control"><span class="settings-item-value">Studio</span></span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+            <a href="/datetime" class="home-card" data-section="datetime">
+                <span class="home-card-title">Datetime</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="datetime-input input home-preview-datetime">
+                    <span class="datetime-placeholder">Jun 10, 2026</span>
+                    <i class="ph ph-calendar datetime-icon" aria-hidden="true"></i>
+                  </span>
+                </span>
             </a>
             <a href="/dropdown" class="home-card" data-section="dropdown">
-              <span class="home-card-title">Dropdown</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="home-preview-dropdown">
-                  <span class="btn btn--2xs btn--default">Open</span>
-                  <span class="menu home-preview-dropdown-menu">
-                    <span class="menu-item">Profile</span>
-                    <span class="menu-item">Sign out</span>
+                <span class="home-card-title">Dropdown</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-dropdown">
+                    <span class="btn btn--2xs btn--default">Open</span>
+                    <span class="menu home-preview-dropdown-menu">
+                      <span class="menu-item">Profile</span>
+                      <span class="menu-item">Sign out</span>
+                    </span>
                   </span>
                 </span>
-              </span>
+            </a>
+            <a href="/filter" class="home-card" data-section="filter">
+                <span class="home-card-title">Filter</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="filter-rule-chip home-preview-filter">
+                    <span class="filter-rule-trigger">
+                      <span class="filter-rule-property">Status</span>
+                      <span class="filter-rule-value">Active</span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+            <a href="/player" class="home-card" data-section="player">
+                <span class="home-card-title">Player</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="player home-preview-player">
+                    <span class="btn btn--2xs btn--default btn--icon">
+                      <i class="ph ph-play icon--s" aria-hidden="true"></i>
+                    </span>
+                    <span class="progress" style="--progress: 35%;">
+                      <span class="progress-track">
+                        <span class="progress-fill"></span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="home-index-group">
+          <h3 class="home-index-label"><a href="/navigation" data-section="navigation">Navigation</a></h3>
+          <div class="home-index-grid">
+            <a href="/tabs" class="home-card" data-section="tabs">
+                <span class="home-card-title">Tabs</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="tabs home-preview-tabs">
+                    <span class="tab is-active">Overview</span>
+                    <span class="tab">Activity</span>
+                  </span>
+                </span>
+            </a>
+            <a href="/menu" class="home-card" data-section="menu">
+                <span class="home-card-title">Menu</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="menu home-preview-menu">
+                    <span class="menu-item is-active">Overview</span>
+                    <span class="menu-item">Settings</span>
+                  </span>
+                </span>
             </a>
             <a href="/navbar" class="home-card" data-section="navbar">
-              <span class="home-card-title">Nav bar</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="navbar home-preview-navbar">
-                  <span class="navbar-brand">
-                    <i class="ph ph-bounding-box" aria-hidden="true"></i>
-                    <span class="navbar-brand-name">Basement</span>
-                  </span>
-                  <span class="navbar-nav">
-                    <span class="navbar-item is-active">Overview</span>
-                    <span class="navbar-item">Docs</span>
-                  </span>
-                  <span class="navbar-end">
-                    <span class="navbar-item navbar-item--icon"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></span>
-                    <span class="navbar-item navbar-item--icon"><i class="ph ph-bell" aria-hidden="true"></i></span>
-                    <span class="avatar avatar--2xs"><span class="avatar-fallback">G</span></span>
+                <span class="home-card-title">Nav bar</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="navbar home-preview-navbar">
+                    <span class="navbar-brand">
+                      <i class="ph ph-bounding-box" aria-hidden="true"></i>
+                      <span class="navbar-brand-name">Basement</span>
+                    </span>
+                    <span class="navbar-nav">
+                      <span class="navbar-item is-active">Overview</span>
+                      <span class="navbar-item">Docs</span>
+                    </span>
+                    <span class="navbar-end">
+                      <span class="navbar-item navbar-item--icon"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></span>
+                      <span class="navbar-item navbar-item--icon"><i class="ph ph-bell" aria-hidden="true"></i></span>
+                      <span class="avatar avatar--2xs"><span class="avatar-fallback">G</span></span>
+                    </span>
                   </span>
                 </span>
-              </span>
             </a>
             <a href="/tab-bar" class="home-card" data-section="tab-bar">
-              <span class="home-card-title">Tab bar</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="tab-bar home-preview-tab-bar">
-                  <span class="tab-bar-item" aria-current="page">
-                    <span class="tab-bar-icon">
-                      <i class="ph ph-house"></i>
-                      <i class="ph ph-fill ph-house"></i>
+                <span class="home-card-title">Tab bar</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="tab-bar home-preview-tab-bar">
+                    <span class="tab-bar-item" aria-current="page">
+                      <span class="tab-bar-icon">
+                        <i class="ph ph-house"></i>
+                        <i class="ph ph-fill ph-house"></i>
+                      </span>
                     </span>
-                  </span>
-                  <span class="tab-bar-item">
-                    <span class="tab-bar-icon">
-                      <i class="ph ph-map-trifold"></i>
+                    <span class="tab-bar-item">
+                      <span class="tab-bar-icon">
+                        <i class="ph ph-map-trifold"></i>
+                      </span>
                     </span>
-                  </span>
-                  <span class="tab-bar-item">
-                    <span class="tab-bar-icon">
-                      <i class="ph ph-newspaper"></i>
-                      <span class="tab-bar-badge">3</span>
+                    <span class="tab-bar-item">
+                      <span class="tab-bar-icon">
+                        <i class="ph ph-newspaper"></i>
+                        <span class="tab-bar-badge">3</span>
+                      </span>
                     </span>
-                  </span>
-                  <span class="tab-bar-item">
-                    <span class="tab-bar-icon">
-                      <i class="ph ph-archive"></i>
+                    <span class="tab-bar-item">
+                      <span class="tab-bar-icon">
+                        <i class="ph ph-archive"></i>
+                      </span>
                     </span>
-                  </span>
-                  <span class="tab-bar-item">
-                    <span class="tab-bar-icon">
-                      <i class="ph ph-calendar"></i>
-                      <span class="tab-bar-badge"></span>
+                    <span class="tab-bar-item">
+                      <span class="tab-bar-icon">
+                        <i class="ph ph-calendar"></i>
+                        <span class="tab-bar-badge"></span>
+                      </span>
                     </span>
                   </span>
                 </span>
-              </span>
             </a>
             <a href="/sidebar" class="home-card" data-section="sidebar">
-              <span class="home-card-title">Sidebar</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="home-preview-sidebar">
-                  <span class="sidebar-item is-active">Overview</span>
-                  <span class="sidebar-item">Settings</span>
+                <span class="home-card-title">Sidebar</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-sidebar">
+                    <span class="sidebar-item is-active">Overview</span>
+                    <span class="sidebar-item">Settings</span>
+                  </span>
                 </span>
-              </span>
-            </a>
-            <a href="/panel" class="home-card" data-section="panel">
-              <span class="home-card-title">Panel</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="home-preview-panel">
-                  <span class="home-preview-panel-side"></span>
-                  <span class="home-preview-panel-main"></span>
-                  <span class="home-preview-panel-side home-preview-panel-side--right"></span>
-                </span>
-              </span>
             </a>
             <a href="/footer" class="home-card" data-section="footer">
-              <span class="home-card-title">Footer</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="footer home-preview-footer">
-                  <span class="footer-copy">© 2026 Basement</span>
-                  <span class="footer-nav">
-                    <span class="footer-link">Privacy</span>
-                    <span class="footer-link">Terms</span>
+                <span class="home-card-title">Footer</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="footer home-preview-footer">
+                    <span class="footer-copy">© 2026 Basement</span>
+                    <span class="footer-nav">
+                      <span class="footer-link">Privacy</span>
+                      <span class="footer-link">Terms</span>
+                    </span>
                   </span>
                 </span>
-              </span>
             </a>
           </div>
         </div>
 
         <div class="home-index-group">
-          <h3 class="home-index-label">Overlay</h3>
+          <h3 class="home-index-label"><a href="/overlay" data-section="overlay">Overlay</a></h3>
           <div class="home-index-grid">
             <a href="/tooltip" class="home-card" data-section="tooltip">
-              <span class="home-card-title">Tooltip</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="tooltip tooltip--top home-preview-tooltip">
-                  <span class="btn btn--2xs btn--default">Hover</span>
-                  <span class="tooltip-content" role="tooltip">Helpful hint</span>
+                <span class="home-card-title">Tooltip</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="tooltip tooltip--top home-preview-tooltip">
+                    <span class="btn btn--2xs btn--default">Hover</span>
+                    <span class="tooltip-content" role="tooltip">Helpful hint</span>
+                  </span>
                 </span>
-              </span>
             </a>
             <a href="/dialog" class="home-card" data-section="dialog">
-              <span class="home-card-title">Dialog</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="home-preview-dialog">
-                  <span class="home-preview-dialog-scrim"></span>
-                  <span class="dialog home-preview-dialog-panel">
-                    <span class="dialog-body">
-                      <span class="dialog-description">Confirm this action?</span>
-                    </span>
-                    <span class="dialog-actions">
-                      <span class="btn btn--2xs btn--accent">Confirm</span>
+                <span class="home-card-title">Dialog</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-dialog">
+                    <span class="home-preview-dialog-scrim"></span>
+                    <span class="dialog home-preview-dialog-panel">
+                      <span class="dialog-body">
+                        <span class="dialog-description">Confirm this action?</span>
+                      </span>
+                      <span class="dialog-actions">
+                        <span class="btn btn--2xs btn--accent">Confirm</span>
+                      </span>
                     </span>
                   </span>
                 </span>
-              </span>
             </a>
             <a href="/sheet" class="home-card" data-section="sheet">
-              <span class="home-card-title">Sheet</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="home-preview-sheet">
-                  <span class="home-preview-sheet-panel">
-                    <span class="home-preview-sheet-line"></span>
-                    <span class="home-preview-sheet-line home-preview-sheet-line--short"></span>
+                <span class="home-card-title">Sheet</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-sheet">
+                    <span class="home-preview-sheet-panel">
+                      <span class="home-preview-sheet-line"></span>
+                      <span class="home-preview-sheet-line home-preview-sheet-line--short"></span>
+                    </span>
                   </span>
                 </span>
-              </span>
             </a>
             <a href="/toast" class="home-card" data-section="toast">
-              <span class="home-card-title">Toast</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="toast home-preview-toast">Changes saved</span>
-              </span>
+                <span class="home-card-title">Toast</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="toast home-preview-toast">Changes saved</span>
+                </span>
             </a>
             <a href="/prompt" class="home-card" data-section="prompt">
-              <span class="home-card-title">Prompt</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="prompt home-preview-prompt">
-                  <span class="prompt-body">
-                    <span class="prompt-description">Save before leaving?</span>
-                  </span>
-                  <span class="prompt-actions">
-                    <span class="btn btn--2xs btn--accent">Save</span>
+                <span class="home-card-title">Prompt</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="prompt home-preview-prompt">
+                    <span class="prompt-body">
+                      <span class="prompt-description">Save before leaving?</span>
+                    </span>
+                    <span class="prompt-actions">
+                      <span class="btn btn--2xs btn--accent">Save</span>
+                    </span>
                   </span>
                 </span>
-              </span>
             </a>
           </div>
         </div>
 
         <div class="home-index-group">
-          <h3 class="home-index-label">Feedback</h3>
+          <h3 class="home-index-label"><a href="/feedback" data-section="feedback">Feedback</a></h3>
           <div class="home-index-grid">
             <a href="/alert" class="home-card" data-section="alert">
-              <span class="home-card-title">Alert</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="alert alert--affirm home-preview-alert">
-                  <i class="ph ph-check-circle alert-icon" aria-hidden="true"></i>
-                  <span class="alert-description">Changes saved.</span>
+                <span class="home-card-title">Alert</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="alert alert--affirm home-preview-alert">
+                    <i class="ph ph-check-circle alert-icon" aria-hidden="true"></i>
+                    <span class="alert-description">Changes saved.</span>
+                  </span>
                 </span>
-              </span>
             </a>
             <a href="/activity" class="home-card" data-section="activity">
-              <span class="home-card-title">Activity</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="activity home-preview-activity">
-                  <span class="activity-item is-unread">
-                    <span class="avatar avatar--2xs"><span class="avatar-fallback">M</span></span>
-                    <span class="activity-body">
-                      <span class="activity-text"><span class="activity-actor">Mina</span> mentioned you</span>
+                <span class="home-card-title">Activity</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="activity home-preview-activity">
+                    <span class="activity-item is-unread">
+                      <span class="avatar avatar--2xs"><span class="avatar-fallback">M</span></span>
+                      <span class="activity-body">
+                        <span class="activity-text"><span class="activity-actor">Mina</span> mentioned you</span>
+                      </span>
                     </span>
-                  </span>
-                  <span class="activity-item">
-                    <span class="avatar avatar--2xs"><span class="avatar-fallback">J</span></span>
-                    <span class="activity-body">
-                      <span class="activity-text"><span class="activity-actor">Jun</span> commented</span>
+                    <span class="activity-item">
+                      <span class="avatar avatar--2xs"><span class="avatar-fallback">J</span></span>
+                      <span class="activity-body">
+                        <span class="activity-text"><span class="activity-actor">Jun</span> commented</span>
+                      </span>
                     </span>
                   </span>
                 </span>
-              </span>
             </a>
           </div>
         </div>
 
         <div class="home-index-group">
-          <h3 class="home-index-label">Chat</h3>
+          <h3 class="home-index-label"><a href="/chat" data-section="chat">Chat</a></h3>
           <div class="home-index-grid">
             <a href="/chat-rooms" class="home-card" data-section="chat-rooms">
-              <span class="home-card-title">Chat rooms</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="chat-rooms home-preview-rooms">
-                  <span class="chat-room is-active">
-                    <span class="avatar avatar--2xs"><span class="avatar-fallback">M</span></span>
-                    <span class="chat-room-body">
-                      <span class="chat-room-row">
-                        <span class="chat-room-name">Palette review</span>
+                <span class="home-card-title">Chat rooms</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="chat-rooms home-preview-rooms">
+                    <span class="chat-room is-active">
+                      <span class="avatar avatar--2xs"><span class="avatar-fallback">M</span></span>
+                      <span class="chat-room-body">
+                        <span class="chat-room-row">
+                          <span class="chat-room-name">Palette review</span>
+                        </span>
+                        <span class="chat-room-preview">Can you check the palette?</span>
                       </span>
-                      <span class="chat-room-preview">Can you check the palette?</span>
                     </span>
-                  </span>
-                  <span class="chat-room">
-                    <span class="avatar avatar--2xs"><span class="avatar-fallback">J</span></span>
-                    <span class="chat-room-body">
-                      <span class="chat-room-name">Jun</span>
+                    <span class="chat-room">
+                      <span class="avatar avatar--2xs"><span class="avatar-fallback">J</span></span>
+                      <span class="chat-room-body">
+                        <span class="chat-room-name">Jun</span>
+                      </span>
                     </span>
                   </span>
                 </span>
-              </span>
             </a>
             <a href="/messages" class="home-card" data-section="messages">
-              <span class="home-card-title">Messages</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="chat-log home-preview-chat">
-                  <span class="chat-message">
-                    <span class="avatar avatar--2xs"><span class="avatar-fallback">M</span></span>
-                    <span class="chat-message-text">Check the palette?</span>
-                  </span>
-                  <span class="chat-message chat-message--self">
-                    <span class="avatar avatar--2xs"><span class="avatar-fallback">G</span></span>
-                    <span class="chat-message-text">On it.</span>
+                <span class="home-card-title">Messages</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="chat-log home-preview-chat">
+                    <span class="chat-message">
+                      <span class="avatar avatar--2xs"><span class="avatar-fallback">M</span></span>
+                      <span class="chat-message-text">Check the palette?</span>
+                    </span>
+                    <span class="chat-message chat-message--self">
+                      <span class="avatar avatar--2xs"><span class="avatar-fallback">G</span></span>
+                      <span class="chat-message-text">On it.</span>
+                    </span>
                   </span>
                 </span>
-              </span>
             </a>
             <a href="/composition" class="home-card" data-section="composition">
-              <span class="home-card-title">Composition</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="home-preview-composition">
-                  <span class="chat-suggestions">
-                    <span class="btn btn--2xs btn--subtle">I’ll take a look</span>
-                  </span>
-                  <span class="text-input-group home-preview-composer">
-                    <span class="input">Message</span>
-                    <span class="btn btn--xs btn--default">Send</span>
+                <span class="home-card-title">Composition</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-composition">
+                    <span class="chat-suggestions">
+                      <span class="btn btn--2xs btn--subtle">I’ll take a look</span>
+                    </span>
+                    <span class="text-input-group home-preview-composer">
+                      <span class="input">Message</span>
+                      <span class="btn btn--xs btn--default">Send</span>
+                    </span>
                   </span>
                 </span>
-              </span>
             </a>
           </div>
         </div>
 
         <div class="home-index-group">
-          <h3 class="home-index-label">Visualization</h3>
+          <h3 class="home-index-label"><a href="/data" data-section="data">Data</a></h3>
           <div class="home-index-grid">
-            <a href="/content-block" class="home-card" data-section="content-block">
-              <span class="home-card-title">Content Block</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="content-block content-block--row content-block--s">
-                  <span class="content-block-media"></span>
-                  <span class="content-block-body">
-                    <span class="content-block-title">Title</span>
-                    <span class="content-block-meta">
-                      <span class="content-block-date">2026-07-09</span>
-                    </span>
-                  </span>
-                </span>
-              </span>
-            </a>
             <a href="/table" class="home-card" data-section="table">
-              <span class="home-card-title">Table</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <table class="table home-preview-table">
-                  <tbody>
-                    <tr><td>Name</td><td>Status</td></tr>
-                    <tr><td>Alpha</td><td>Active</td></tr>
-                  </tbody>
-                </table>
-              </span>
+                <span class="home-card-title">Table</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <table class="table home-preview-table">
+                    <tbody>
+                      <tr><td>Name</td><td>Status</td></tr>
+                      <tr><td>Alpha</td><td>Active</td></tr>
+                    </tbody>
+                  </table>
+                </span>
             </a>
             <a href="/timeline" class="home-card" data-section="timeline">
-              <span class="home-card-title">Timeline</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="timeline timeline--minimal home-preview-timeline" style="--timeline-ticks: 3;">
-                  <span class="timeline-row">
-                    <span class="timeline-label">Plan</span>
-                    <span class="timeline-track">
-                      <span class="timeline-bar" style="--bar-start: 10%; --bar-end: 70%;">
-                        <span class="timeline-bar-label">Q1 – Q3</span>
+                <span class="home-card-title">Timeline</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="timeline timeline--minimal home-preview-timeline" style="--timeline-ticks: 3;">
+                    <span class="timeline-row">
+                      <span class="timeline-label">Plan</span>
+                      <span class="timeline-track">
+                        <span class="timeline-bar" style="--bar-start: 10%; --bar-end: 70%;">
+                          <span class="timeline-bar-label">Q1 – Q3</span>
+                        </span>
                       </span>
                     </span>
                   </span>
                 </span>
-              </span>
             </a>
             <a href="/calendar" class="home-card" data-section="calendar">
-              <span class="home-card-title">Calendar</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="calendar home-preview-calendar">
-                  <span class="calendar-weekdays">
-                    <span class="calendar-weekday">S</span>
-                    <span class="calendar-weekday">M</span>
-                    <span class="calendar-weekday">T</span>
-                    <span class="calendar-weekday">W</span>
-                    <span class="calendar-weekday">T</span>
-                    <span class="calendar-weekday">F</span>
-                    <span class="calendar-weekday">S</span>
-                  </span>
-                  <span class="calendar-grid">
-                    <span class="calendar-day calendar-day--outside"><span class="calendar-day-number">31</span></span>
-                    <span class="calendar-day"><span class="calendar-day-number">1</span></span>
-                    <span class="calendar-day"><span class="calendar-day-number">2</span></span>
-                    <span class="calendar-day is-today"><span class="calendar-day-number">3</span></span>
-                    <span class="calendar-day"><span class="calendar-day-number">4</span></span>
-                    <span class="calendar-day"><span class="calendar-day-number">5</span></span>
-                    <span class="calendar-day"><span class="calendar-day-number">6</span></span>
+                <span class="home-card-title">Calendar</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="calendar home-preview-calendar">
+                    <span class="calendar-weekdays">
+                      <span class="calendar-weekday">S</span>
+                      <span class="calendar-weekday">M</span>
+                      <span class="calendar-weekday">T</span>
+                      <span class="calendar-weekday">W</span>
+                      <span class="calendar-weekday">T</span>
+                      <span class="calendar-weekday">F</span>
+                      <span class="calendar-weekday">S</span>
+                    </span>
+                    <span class="calendar-grid">
+                      <span class="calendar-day calendar-day--outside"><span class="calendar-day-number">31</span></span>
+                      <span class="calendar-day"><span class="calendar-day-number">1</span></span>
+                      <span class="calendar-day"><span class="calendar-day-number">2</span></span>
+                      <span class="calendar-day is-today"><span class="calendar-day-number">3</span></span>
+                      <span class="calendar-day"><span class="calendar-day-number">4</span></span>
+                      <span class="calendar-day"><span class="calendar-day-number">5</span></span>
+                      <span class="calendar-day"><span class="calendar-day-number">6</span></span>
+                    </span>
                   </span>
                 </span>
-              </span>
             </a>
             <a href="/graph" class="home-card" data-section="graph">
-              <span class="home-card-title">Graph</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="graph graph--bar graph--vertical home-preview-graph" style="--graph-ticks: 3; --graph-plot-height: 2.5rem;">
-                  <span class="graph-plot">
-                    <span class="graph-grid"></span>
-                    <span class="graph-bars">
-                      <span class="graph-col">
-                        <span class="graph-bar graph-bar--muted" style="--bar-size: 45%;"></span>
-                      </span>
-                      <span class="graph-col">
-                        <span class="graph-bar graph-bar--accent" style="--bar-size: 100%;"></span>
-                      </span>
-                      <span class="graph-col">
-                        <span class="graph-bar graph-bar--muted" style="--bar-size: 65%;"></span>
+                <span class="home-card-title">Graph</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="graph graph--bar graph--vertical home-preview-graph" style="--graph-ticks: 3; --graph-plot-height: 2.5rem;">
+                    <span class="graph-plot">
+                      <span class="graph-grid"></span>
+                      <span class="graph-bars">
+                        <span class="graph-col">
+                          <span class="graph-bar graph-bar--muted" style="--bar-size: 45%;"></span>
+                        </span>
+                        <span class="graph-col">
+                          <span class="graph-bar graph-bar--accent" style="--bar-size: 100%;"></span>
+                        </span>
+                        <span class="graph-col">
+                          <span class="graph-bar graph-bar--muted" style="--bar-size: 65%;"></span>
+                        </span>
                       </span>
                     </span>
                   </span>
                 </span>
-              </span>
             </a>
           </div>
         </div>
 
         <div class="home-index-group">
-          <h3 class="home-index-label">Patterns</h3>
+          <h3 class="home-index-label"><a href="/patterns" data-section="patterns">Patterns</a></h3>
           <div class="home-index-grid">
             <a href="/app-frame" class="home-card" data-section="app-frame">
-              <span class="home-card-title">App frame</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="home-preview-app-frame">
-                  <span class="home-preview-app-frame-side"></span>
-                  <span class="home-preview-app-frame-main">
-                    <span class="home-preview-app-frame-bar"></span>
-                    <span class="home-preview-app-frame-body"></span>
+                <span class="home-card-title">App frame</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-app-frame">
+                    <span class="home-preview-app-frame-side"></span>
+                    <span class="home-preview-app-frame-main">
+                      <span class="home-preview-app-frame-bar"></span>
+                      <span class="home-preview-app-frame-body"></span>
+                    </span>
+                    <span class="home-preview-app-frame-side home-preview-app-frame-side--right"></span>
                   </span>
-                  <span class="home-preview-app-frame-side home-preview-app-frame-side--right"></span>
                 </span>
-              </span>
             </a>
-            <a href="/mockup" class="home-card" data-section="mockup">
-              <span class="home-card-title">Mockup</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="home-preview-mockups">
-                  <span class="mockup mockup--phone home-preview-mockup"><span class="mockup-screen"></span></span>
-                  <span class="mockup mockup--tablet home-preview-mockup"><span class="mockup-screen"></span></span>
-                  <span class="mockup mockup--desktop home-preview-mockup"><span class="mockup-bar"></span><span class="mockup-screen"></span></span>
+            <a href="/panel" class="home-card" data-section="panel">
+                <span class="home-card-title">Panel</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-panel">
+                    <span class="home-preview-panel-side"></span>
+                    <span class="home-preview-panel-main"></span>
+                    <span class="home-preview-panel-side home-preview-panel-side--right"></span>
+                  </span>
                 </span>
-              </span>
             </a>
-            <a href="/edge-fade" class="home-card" data-section="edge-fade">
-              <span class="home-card-title">Edge fade</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="home-preview-edge-fade">
-                  <span class="home-preview-edge-fade-row"></span>
-                  <span class="home-preview-edge-fade-row"></span>
-                  <span class="home-preview-edge-fade-row"></span>
-                </span>
-              </span>
-            </a>
-            <a href="/float" class="home-card" data-section="float">
-              <span class="home-card-title">Float</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="home-preview-float">
-                  <span class="home-preview-float-window">
-                    <span class="datetime-input input home-preview-datetime">
-                      <span class="datetime-placeholder">Jun 2025</span>
-                      <i class="ph ph-calendar datetime-icon" aria-hidden="true"></i>
+            <a href="/content-block" class="home-card" data-section="content-block">
+                <span class="home-card-title">Content Block</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="content-block content-block--row content-block--s">
+                    <span class="content-block-media"></span>
+                    <span class="content-block-body">
+                      <span class="content-block-title">Title</span>
+                      <span class="content-block-meta">
+                        <span class="content-block-date">2026-07-09</span>
+                      </span>
                     </span>
                   </span>
-                  <span class="home-preview-float-tip">Tip</span>
                 </span>
-              </span>
+            </a>
+            <a href="/mockup" class="home-card" data-section="mockup">
+                <span class="home-card-title">Mockup</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-mockups">
+                    <span class="mockup mockup--phone home-preview-mockup"><span class="mockup-screen"></span></span>
+                    <span class="mockup mockup--tablet home-preview-mockup"><span class="mockup-screen"></span></span>
+                    <span class="mockup mockup--desktop home-preview-mockup"><span class="mockup-bar"></span><span class="mockup-screen"></span></span>
+                  </span>
+                </span>
+            </a>
+            <a href="/edge-fade" class="home-card" data-section="edge-fade">
+                <span class="home-card-title">Edge fade</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-edge-fade">
+                    <span class="home-preview-edge-fade-row"></span>
+                    <span class="home-preview-edge-fade-row"></span>
+                    <span class="home-preview-edge-fade-row"></span>
+                  </span>
+                </span>
+            </a>
+            <a href="/float" class="home-card" data-section="float">
+                <span class="home-card-title">Float</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-float">
+                    <span class="home-preview-float-window">
+                      <span class="datetime-input input home-preview-datetime">
+                        <span class="datetime-placeholder">Jun 2025</span>
+                        <i class="ph ph-calendar datetime-icon" aria-hidden="true"></i>
+                      </span>
+                    </span>
+                    <span class="home-preview-float-tip">Tip</span>
+                  </span>
+                </span>
             </a>
             <a href="/keyboard" class="home-card" data-section="keyboard">
-              <span class="home-card-title">Keyboard</span>
-              <span class="home-card-preview" aria-hidden="true">
-                <span class="home-preview-keyboard">
-                  <span class="btn btn--2xs btn--default">Save</span>
-                  <span class="toggle-switch home-preview-toggle"></span>
-                  <span class="link">Docs</span>
+                <span class="home-card-title">Focus</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-keyboard">
+                    <span class="btn btn--2xs btn--default">Save</span>
+                    <span class="toggle-switch home-preview-toggle"></span>
+                    <span class="link">Docs</span>
+                  </span>
                 </span>
-              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Foundation ── -->
+    <section class="section" id="foundation">
+      <h2 class="section-label">Foundation</h2>
+      <p class="type-paragraph">Tokens and assets every screen starts from: color, type, space, motion, the page grid, icons, and stand-in photos.</p>
+
+      <div class="home-index">
+        <div class="home-index-group">
+          <div class="home-index-grid">
+            <a href="/colors" class="home-card" data-section="colors">
+                <span class="home-card-title">Colors</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-swatches">
+                    <span class="home-preview-swatch home-preview-swatch--black"></span>
+                    <span class="home-preview-swatch home-preview-swatch--gray"></span>
+                    <span class="home-preview-swatch home-preview-swatch--light-gray"></span>
+                    <span class="home-preview-swatch home-preview-swatch--green"></span>
+                    <span class="home-preview-swatch home-preview-swatch--blue"></span>
+                  </span>
+                </span>
+            </a>
+            <a href="/typography" class="home-card" data-section="typography">
+                <span class="home-card-title">Typography</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-type">
+                    <span class="font-size-sample font-size-sample--s">Aa</span>
+                    <span class="font-size-sample font-size-sample--m">Aa</span>
+                  </span>
+                </span>
+            </a>
+            <a href="/measure" class="home-card" data-section="measure">
+                <span class="home-card-title">Measure</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-measure">
+                    <span class="spacing-bar spacing-bar--xs"></span>
+                    <span class="spacing-bar spacing-bar--s"></span>
+                    <span class="spacing-bar spacing-bar--m"></span>
+                  </span>
+                </span>
+            </a>
+            <a href="/motion" class="home-card" data-section="motion">
+                <span class="home-card-title">Motion</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-motion"><span></span><span></span><span></span></span>
+                </span>
+            </a>
+            <a href="/layout" class="home-card" data-section="layout">
+                <span class="home-card-title">Layout</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-columns">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </span>
+                </span>
+            </a>
+            <a href="/icons" class="home-card" data-section="icons">
+                <span class="home-card-title">Icons</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-icons">
+                    <i class="ph ph-house icon--m" aria-hidden="true"></i>
+                    <i class="ph ph-gear icon--m" aria-hidden="true"></i>
+                    <i class="ph ph-magnifying-glass icon--m" aria-hidden="true"></i>
+                  </span>
+                </span>
+            </a>
+            <a href="/graphics" class="home-card" data-section="graphics">
+                <span class="home-card-title">Graphics</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-photo img-placeholder">
+                    <img src="reference/photos/camp.jpg" alt="">
+                  </span>
+                </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Basics ── -->
+    <section class="section" id="basics">
+      <h2 class="section-label">Basics</h2>
+      <p class="type-paragraph">Small pieces that sit on almost every screen: panels, actions, labels, code, status, progress, and people.</p>
+
+      <div class="home-index">
+        <div class="home-index-group">
+          <div class="home-index-grid">
+            <a href="/box" class="home-card" data-section="box">
+                <span class="home-card-title">Box</span>
+                <span class="home-card-preview home-card-preview--text" aria-hidden="true">Notes from the spring review.</span>
+            </a>
+            <a href="/button" class="home-card" data-section="button">
+                <span class="home-card-title">Button</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="btn btn--xs btn--accent">Save</span>
+                </span>
+            </a>
+            <a href="/tag" class="home-card" data-section="tag">
+                <span class="home-card-title">Tag</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="tag tag--xs">Design</span>
+                </span>
+            </a>
+            <a href="/code" class="home-card" data-section="code">
+                <span class="home-card-title">Code</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="code code--xs">token</span>
+                </span>
+            </a>
+            <a href="/status-chip" class="home-card" data-section="status-chip">
+                <span class="home-card-title">Status Chip</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="status-chip status-chip--affirm">
+                    <span class="status-chip-dot" aria-hidden="true"></span>
+                    <span class="status-chip-label">Active</span>
+                  </span>
+                </span>
+            </a>
+            <a href="/pairs" class="home-card" data-section="pairs">
+                <span class="home-card-title">Pairs</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="pairs">
+                    <span class="pairs-body">
+                      <span class="pair">
+                        <span class="pair-key">John Doe</span>
+                        <span class="pair-value">2026-03</span>
+                      </span>
+                      <span class="pair">
+                        <span class="pair-key">Jane Doe</span>
+                        <span class="pair-value">2026-04</span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+            <a href="/mention" class="home-card" data-section="mention">
+                <span class="home-card-title">Mention</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="mention mention--xs">
+                    <span class="mention-label">@gwenzhir</span>
+                  </span>
+                </span>
+            </a>
+            <a href="/avatar" class="home-card" data-section="avatar">
+                <span class="home-card-title">Avatar</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="avatar avatar--s"><span class="avatar-fallback">G</span></span>
+                </span>
+            </a>
+            <a href="/profile" class="home-card" data-section="profile">
+                <span class="home-card-title">Profile</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="profile-item profile-item--xs">
+                    <span class="avatar avatar--xs"><span class="avatar-fallback">G</span></span>
+                    <span class="profile-item-body">
+                      <span class="profile-item-name">gwenzhir</span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+            <a href="/app-icon" class="home-card" data-section="app-icon">
+                <span class="home-card-title">App Icon</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="app-icon app-icon--s"><i class="ph ph-bounding-box" aria-hidden="true"></i></span>
+                </span>
+            </a>
+            <a href="/progress" class="home-card" data-section="progress">
+                <span class="home-card-title">Progress</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="progress home-preview-progress" style="--progress: 40%;">
+                    <span class="progress-track">
+                      <span class="progress-fill"></span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+            <a href="/spinner" class="home-card" data-section="spinner">
+                <span class="home-card-title">Spinner</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="spinner spinner--m"></span>
+                </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Controls ── -->
+    <section class="section" id="controls">
+      <h2 class="section-label">Controls</h2>
+      <p class="type-paragraph">Controls people use to choose, type, and adjust a value.</p>
+
+      <div class="home-index">
+        <div class="home-index-group">
+          <div class="home-index-grid">
+            <a href="/toggle" class="home-card" data-section="toggle">
+                <span class="home-card-title">Toggle</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="toggle-switch home-preview-toggle"></span>
+                </span>
+            </a>
+            <a href="/rating" class="home-card" data-section="rating">
+                <span class="home-card-title">Rating</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="rating">
+                    <span class="rating-star rating-star--on"><i class="ph ph-star icon--m" aria-hidden="true"></i></span>
+                    <span class="rating-star rating-star--on"><i class="ph ph-star icon--m" aria-hidden="true"></i></span>
+                    <span class="rating-star rating-star--on"><i class="ph ph-star icon--m" aria-hidden="true"></i></span>
+                    <span class="rating-star"><i class="ph ph-star icon--m" aria-hidden="true"></i></span>
+                    <span class="rating-star"><i class="ph ph-star icon--m" aria-hidden="true"></i></span>
+                  </span>
+                </span>
+            </a>
+            <a href="/slider" class="home-card" data-section="slider">
+                <span class="home-card-title">Slider</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="slider home-preview-slider" style="--slider-min: 20%; --slider-max: 70%;">
+                    <span class="slider-track"><span class="slider-fill"></span></span>
+                  </span>
+                </span>
+            </a>
+            <a href="/text-input" class="home-card" data-section="text-input">
+                <span class="home-card-title">Text Input</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="text-input home-preview-field">
+                    <i class="ph ph-magnifying-glass text-input-icon" aria-hidden="true"></i>
+                    <input class="input" type="search" placeholder="Search" tabindex="-1" readonly>
+                  </span>
+                </span>
+            </a>
+            <a href="/form" class="home-card" data-section="form">
+                <span class="home-card-title">Form</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="control-row home-preview-control">
+                    <input class="checkbox" type="checkbox" checked tabindex="-1">
+                    Remember me
+                  </span>
+                </span>
+            </a>
+            <a href="/settings-list" class="home-card" data-section="settings-list">
+                <span class="home-card-title">Settings list</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="settings-list home-preview-settings">
+                    <span class="settings-item">
+                      <span class="settings-item-copy"><span class="field-label">Mentions</span></span>
+                      <span class="settings-item-control"><input class="toggle-switch" type="checkbox" checked tabindex="-1"></span>
+                    </span>
+                    <span class="settings-item">
+                      <span class="settings-item-copy"><span class="field-label">Plan</span></span>
+                      <span class="settings-item-control"><span class="settings-item-value">Studio</span></span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+            <a href="/datetime" class="home-card" data-section="datetime">
+                <span class="home-card-title">Datetime</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="datetime-input input home-preview-datetime">
+                    <span class="datetime-placeholder">Jun 10, 2026</span>
+                    <i class="ph ph-calendar datetime-icon" aria-hidden="true"></i>
+                  </span>
+                </span>
+            </a>
+            <a href="/dropdown" class="home-card" data-section="dropdown">
+                <span class="home-card-title">Dropdown</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-dropdown">
+                    <span class="btn btn--2xs btn--default">Open</span>
+                    <span class="menu home-preview-dropdown-menu">
+                      <span class="menu-item">Profile</span>
+                      <span class="menu-item">Sign out</span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+            <a href="/filter" class="home-card" data-section="filter">
+                <span class="home-card-title">Filter</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="filter-rule-chip home-preview-filter">
+                    <span class="filter-rule-trigger">
+                      <span class="filter-rule-property">Status</span>
+                      <span class="filter-rule-value">Active</span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+            <a href="/player" class="home-card" data-section="player">
+                <span class="home-card-title">Player</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="player home-preview-player">
+                    <span class="btn btn--2xs btn--default btn--icon">
+                      <i class="ph ph-play icon--s" aria-hidden="true"></i>
+                    </span>
+                    <span class="progress" style="--progress: 35%;">
+                      <span class="progress-track">
+                        <span class="progress-fill"></span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Navigation ── -->
+    <section class="section" id="navigation">
+      <h2 class="section-label">Navigation</h2>
+      <p class="type-paragraph">Ways to move through a product: in-page tabs, menus, bars, the sidebar, and the quiet page end.</p>
+
+      <div class="home-index">
+        <div class="home-index-group">
+          <div class="home-index-grid">
+            <a href="/tabs" class="home-card" data-section="tabs">
+                <span class="home-card-title">Tabs</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="tabs home-preview-tabs">
+                    <span class="tab is-active">Overview</span>
+                    <span class="tab">Activity</span>
+                  </span>
+                </span>
+            </a>
+            <a href="/menu" class="home-card" data-section="menu">
+                <span class="home-card-title">Menu</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="menu home-preview-menu">
+                    <span class="menu-item is-active">Overview</span>
+                    <span class="menu-item">Settings</span>
+                  </span>
+                </span>
+            </a>
+            <a href="/navbar" class="home-card" data-section="navbar">
+                <span class="home-card-title">Nav bar</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="navbar home-preview-navbar">
+                    <span class="navbar-brand">
+                      <i class="ph ph-bounding-box" aria-hidden="true"></i>
+                      <span class="navbar-brand-name">Basement</span>
+                    </span>
+                    <span class="navbar-nav">
+                      <span class="navbar-item is-active">Overview</span>
+                      <span class="navbar-item">Docs</span>
+                    </span>
+                    <span class="navbar-end">
+                      <span class="navbar-item navbar-item--icon"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></span>
+                      <span class="navbar-item navbar-item--icon"><i class="ph ph-bell" aria-hidden="true"></i></span>
+                      <span class="avatar avatar--2xs"><span class="avatar-fallback">G</span></span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+            <a href="/tab-bar" class="home-card" data-section="tab-bar">
+                <span class="home-card-title">Tab bar</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="tab-bar home-preview-tab-bar">
+                    <span class="tab-bar-item" aria-current="page">
+                      <span class="tab-bar-icon">
+                        <i class="ph ph-house"></i>
+                        <i class="ph ph-fill ph-house"></i>
+                      </span>
+                    </span>
+                    <span class="tab-bar-item">
+                      <span class="tab-bar-icon">
+                        <i class="ph ph-map-trifold"></i>
+                      </span>
+                    </span>
+                    <span class="tab-bar-item">
+                      <span class="tab-bar-icon">
+                        <i class="ph ph-newspaper"></i>
+                        <span class="tab-bar-badge">3</span>
+                      </span>
+                    </span>
+                    <span class="tab-bar-item">
+                      <span class="tab-bar-icon">
+                        <i class="ph ph-archive"></i>
+                      </span>
+                    </span>
+                    <span class="tab-bar-item">
+                      <span class="tab-bar-icon">
+                        <i class="ph ph-calendar"></i>
+                        <span class="tab-bar-badge"></span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+            <a href="/sidebar" class="home-card" data-section="sidebar">
+                <span class="home-card-title">Sidebar</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-sidebar">
+                    <span class="sidebar-item is-active">Overview</span>
+                    <span class="sidebar-item">Settings</span>
+                  </span>
+                </span>
+            </a>
+            <a href="/footer" class="home-card" data-section="footer">
+                <span class="home-card-title">Footer</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="footer home-preview-footer">
+                    <span class="footer-copy">© 2026 Basement</span>
+                    <span class="footer-nav">
+                      <span class="footer-link">Privacy</span>
+                      <span class="footer-link">Terms</span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Overlay ── -->
+    <section class="section" id="overlay">
+      <h2 class="section-label">Overlay</h2>
+      <p class="type-paragraph">Surfaces that sit above the page: a tip, a dialog, a sheet, a short status, and an inline prompt.</p>
+
+      <div class="home-index">
+        <div class="home-index-group">
+          <div class="home-index-grid">
+            <a href="/tooltip" class="home-card" data-section="tooltip">
+                <span class="home-card-title">Tooltip</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="tooltip tooltip--top home-preview-tooltip">
+                    <span class="btn btn--2xs btn--default">Hover</span>
+                    <span class="tooltip-content" role="tooltip">Helpful hint</span>
+                  </span>
+                </span>
+            </a>
+            <a href="/dialog" class="home-card" data-section="dialog">
+                <span class="home-card-title">Dialog</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-dialog">
+                    <span class="home-preview-dialog-scrim"></span>
+                    <span class="dialog home-preview-dialog-panel">
+                      <span class="dialog-body">
+                        <span class="dialog-description">Confirm this action?</span>
+                      </span>
+                      <span class="dialog-actions">
+                        <span class="btn btn--2xs btn--accent">Confirm</span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+            <a href="/sheet" class="home-card" data-section="sheet">
+                <span class="home-card-title">Sheet</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-sheet">
+                    <span class="home-preview-sheet-panel">
+                      <span class="home-preview-sheet-line"></span>
+                      <span class="home-preview-sheet-line home-preview-sheet-line--short"></span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+            <a href="/toast" class="home-card" data-section="toast">
+                <span class="home-card-title">Toast</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="toast home-preview-toast">Changes saved</span>
+                </span>
+            </a>
+            <a href="/prompt" class="home-card" data-section="prompt">
+                <span class="home-card-title">Prompt</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="prompt home-preview-prompt">
+                    <span class="prompt-body">
+                      <span class="prompt-description">Save before leaving?</span>
+                    </span>
+                    <span class="prompt-actions">
+                      <span class="btn btn--2xs btn--accent">Save</span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Feedback ── -->
+    <section class="section" id="feedback">
+      <h2 class="section-label">Feedback</h2>
+      <p class="type-paragraph">What happened, and what still needs a look: an alert on the page, and a feed of activity.</p>
+
+      <div class="home-index">
+        <div class="home-index-group">
+          <div class="home-index-grid">
+            <a href="/alert" class="home-card" data-section="alert">
+                <span class="home-card-title">Alert</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="alert alert--affirm home-preview-alert">
+                    <i class="ph ph-check-circle alert-icon" aria-hidden="true"></i>
+                    <span class="alert-description">Changes saved.</span>
+                  </span>
+                </span>
+            </a>
+            <a href="/activity" class="home-card" data-section="activity">
+                <span class="home-card-title">Activity</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="activity home-preview-activity">
+                    <span class="activity-item is-unread">
+                      <span class="avatar avatar--2xs"><span class="avatar-fallback">M</span></span>
+                      <span class="activity-body">
+                        <span class="activity-text"><span class="activity-actor">Mina</span> mentioned you</span>
+                      </span>
+                    </span>
+                    <span class="activity-item">
+                      <span class="avatar avatar--2xs"><span class="avatar-fallback">J</span></span>
+                      <span class="activity-body">
+                        <span class="activity-text"><span class="activity-actor">Jun</span> commented</span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Chat ── -->
+    <section class="section" id="chat">
+      <h2 class="section-label">Chat</h2>
+      <p class="type-paragraph">Conversation chrome: the room list, the notes in a thread, and the field for the next note.</p>
+
+      <div class="home-index">
+        <div class="home-index-group">
+          <div class="home-index-grid">
+            <a href="/chat-rooms" class="home-card" data-section="chat-rooms">
+                <span class="home-card-title">Chat rooms</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="chat-rooms home-preview-rooms">
+                    <span class="chat-room is-active">
+                      <span class="avatar avatar--2xs"><span class="avatar-fallback">M</span></span>
+                      <span class="chat-room-body">
+                        <span class="chat-room-row">
+                          <span class="chat-room-name">Palette review</span>
+                        </span>
+                        <span class="chat-room-preview">Can you check the palette?</span>
+                      </span>
+                    </span>
+                    <span class="chat-room">
+                      <span class="avatar avatar--2xs"><span class="avatar-fallback">J</span></span>
+                      <span class="chat-room-body">
+                        <span class="chat-room-name">Jun</span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+            <a href="/messages" class="home-card" data-section="messages">
+                <span class="home-card-title">Messages</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="chat-log home-preview-chat">
+                    <span class="chat-message">
+                      <span class="avatar avatar--2xs"><span class="avatar-fallback">M</span></span>
+                      <span class="chat-message-text">Check the palette?</span>
+                    </span>
+                    <span class="chat-message chat-message--self">
+                      <span class="avatar avatar--2xs"><span class="avatar-fallback">G</span></span>
+                      <span class="chat-message-text">On it.</span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+            <a href="/composition" class="home-card" data-section="composition">
+                <span class="home-card-title">Composition</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-composition">
+                    <span class="chat-suggestions">
+                      <span class="btn btn--2xs btn--subtle">I’ll take a look</span>
+                    </span>
+                    <span class="text-input-group home-preview-composer">
+                      <span class="input">Message</span>
+                      <span class="btn btn--xs btn--default">Send</span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Data ── -->
+    <section class="section" id="data">
+      <h2 class="section-label">Data</h2>
+      <p class="type-paragraph">Records, time, and numbers: tables, timelines, calendars, and graphs.</p>
+
+      <div class="home-index">
+        <div class="home-index-group">
+          <div class="home-index-grid">
+            <a href="/table" class="home-card" data-section="table">
+                <span class="home-card-title">Table</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <table class="table home-preview-table">
+                    <tbody>
+                      <tr><td>Name</td><td>Status</td></tr>
+                      <tr><td>Alpha</td><td>Active</td></tr>
+                    </tbody>
+                  </table>
+                </span>
+            </a>
+            <a href="/timeline" class="home-card" data-section="timeline">
+                <span class="home-card-title">Timeline</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="timeline timeline--minimal home-preview-timeline" style="--timeline-ticks: 3;">
+                    <span class="timeline-row">
+                      <span class="timeline-label">Plan</span>
+                      <span class="timeline-track">
+                        <span class="timeline-bar" style="--bar-start: 10%; --bar-end: 70%;">
+                          <span class="timeline-bar-label">Q1 – Q3</span>
+                        </span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+            <a href="/calendar" class="home-card" data-section="calendar">
+                <span class="home-card-title">Calendar</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="calendar home-preview-calendar">
+                    <span class="calendar-weekdays">
+                      <span class="calendar-weekday">S</span>
+                      <span class="calendar-weekday">M</span>
+                      <span class="calendar-weekday">T</span>
+                      <span class="calendar-weekday">W</span>
+                      <span class="calendar-weekday">T</span>
+                      <span class="calendar-weekday">F</span>
+                      <span class="calendar-weekday">S</span>
+                    </span>
+                    <span class="calendar-grid">
+                      <span class="calendar-day calendar-day--outside"><span class="calendar-day-number">31</span></span>
+                      <span class="calendar-day"><span class="calendar-day-number">1</span></span>
+                      <span class="calendar-day"><span class="calendar-day-number">2</span></span>
+                      <span class="calendar-day is-today"><span class="calendar-day-number">3</span></span>
+                      <span class="calendar-day"><span class="calendar-day-number">4</span></span>
+                      <span class="calendar-day"><span class="calendar-day-number">5</span></span>
+                      <span class="calendar-day"><span class="calendar-day-number">6</span></span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+            <a href="/graph" class="home-card" data-section="graph">
+                <span class="home-card-title">Graph</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="graph graph--bar graph--vertical home-preview-graph" style="--graph-ticks: 3; --graph-plot-height: 2.5rem;">
+                    <span class="graph-plot">
+                      <span class="graph-grid"></span>
+                      <span class="graph-bars">
+                        <span class="graph-col">
+                          <span class="graph-bar graph-bar--muted" style="--bar-size: 45%;"></span>
+                        </span>
+                        <span class="graph-col">
+                          <span class="graph-bar graph-bar--accent" style="--bar-size: 100%;"></span>
+                        </span>
+                        <span class="graph-col">
+                          <span class="graph-bar graph-bar--muted" style="--bar-size: 65%;"></span>
+                        </span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Patterns ── -->
+    <section class="section" id="patterns">
+      <h2 class="section-label">Patterns</h2>
+      <p class="type-paragraph">Larger arrangements: a tool frame, a side panel, written content, a device mockup, and the helpers those screens use.</p>
+
+      <div class="home-index">
+        <div class="home-index-group">
+          <div class="home-index-grid">
+            <a href="/app-frame" class="home-card" data-section="app-frame">
+                <span class="home-card-title">App frame</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-app-frame">
+                    <span class="home-preview-app-frame-side"></span>
+                    <span class="home-preview-app-frame-main">
+                      <span class="home-preview-app-frame-bar"></span>
+                      <span class="home-preview-app-frame-body"></span>
+                    </span>
+                    <span class="home-preview-app-frame-side home-preview-app-frame-side--right"></span>
+                  </span>
+                </span>
+            </a>
+            <a href="/panel" class="home-card" data-section="panel">
+                <span class="home-card-title">Panel</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-panel">
+                    <span class="home-preview-panel-side"></span>
+                    <span class="home-preview-panel-main"></span>
+                    <span class="home-preview-panel-side home-preview-panel-side--right"></span>
+                  </span>
+                </span>
+            </a>
+            <a href="/content-block" class="home-card" data-section="content-block">
+                <span class="home-card-title">Content Block</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="content-block content-block--row content-block--s">
+                    <span class="content-block-media"></span>
+                    <span class="content-block-body">
+                      <span class="content-block-title">Title</span>
+                      <span class="content-block-meta">
+                        <span class="content-block-date">2026-07-09</span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+            </a>
+            <a href="/mockup" class="home-card" data-section="mockup">
+                <span class="home-card-title">Mockup</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-mockups">
+                    <span class="mockup mockup--phone home-preview-mockup"><span class="mockup-screen"></span></span>
+                    <span class="mockup mockup--tablet home-preview-mockup"><span class="mockup-screen"></span></span>
+                    <span class="mockup mockup--desktop home-preview-mockup"><span class="mockup-bar"></span><span class="mockup-screen"></span></span>
+                  </span>
+                </span>
+            </a>
+            <a href="/edge-fade" class="home-card" data-section="edge-fade">
+                <span class="home-card-title">Edge fade</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-edge-fade">
+                    <span class="home-preview-edge-fade-row"></span>
+                    <span class="home-preview-edge-fade-row"></span>
+                    <span class="home-preview-edge-fade-row"></span>
+                  </span>
+                </span>
+            </a>
+            <a href="/float" class="home-card" data-section="float">
+                <span class="home-card-title">Float</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-float">
+                    <span class="home-preview-float-window">
+                      <span class="datetime-input input home-preview-datetime">
+                        <span class="datetime-placeholder">Jun 2025</span>
+                        <i class="ph ph-calendar datetime-icon" aria-hidden="true"></i>
+                      </span>
+                    </span>
+                    <span class="home-preview-float-tip">Tip</span>
+                  </span>
+                </span>
+            </a>
+            <a href="/keyboard" class="home-card" data-section="keyboard">
+                <span class="home-card-title">Focus</span>
+                <span class="home-card-preview" aria-hidden="true">
+                  <span class="home-preview-keyboard">
+                    <span class="btn btn--2xs btn--default">Save</span>
+                    <span class="toggle-switch home-preview-toggle"></span>
+                    <span class="link">Docs</span>
+                  </span>
+                </span>
             </a>
           </div>
         </div>
@@ -15572,8 +16386,8 @@ console.log(label);</code></pre>
     </section>
 
     <section class="section section--component" id="keyboard">
-      <h2 class="section-label">Keyboard</h2>
-      <p class="type-paragraph">Tab moves between controls, Return presses them, and arrow keys move a resize handle. The focus ring shows for keyboard focus, not for clicks.</p>
+      <h2 class="section-label">Focus</h2>
+      <p class="type-paragraph">Tab moves between controls, Return presses them, and arrow keys move a resize handle. The focus ring shows for keyboard focus, not for clicks. The on-screen keyboard drawing is on Mockup.</p>
 
       <div class="border-group">
         <h3 class="subsection-label">Tab and Return</h3>
