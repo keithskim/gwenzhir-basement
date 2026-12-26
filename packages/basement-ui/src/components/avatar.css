@@ -1,4 +1,13 @@
+/* Avatar — portrait, initials, or a fallback icon. Circle by default.
+   Squircle is a superellipse (Lamé curve, n = 4), masked so the photo,
+   initials, and fallback icon share one outline. Where masks are missing,
+   the squircle falls back to a rounded square. */
+
 .avatar {
+  --avatar-badge-size: 0.625rem;
+  --avatar-notice-size: 0.375rem;
+  --avatar-squircle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M100.00 50.00L99.95 62.79L99.79 68.06L99.52 72.08L99.14 75.44L98.66 78.35L98.06 80.93L97.35 83.25L96.53 85.36L95.59 87.27L94.54 89.01L93.35 90.60L92.04 92.04L90.60 93.35L89.01 94.54L87.27 95.59L85.36 96.53L83.25 97.35L80.93 98.06L78.35 98.66L75.44 99.14L72.08 99.52L68.06 99.79L62.79 99.95L50.00 100.00L37.21 99.95L31.94 99.79L27.92 99.52L24.56 99.14L21.65 98.66L19.07 98.06L16.75 97.35L14.64 96.53L12.73 95.59L10.99 94.54L9.40 93.35L7.96 92.04L6.65 90.60L5.46 89.01L4.41 87.27L3.47 85.36L2.65 83.25L1.94 80.93L1.34 78.35L0.86 75.44L0.48 72.08L0.21 68.06L0.05 62.79L0.00 50.00L0.05 37.21L0.21 31.94L0.48 27.92L0.86 24.56L1.34 21.65L1.94 19.07L2.65 16.75L3.47 14.64L4.41 12.73L5.46 10.99L6.65 9.40L7.96 7.96L9.40 6.65L10.99 5.46L12.73 4.41L14.64 3.47L16.75 2.65L19.07 1.94L21.65 1.34L24.56 0.86L27.92 0.48L31.94 0.21L37.21 0.05L50.00 0.00L62.79 0.05L68.06 0.21L72.08 0.48L75.44 0.86L78.35 1.34L80.93 1.94L83.25 2.65L85.36 3.47L87.27 4.41L89.01 5.46L90.60 6.65L92.04 7.96L93.35 9.40L94.54 10.99L95.59 12.73L96.53 14.64L97.35 16.75L98.06 19.07L98.66 21.65L99.14 24.56L99.52 27.92L99.79 31.94L99.95 37.21Z'/%3E%3C/svg%3E");
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -8,17 +17,254 @@
   border-radius: 50%;
   background: var(--theme-bg-subtle);
   border: var(--hairline) solid var(--theme-border);
-  overflow: hidden;
+  overflow: visible;
   flex-shrink: 0;
+  color: var(--theme-fg-secondary);
+  vertical-align: middle;
+}
+
+.avatar--squircle {
+  border-radius: var(--border-radius-s);
 }
 
 .avatar-fallback {
   font-size: var(--font-size-2xs);
   line-height: 1;
   color: var(--theme-fg-secondary);
+  letter-spacing: 0;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.avatar-image,
+.avatar > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+}
+
+.avatar > img[hidden],
+.avatar-image[hidden] {
+  display: none;
+}
+
+.avatar > .ph,
+.avatar > .ph-fill {
+  font-size: 0.75rem;
+  line-height: 1;
+  color: inherit;
+}
+
+/* A shown photo covers the portrait. Initials or the icon return only when the image fails. */
+.avatar:has(> img:not([hidden])) > .avatar-fallback,
+.avatar:has(> .avatar-image:not([hidden])) > .avatar-fallback,
+.avatar:has(> .avatar-photo > img:not([hidden])) > .avatar-fallback,
+.avatar:has(> img:not([hidden])) > .ph,
+.avatar:has(> .avatar-image:not([hidden])) > .ph,
+.avatar:has(> .avatar-photo > img:not([hidden])) > .ph,
+.avatar:has(> img:not([hidden])) > .ph-fill,
+.avatar:has(> .avatar-image:not([hidden])) > .ph-fill,
+.avatar:has(> .avatar-photo > img:not([hidden])) > .ph-fill {
+  display: none;
+}
+
+/* Photo plate. Keeps a dither filter off the avatar border and surface. */
+.avatar-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--theme-bg-subtle);
+}
+
+.avatar-photo > img,
+.avatar-photo > .avatar-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+}
+
+.avatar-photo:has(> img[hidden]),
+.avatar-photo:has(> .avatar-image[hidden]) {
+  display: none;
+}
+
+/* Multiply dither needs a light surface. On a dark page, paint the same tile without it. */
+html.is-dark .avatar-photo.img-placeholder--dither {
+  mix-blend-mode: normal;
+}
+
+/* Role badge and notice sit on the corner, outside the portrait clip. */
+.avatar-badge,
+.avatar-notice {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--theme-fg);
+  color: var(--theme-bg);
+  border: var(--hairline) solid var(--theme-bg);
+  border-radius: 50%;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.avatar-badge {
+  right: 0;
+  bottom: 0;
+  width: var(--avatar-badge-size);
+  height: var(--avatar-badge-size);
+  transform: translate(22%, 22%);
+}
+
+.avatar > .avatar-badge > .ph,
+.avatar > .avatar-badge > .ph-fill {
+  font-size: calc(var(--avatar-badge-size) * 0.56);
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  color: inherit;
+}
+
+.avatar-notice {
+  top: 0;
+  right: 0;
+  min-width: var(--avatar-notice-size);
+  height: var(--avatar-notice-size);
+  padding-inline: 0.15em;
+  overflow: hidden;
+  font-size: calc(var(--avatar-notice-size) * 0.7);
+  font-variant-numeric: lining-nums proportional-nums;
+  transform: translate(28%, -28%);
+}
+
+.avatar-notice:empty {
+  width: var(--avatar-notice-size);
+  padding: 0;
+}
+
+.avatar-notice:not(:empty) {
+  min-width: calc(var(--avatar-notice-size) * 1.7);
+  height: calc(var(--avatar-notice-size) * 1.7);
+  font-size: calc(var(--avatar-notice-size) * 1.05);
+}
+
+.avatar--squircle .avatar-badge {
+  transform: translate(6%, 6%);
+}
+
+.avatar--squircle .avatar-notice {
+  transform: translate(12%, -12%);
+}
+
+@supports ((mask-image: url("#")) or (-webkit-mask-image: url("#"))) {
+  .avatar--squircle {
+    border-radius: 0;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .avatar--squircle::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: var(--theme-bg-subtle);
+    -webkit-mask-image: var(--avatar-squircle);
+    mask-image: var(--avatar-squircle);
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    pointer-events: none;
+  }
+
+  /* Hairline ring follows the superellipse, including the corners the old inset shadow lost. */
+  .avatar--squircle::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--theme-border);
+    -webkit-mask-image: var(--avatar-squircle), var(--avatar-squircle);
+    mask-image: var(--avatar-squircle), var(--avatar-squircle);
+    -webkit-mask-size: 100% 100%, calc(100% - 2 * var(--hairline)) calc(100% - 2 * var(--hairline));
+    mask-size: 100% 100%, calc(100% - 2 * var(--hairline)) calc(100% - 2 * var(--hairline));
+    -webkit-mask-position: center, center;
+    mask-position: center, center;
+    -webkit-mask-repeat: no-repeat, no-repeat;
+    mask-repeat: no-repeat, no-repeat;
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .avatar--squircle > .avatar-fallback {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-mask-image: var(--avatar-squircle);
+    mask-image: var(--avatar-squircle);
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  /* Solar draws the glyph with its own mask. Leave that mask alone;
+     the portrait mask, or the centered icon size, keeps it inside. */
+  .avatar--squircle > .ph,
+  .avatar--squircle > .ph-fill {
+    position: relative;
+    z-index: 0;
+  }
+
+  .avatar--squircle > img,
+  .avatar--squircle > .avatar-image,
+  .avatar--squircle > .avatar-photo {
+    z-index: 0;
+    border-radius: 0;
+    -webkit-mask-image: var(--avatar-squircle);
+    mask-image: var(--avatar-squircle);
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  .avatar--squircle > .avatar-badge,
+  .avatar--squircle > .avatar-notice {
+    z-index: 2;
+  }
+
+  /* No badge: mask the portrait itself so a dithered sample keeps its tile. */
+  .avatar--squircle:not(:has(.avatar-badge, .avatar-notice)) {
+    -webkit-mask-image: var(--avatar-squircle);
+    mask-image: var(--avatar-squircle);
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
 }
 
 .avatar--2xs {
+  --avatar-badge-size: 0.5rem;
+  --avatar-notice-size: 0.375rem;
   width: 0.75rem;
   height: 0.75rem;
 }
@@ -27,21 +273,55 @@
   font-size: var(--font-size-2xs);
 }
 
+.avatar--2xs .avatar-fallback--pair {
+  font-size: 0.375rem;
+}
+
+.avatar--2xs > .ph,
+.avatar--2xs > .ph-fill {
+  font-size: 0.5rem;
+}
+
 .avatar--xs {
+  --avatar-badge-size: 0.625rem;
+  --avatar-notice-size: 0.4375rem;
   width: var(--size-xs);
   height: var(--size-xs);
 }
 
+.avatar--xs > .ph,
+.avatar--xs > .ph-fill {
+  font-size: 0.625rem;
+}
+
+.avatar--xs .avatar-fallback--pair {
+  font-size: 0.5rem;
+}
+
 .avatar--s {
+  --avatar-badge-size: 0.625rem;
+  --avatar-notice-size: 0.4375rem;
   width: 1.25rem;
   height: 1.25rem;
+}
+
+.avatar--s.avatar--squircle,
+.avatar--m.avatar--squircle {
+  border-radius: var(--border-radius-m);
 }
 
 .avatar--s .avatar-fallback {
   font-size: var(--font-size-xs);
 }
 
+.avatar--s > .ph,
+.avatar--s > .ph-fill {
+  font-size: 0.75rem;
+}
+
 .avatar--m {
+  --avatar-badge-size: 0.75rem;
+  --avatar-notice-size: 0.5rem;
   width: 1.5rem;
   height: 1.5rem;
 }
@@ -50,11 +330,102 @@
   font-size: var(--font-size-s);
 }
 
+.avatar--m .avatar-fallback--pair {
+  font-size: var(--font-size-hxs);
+}
+
+.avatar--m > .ph,
+.avatar--m > .ph-fill {
+  font-size: 1rem;
+}
+
 .avatar--l {
+  --avatar-badge-size: 0.875rem;
+  --avatar-notice-size: 0.5625rem;
   width: 2rem;
   height: 2rem;
 }
 
+.avatar--l.avatar--squircle {
+  border-radius: var(--border-radius-m);
+}
+
+.avatar--xl.avatar--squircle,
+.avatar--2xl.avatar--squircle {
+  border-radius: var(--border-radius-l);
+}
+
 .avatar--l .avatar-fallback {
   font-size: var(--font-size-s);
+}
+
+.avatar--l > .ph,
+.avatar--l > .ph-fill {
+  font-size: 1.25rem;
+}
+
+.avatar--xl {
+  --avatar-badge-size: 1.125rem;
+  --avatar-notice-size: 0.6875rem;
+  width: 3rem;
+  height: 3rem;
+}
+
+.avatar--xl .avatar-fallback {
+  font-size: var(--font-size-hs);
+}
+
+.avatar--xl > .ph,
+.avatar--xl > .ph-fill {
+  font-size: 1.5rem;
+}
+
+.avatar--2xl {
+  --avatar-badge-size: 1.375rem;
+  --avatar-notice-size: 0.8125rem;
+  width: var(--size-m);
+  height: var(--size-m);
+}
+
+.avatar--2xl .avatar-fallback {
+  font-size: var(--font-size-m);
+}
+
+.avatar--2xl > .ph,
+.avatar--2xl > .ph-fill {
+  font-size: 2.25rem;
+}
+
+/* Size rules above target the portrait icon. Keep the role icon inside the badge. */
+.avatar > .avatar-badge > .ph,
+.avatar > .avatar-badge > .ph-fill {
+  font-size: calc(var(--avatar-badge-size) * 0.56);
+}
+
+@supports ((mask-image: url("#")) or (-webkit-mask-image: url("#"))) {
+  .avatar--squircle,
+  .avatar--s.avatar--squircle,
+  .avatar--m.avatar--squircle,
+  .avatar--l.avatar--squircle,
+  .avatar--xl.avatar--squircle,
+  .avatar--2xl.avatar--squircle {
+    border-radius: 0;
+  }
+}
+
+/* Circle clips the photo to the circle. Overflow stays visible when a badge hangs off the corner. */
+.avatar:not(.avatar--squircle):not(:has(.avatar-badge, .avatar-notice)) {
+  overflow: hidden;
+}
+
+.avatar:not(.avatar--squircle) > img,
+.avatar:not(.avatar--squircle) > .avatar-image,
+.avatar:not(.avatar--squircle) > .avatar-photo {
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+/* Dither sets overflow hidden. A badge still has to clear the corner. */
+.avatar.img-placeholder--dither:has(.avatar-badge, .avatar-notice) {
+  overflow: visible;
 }

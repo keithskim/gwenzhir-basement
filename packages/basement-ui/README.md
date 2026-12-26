@@ -75,6 +75,7 @@ Optional IIFE helpers expose `window.Basement*` APIs. Load order matters for flo
 <script src="path/to/basement-ui/src/patterns/workspace.js" defer></script>
 <script src="path/to/basement-ui/src/components/timeline-axis.js" defer></script>
 <script src="path/to/basement-ui/src/components/graph-density.js" defer></script>
+<script src="path/to/basement-ui/src/components/avatar.js" defer></script>
 ```
 
 | Script | API | Role |
@@ -100,6 +101,7 @@ Optional IIFE helpers expose `window.Basement*` APIs. Load order matters for flo
 | `workspace.js` | `BasementWorkspace` | List/detail at a narrow container; Back restores the selected row. The app owns selection. |
 | `timeline-axis.js` | `BasementTimeline` | Skip/span axis labels |
 | `graph-density.js` | `BasementGraphDensity` | Compact labels + horizontal scroll for dense lines |
+| `avatar.js` | `BasementAvatar` | Hides a failed Avatar image so initials or the fallback icon stay visible, and marks a two-letter fallback so it stays inside the smallest sizes. `init(root)` and `refresh(root)` wire avatars that appear later. |
 
 **Theme** — Load `theme.js` in `<head>`. Put `data-theme-toggle` on an icon button with Moon and Sun icons (see Button in the reference). Toggles `html.is-dark`, shows Moon in light and Sun in dark, and remembers the choice; until then it follows `prefers-color-scheme`.
 
@@ -170,6 +172,8 @@ function usePresentedSheet(open: boolean) {
 **Composition** — `.chat-composer` is the field under a thread. `.chat-composer-bar` keeps leading and trailing actions on the end of a growing field so Send stays visible. The field grows a line at a time up to `--chat-composer-lines` (5), then scrolls; `composer.js` does the sizing where `field-sizing` is unsupported. `.chat-suggestions` is a wrapping row of short reply chips; `.chat-suggestions--rail` is a single-line scroller. `.chat-log[data-follow-latest]` keeps the newest note in view only while the reader is at the bottom. `.screen` is the same header / scrolling body / bottom bar for a settings form. The frame follows `--visual-viewport-height`, so the last field and the bottom action stay reachable when the software keyboard shrinks the visual viewport. `--keyboard-inset` is the covered height for apps that pad their own chrome. `.chat-frame` places Chat rooms beside a thread. Chrome only — apps own sending and delivery.
 
 **Activity** — `.activity` is a feed of events and notifications. Each `.activity-item` is a row: leading Avatar or `.activity-icon`, actor plus action, time, optional preview, optional unread dot. `.is-unread` uses the same highlight as a current Chat room. `.activity-group` / `.activity-group-label` cluster by day. `.activity--compact` tightens padding. Nested in a Menu (bell dropdown) the list drops its own frame. Chrome only — apps own delivery. Click-to-read is for apps to wire.
+
+**Avatar** — `.avatar` is a square portrait. Default is a circle; `.avatar--squircle` is a superellipse (a true squircle), not a rounded square. The photo, initials, and fallback icon share that outline. Where CSS masks are missing, the squircle falls back to a rounded square. Sizes `.avatar--2xs` / `--xs` / `--s` / `--m` / `--l` / `--xl` / `--2xl` (default XS). Put a photo in `.avatar-image` (cropped to fill, centered). A dithered stand-in goes in `.avatar-photo.img-placeholder--dither` so the filter stays off the border. Initials go in `.avatar-fallback` and show only when there is no photo, or the image fails. The markup chooses one letter or two; size does not change the letters. With neither, use a Solar icon such as `ph-user`. A failed image hides and the initials or icon show; load `avatar.js` for that, and so two letters stay inside 2XS, XS, and M. `.avatar-badge` is a corner badge with an icon, for a role such as admin or owner. `.avatar-notice` is a corner dot, or a count when it has text. Both scale with the avatar and sit on circle and squircle. Label a meaningful avatar with `role="img"` and `aria-label`. Hide a decorative one with `aria-hidden="true"` when the name is already beside it.
 
 **Profile** — `.profile-item` pairs Avatar with a name and an optional second-line `.profile-item-meta`. Sizes `.profile-item--xs` / `--s` / `--m` / `--l` (default XS) change padding only; Avatar size is independent. With meta or a Tag, use a larger Avatar by default. A Tag on the meta line keeps the same line height as plain meta.
 
