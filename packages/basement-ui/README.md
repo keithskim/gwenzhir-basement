@@ -153,7 +153,7 @@ function usePresentedSheet(open: boolean) {
 
 **Dropdown** — `.dropdown` wraps a `.dropdown-trigger` and a `.menu` panel. Load `dropdown.js` after `float.js`. Placement: `dropdown--end` / `dropdown--center`, or `data-dropdown-align`. Side flyout: `dropdown--side` or `data-dropdown-placement="end"|"start"`. `data-dropdown-placement="top"` prefers a menu above a bottom-edge trigger; a tall menu scrolls so the first and last items stay reachable. A popover uses `data-dropdown-kind="popover"` and `.popover-panel` with prose and links; Tab moves through those links. If the anchor scrolls out of the clamp box, Float closes the panel. Sidebar items default to a side flyout. Tabs overflow builds its own control and is not auto-wired. Choosing an item writes `data-value` on the root (`data-value` on the item, otherwise its label). `BasementDropdown.getValue(root)` reads that choice after a re-render. Put the visible label in `.dropdown-label` if the helper should restore it.
 
-**Tooltip** — `.tooltip` with `.tooltip-content`. Placement: `.tooltip--top` / `--right` / `--bottom` / `--left`. Sizes `.tooltip--2xs` / `--xs` / `--s` / `--m` / `--l` (default 2XS) change type, padding, max width, and space between blocks. Copy uses compact leading (`.type-compact`: size + 0.25rem). Copy may include `strong` / `em`, `.code`, `.link`, compact Tags, and `ul` / `ol` (use a `div` for the tip when it contains a list). A long note can mix a title, several paragraphs, and a list — pair it with S, M, or L. The tip stays black-on-white so nested chrome does not follow the page theme. Load `tooltip.js` after `float.js` so a formatted tip stays open while the pointer moves onto a link.
+**Tooltip** — `.tooltip` with `.tooltip-content`. Placement: `.tooltip--top` / `--right` / `--bottom` / `--left`. Sizes `.tooltip--2xs` / `--xs` / `--s` / `--m` / `--l` (default 2XS) change type, padding, max width, and space between blocks. Copy uses compact leading (`.type-compact`: size + 0.25rem). Copy may include `strong` / `em`, `.code`, `.link`, compact Tags, and `ul` / `ol` (use a `div` for the tip when it contains a list). A long note can mix a title, several paragraphs, and a list — pair it with S, M, or L. The tip stays black-on-white so nested chrome does not follow the page theme. Load `tooltip.js` after `float.js` so a formatted tip stays open while the pointer moves onto a link. `data-tooltip-tap` on the root is for a help trigger with no action of its own: a tap opens the tip above the trigger, and a second tap or a tap elsewhere closes it.
 
 **Slider** — `.slider` is a track with a draggable thumb. Add a second `.slider-input` (and `.slider--range`) for a min–max span. `.slider--stepped` draws tick marks from the input’s `min` / `max` / `step`; add `.slider--labels` for a value under each stop. Optional `.slider-value` shows the live number at the end. Load `slider.js` to paint the fill, ticks, and values; keep thumbs from crossing; and sync number fields inside `.filter-range` (and the Filter chip label when the slider is in a criterion). Click the track to jump the nearest thumb.
 
@@ -184,6 +184,54 @@ function usePresentedSheet(open: boolean) {
 **Table columns** — `.table--selectable`, `.num`, and `.col-narrow` keep their current behavior. `.col-narrow` stays content-sized (`width: 1%`). `.table--columns` uses a shared fixed layout so sibling tables with the same column roles line up. Roles: `.col-flex` takes the remaining width; `.col-date`, `.col-amount`, `.col-status`, `.col-meta`, and `.col-fixed` use `--table-col-*` tokens (override on the table). Keep an empty cell in the row so later columns do not shift; `.col-keep` marks that kept column. Fixed columns do not grow for a long value; text truncates on one line. The flexible column may wrap.
 
 **List row** — `.list-row` is a row with `.list-row-icon` and `.list-row-title` on the start and `.list-row-trail` on the end. Trailing items sit in a small gap (`--list-row-gap`). Use a `button` or an `a`. The title takes the space between; trailing items stay on the end and do not wrap under the title unless the title itself wraps.
+
+**Settings list** — `.settings-list` is a `ul` of `.settings-item` rows. Each row is a `.settings-item-copy` (label, optional description, optional tooltip) and a `.settings-item-control` that holds one control. CSS only; the control keeps its own markup and helper. `.settings` stacks sections and caps the width at `--settings-max-width` (44rem). `.settings-section` is a `.settings-section-heading` (`.settings-section-title`, optional `.field-hint`) above a list. Lists are ruled; add `.box` to the list for a lined panel.
+
+```html
+<div class="settings">
+  <section class="settings-section" aria-labelledby="general">
+    <div class="settings-section-heading">
+      <h2 class="settings-section-title" id="general">General</h2>
+      <p class="field-hint">Everyone in the workspace sees these.</p>
+    </div>
+    <ul class="settings-list" role="list">
+      <li class="settings-item">
+        <div class="settings-item-copy">
+          <label class="field-label" for="digest">Weekly digest</label>
+          <p class="field-hint" id="digest-hint">One email with open work and what changed.</p>
+        </div>
+        <div class="settings-item-control">
+          <input class="toggle-switch" id="digest" type="checkbox" role="switch" aria-describedby="digest-hint">
+        </div>
+      </li>
+      <li class="settings-item">
+        <div class="settings-item-copy">
+          <div class="settings-item-heading">
+            <span class="field-label" id="theme-label">Theme</span>
+            <span class="tooltip" data-tooltip-tap>
+              <button type="button" class="tooltip-trigger btn btn--2xs btn--ghost btn--icon btn--round" aria-label="About theme" aria-describedby="theme-tip">
+                <i class="ph ph-question icon--s" aria-hidden="true"></i>
+              </button>
+              <span class="tooltip-content" id="theme-tip" role="tooltip">System follows this device.</span>
+            </span>
+          </div>
+        </div>
+        <div class="settings-item-control">
+          <fieldset class="segmented-select" role="radiogroup" aria-labelledby="theme-label">…</fieldset>
+        </div>
+      </li>
+    </ul>
+  </section>
+</div>
+```
+
+*Choosing a control.* Text or a number: `.input`, or `.text-input` with an icon or button. On or off: `.toggle-switch`. Two to four short choices: `.segmented-select`; in a row its choice wears the active outline of Tabs. Five or more choices, or long ones: `.dropdown` with a `.btn--subtle` trigger and a `.dropdown-label`. A day: `.datetime`. A rough amount: `.slider`. An action: `.btn--subtle`. Read only: `.settings-item-value`, alone or beside a button in a `.cluster`. Long text: `.textarea` in a `.settings-item--stacked` row, which keeps the control on its own line.
+
+*Layout.* Text, dropdown, date, segmented, and slider controls share `--settings-control-width` (12rem) so both edges line up; a segmented control grows past it when its labels need more. Everything else hugs the end edge. The first label line centers on the control with or without a description. A field moves below its label and fills the line when the label would have less than `--settings-label-min` (14rem); toggles and short buttons stay beside it. On a coarse pointer controls are 2.75rem tall, and toggles and tooltip triggers answer a 2.75rem square. Set the custom properties on `.settings-list`.
+
+*States.* `.is-disabled` on the row dims the label; disable the control as well. The description stays readable, so use it for the reason. `.is-invalid` colors the control border; put a `.settings-item-error` after the control in the same slot and set `aria-invalid` on a text field.
+
+*Accessibility.* Tie the label with `for`, or with `aria-labelledby` for a segmented control, dropdown, or date (point a dropdown or date at the label and its value). Point `aria-describedby` at the description and the error. A tooltip only adds background: requirements, consequences, and errors belong in the description.
 
 **Text input** — Compact type on a fine pointer. On a coarse pointer, fields use `--input-touch-size` (1rem) so focusing a field does not zoom the page.
 

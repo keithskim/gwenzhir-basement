@@ -1,6 +1,9 @@
 /**
  * Wire `.tooltip` triggers through BasementFloat (hover / keyboard focus / Escape).
  * Pointer click focus does not keep the tip open — only :hover and :focus-visible do.
+ * `data-tooltip-tap` on the root is for a help trigger that has no action of its own:
+ * a tap opens the tip, and a second tap or a tap elsewhere closes it. It opens above, clear of
+ * the description that usually sits under the label.
  * Marks wired roots with data-basement-float="tooltip" so CSS hover does not double-show.
  */
 (function () {
@@ -17,19 +20,28 @@
         content.classList.add('tooltip-content--' + size);
       }
     });
+    var tap = el.hasAttribute('data-tooltip-tap');
     var open = false;
+    var openAtPress = false;
     var hideTimer = 0;
+
+    var pressOutside = function (event) {
+      if (!trigger.contains(event.target) && !content.contains(event.target)) hide();
+    };
 
     var show = function () {
       clearTimeout(hideTimer);
       if (open) return;
       open = true;
+      if (tap) document.addEventListener('pointerdown', pressOutside);
       window.BasementFloat.open({
         anchor: trigger,
         panel: content,
         mode: 'tooltip',
+        placement: tap ? 'top' : 'bottom',
         onClose: function () {
           open = false;
+          document.removeEventListener('pointerdown', pressOutside);
         },
       });
     };
@@ -67,7 +79,17 @@
         if (trigger.matches(':focus-visible')) show();
       });
     });
+    // Touch fires mouseenter before click, so the press records what the tap started from.
+    trigger.addEventListener('pointerdown', function (event) {
+      openAtPress = open && event.pointerType !== 'mouse';
+    });
     trigger.addEventListener('click', function () {
+      if (tap) {
+        if (openAtPress) hide();
+        else show();
+        openAtPress = false;
+        return;
+      }
       // Selected / pressed toggles keep focus; dismiss tip for pointer users.
       requestAnimationFrame(function () {
         if (!trigger.matches(':focus-visible')) hide();

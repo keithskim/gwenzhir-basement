@@ -84,11 +84,11 @@
     caret-color: transparent;
   }
 
-  :is(.box, .field, .text-input, .text-input-group, .invisible-input, .chat-composer, label):has(> :is(.input, .textarea):focus:placeholder-shown) {
+  :is(.box, .field, .settings-item-control, .text-input, .text-input-group, .invisible-input, .chat-composer, label):has(> :is(.input, .textarea):focus:placeholder-shown) {
     position: relative;
   }
 
-  :is(.box, .field, .text-input, .text-input-group, .invisible-input, .chat-composer, label):has(> :is(.input, .textarea):focus:placeholder-shown)::after {
+  :is(.box, .field, .settings-item-control, .text-input, .text-input-group, .invisible-input, .chat-composer, label):has(> :is(.input, .textarea):focus:placeholder-shown)::after {
     content: "";
     position: absolute;
     z-index: 2;
@@ -107,7 +107,7 @@
     left: anchor(left);
   }
 
-  :is(.box, .field, .chat-composer, label):has(> .textarea:focus:placeholder-shown)::after {
+  :is(.box, .field, .settings-item-control, .chat-composer, label):has(> .textarea:focus:placeholder-shown)::after {
     top: calc(anchor(top) + var(--spacing-xs));
     transform: none;
   }
@@ -138,7 +138,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(.box, .field, .text-input, .text-input-group, .invisible-input, .chat-composer, label):has(> :is(.input, .textarea):focus:placeholder-shown)::after {
+  :is(.box, .field, .settings-item-control, .text-input, .text-input-group, .invisible-input, .chat-composer, label):has(> :is(.input, .textarea):focus:placeholder-shown)::after {
     animation: none;
     opacity: 1;
   }
