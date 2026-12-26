@@ -92,6 +92,7 @@
         <a href="/menu" class="sidebar-item" data-section="menu">Menu<span class="tag tag--counter" aria-label="New">N</span></a>
         <a href="/dropdown" class="sidebar-item" data-section="dropdown">Dropdown</a>
         <a href="/navbar" class="sidebar-item" data-section="navbar">Nav bar<span class="tag tag--counter" aria-label="New">N</span></a>
+        <a href="/tab-bar" class="sidebar-item" data-section="tab-bar">Tab bar<span class="tag tag--counter" aria-label="New">N</span></a>
         <a href="/sidebar" class="sidebar-item" data-section="sidebar">Sidebar<span class="tag tag--counter" aria-label="New">N</span></a>
         <a href="/panel" class="sidebar-item" data-section="panel">Panel<span class="tag tag--counter" aria-label="New">N</span></a>
         <a href="/footer" class="sidebar-item" data-section="footer">Footer<span class="tag tag--counter" aria-label="New">N</span></a>
@@ -476,6 +477,41 @@
                     <span class="navbar-item navbar-item--icon"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></span>
                     <span class="navbar-item navbar-item--icon"><i class="ph ph-bell" aria-hidden="true"></i></span>
                     <span class="avatar avatar--2xs"><span class="avatar-fallback">G</span></span>
+                  </span>
+                </span>
+              </span>
+            </a>
+            <a href="/tab-bar" class="home-card" data-section="tab-bar">
+              <span class="home-card-title">Tab bar</span>
+              <span class="home-card-preview" aria-hidden="true">
+                <span class="tab-bar home-preview-tab-bar">
+                  <span class="tab-bar-item" aria-current="page">
+                    <span class="tab-bar-icon">
+                      <i class="ph ph-house"></i>
+                      <i class="ph ph-fill ph-house"></i>
+                    </span>
+                  </span>
+                  <span class="tab-bar-item">
+                    <span class="tab-bar-icon">
+                      <i class="ph ph-map-trifold"></i>
+                    </span>
+                  </span>
+                  <span class="tab-bar-item">
+                    <span class="tab-bar-icon">
+                      <i class="ph ph-newspaper"></i>
+                      <span class="tab-bar-badge">3</span>
+                    </span>
+                  </span>
+                  <span class="tab-bar-item">
+                    <span class="tab-bar-icon">
+                      <i class="ph ph-archive"></i>
+                    </span>
+                  </span>
+                  <span class="tab-bar-item">
+                    <span class="tab-bar-icon">
+                      <i class="ph ph-calendar"></i>
+                      <span class="tab-bar-badge"></span>
+                    </span>
                   </span>
                 </span>
               </span>
@@ -8473,6 +8509,261 @@ console.log(label);</code></pre>
             <div class="sample-meta">
               <span class="sample-meta-label">With secondary menus</span>
               <span class="sample-meta-detail">Destinations open short or organized menus</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Tab bar ── -->
+    <section class="section section--component" id="tab-bar">
+      <h2 class="section-label">Tab bar</h2>
+      <p class="type-paragraph">Bottom destinations for a phone-width app. Icons are the default; add a short label under each icon when the place needs a name. The current page uses the foreground color and a Bold Solar icon. The app pins the bar and handles routing.</p>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Types</h3>
+        <div class="type-sample-list">
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <div class="tab-bar-preview tab-bar-preview--light">
+                <nav class="tab-bar" aria-label="Field station">
+                  <a class="tab-bar-item" href="/tab-bar" aria-current="page" aria-label="Camp">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-house"></i>
+                      <i class="ph ph-fill ph-house"></i>
+                    </span>
+                  </a>
+                  <a class="tab-bar-item" href="/tab-bar" aria-label="Trails">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-map-trifold"></i>
+                      <i class="ph ph-fill ph-map-trifold"></i>
+                    </span>
+                  </a>
+                  <a class="tab-bar-item" href="/tab-bar" aria-label="Journal, 3 unread notes">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-newspaper"></i>
+                      <i class="ph ph-fill ph-newspaper"></i>
+                      <span class="tab-bar-badge">3</span>
+                    </span>
+                  </a>
+                  <a class="tab-bar-item" href="/tab-bar" aria-label="Specimens">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-archive"></i>
+                      <i class="ph ph-fill ph-archive"></i>
+                    </span>
+                  </a>
+                  <a class="tab-bar-item" href="/tab-bar" aria-label="Almanac, a new season note">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-calendar"></i>
+                      <i class="ph ph-fill ph-calendar"></i>
+                      <span class="tab-bar-badge"></span>
+                    </span>
+                  </a>
+                </nav>
+              </div>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Icon only</span>
+              <span class="sample-meta-detail">A count on Journal, a dot on Almanac</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <div class="tab-bar-preview tab-bar-preview--light">
+                <nav class="tab-bar" aria-label="Field station, labeled">
+                  <a class="tab-bar-item" href="/tab-bar" aria-current="page">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-house"></i>
+                      <i class="ph ph-fill ph-house"></i>
+                    </span>
+                    <span class="tab-bar-label">Camp</span>
+                  </a>
+                  <a class="tab-bar-item" href="/tab-bar">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-map-trifold"></i>
+                      <i class="ph ph-fill ph-map-trifold"></i>
+                    </span>
+                    <span class="tab-bar-label">Trails</span>
+                  </a>
+                  <a class="tab-bar-item" href="/tab-bar">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-newspaper"></i>
+                      <i class="ph ph-fill ph-newspaper"></i>
+                      <span class="tab-bar-badge" aria-hidden="true">3</span>
+                    </span>
+                    <span class="tab-bar-label">Journal</span>
+                    <span class="visually-hidden">, 3 unread notes</span>
+                  </a>
+                  <a class="tab-bar-item" href="/tab-bar">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-archive"></i>
+                      <i class="ph ph-fill ph-archive"></i>
+                    </span>
+                    <span class="tab-bar-label">Specimens</span>
+                  </a>
+                  <a class="tab-bar-item" href="/tab-bar">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-calendar"></i>
+                      <i class="ph ph-fill ph-calendar"></i>
+                      <span class="tab-bar-badge" aria-hidden="true"></span>
+                    </span>
+                    <span class="tab-bar-label">Almanac</span>
+                    <span class="visually-hidden">, a new season note</span>
+                  </a>
+                </nav>
+              </div>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Labeled</span>
+              <span class="sample-meta-detail">The name sits under the icon</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <div class="tab-bar-preview tab-bar-preview--dark">
+                <nav class="tab-bar" aria-label="Field station, dark">
+                  <a class="tab-bar-item" href="/tab-bar" aria-current="page" aria-label="Camp">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-house"></i>
+                      <i class="ph ph-fill ph-house"></i>
+                    </span>
+                  </a>
+                  <a class="tab-bar-item" href="/tab-bar" aria-label="Trails">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-map-trifold"></i>
+                      <i class="ph ph-fill ph-map-trifold"></i>
+                    </span>
+                  </a>
+                  <a class="tab-bar-item" href="/tab-bar" aria-label="Journal, 3 unread notes">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-newspaper"></i>
+                      <i class="ph ph-fill ph-newspaper"></i>
+                      <span class="tab-bar-badge">3</span>
+                    </span>
+                  </a>
+                  <a class="tab-bar-item" href="/tab-bar" aria-label="Specimens">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-archive"></i>
+                      <i class="ph ph-fill ph-archive"></i>
+                    </span>
+                  </a>
+                  <a class="tab-bar-item" href="/tab-bar" aria-label="Almanac, a new season note">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-calendar"></i>
+                      <i class="ph ph-fill ph-calendar"></i>
+                      <span class="tab-bar-badge"></span>
+                    </span>
+                  </a>
+                </nav>
+              </div>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Dark</span>
+              <span class="sample-meta-detail">The same bar on a dark surface</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box">
+              <div class="tab-bar-preview tab-bar-preview--dark">
+                <nav class="tab-bar" aria-label="Field station, labeled dark">
+                  <a class="tab-bar-item" href="/tab-bar" aria-current="page">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-house"></i>
+                      <i class="ph ph-fill ph-house"></i>
+                    </span>
+                    <span class="tab-bar-label">Camp</span>
+                  </a>
+                  <a class="tab-bar-item" href="/tab-bar">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-map-trifold"></i>
+                      <i class="ph ph-fill ph-map-trifold"></i>
+                    </span>
+                    <span class="tab-bar-label">Trails</span>
+                  </a>
+                  <a class="tab-bar-item" href="/tab-bar">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-newspaper"></i>
+                      <i class="ph ph-fill ph-newspaper"></i>
+                      <span class="tab-bar-badge" aria-hidden="true">3</span>
+                    </span>
+                    <span class="tab-bar-label">Journal</span>
+                    <span class="visually-hidden">, 3 unread notes</span>
+                  </a>
+                  <a class="tab-bar-item" href="/tab-bar">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-archive"></i>
+                      <i class="ph ph-fill ph-archive"></i>
+                    </span>
+                    <span class="tab-bar-label">Specimens</span>
+                  </a>
+                  <a class="tab-bar-item" href="/tab-bar">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-calendar"></i>
+                      <i class="ph ph-fill ph-calendar"></i>
+                      <span class="tab-bar-badge" aria-hidden="true"></span>
+                    </span>
+                    <span class="tab-bar-label">Almanac</span>
+                    <span class="visually-hidden">, a new season note</span>
+                  </a>
+                </nav>
+              </div>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Labeled dark</span>
+              <span class="sample-meta-detail">Names on a dark surface</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box sample-box--tab-bar-narrow">
+              <div class="tab-bar-preview tab-bar-preview--light">
+                <nav class="tab-bar" aria-label="Field station, narrow">
+                  <a class="tab-bar-item" href="/tab-bar" aria-current="page">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-house"></i>
+                      <i class="ph ph-fill ph-house"></i>
+                    </span>
+                    <span class="tab-bar-label">Camp</span>
+                  </a>
+                  <a class="tab-bar-item" href="/tab-bar">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-map-trifold"></i>
+                      <i class="ph ph-fill ph-map-trifold"></i>
+                    </span>
+                    <span class="tab-bar-label">Trails</span>
+                  </a>
+                  <a class="tab-bar-item" href="/tab-bar">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-newspaper"></i>
+                      <i class="ph ph-fill ph-newspaper"></i>
+                      <span class="tab-bar-badge" aria-hidden="true">3</span>
+                    </span>
+                    <span class="tab-bar-label">Journal</span>
+                    <span class="visually-hidden">, 3 unread notes</span>
+                  </a>
+                  <a class="tab-bar-item" href="/tab-bar">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-archive"></i>
+                      <i class="ph ph-fill ph-archive"></i>
+                      <span class="tab-bar-badge" aria-hidden="true">99+</span>
+                    </span>
+                    <span class="tab-bar-label">Specimens</span>
+                    <span class="visually-hidden">, 99+ new finds</span>
+                  </a>
+                  <a class="tab-bar-item" href="/tab-bar">
+                    <span class="tab-bar-icon" aria-hidden="true">
+                      <i class="ph ph-calendar"></i>
+                      <i class="ph ph-fill ph-calendar"></i>
+                      <span class="tab-bar-badge" aria-hidden="true"></span>
+                    </span>
+                    <span class="tab-bar-label">Almanac</span>
+                    <span class="visually-hidden">, a new season note</span>
+                  </a>
+                </nav>
+              </div>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Narrow</span>
+              <span class="sample-meta-detail">Long count on Specimens</span>
             </div>
           </div>
         </div>

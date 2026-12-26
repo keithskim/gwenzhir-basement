@@ -546,6 +546,38 @@ html.is-sidebar-locked {
   font-size: 0.625rem;
 }
 
+.home-preview-tab-bar {
+  width: 100%;
+  pointer-events: none;
+  border-top: none;
+}
+
+.home-preview-tab-bar .tab-bar-item {
+  min-height: 1.75rem;
+  padding-block: 0.25rem 0.125rem;
+}
+
+.home-preview-tab-bar .tab-bar-icon,
+.home-preview-tab-bar .tab-bar-icon > .ph,
+.home-preview-tab-bar .tab-bar-icon > .ph-fill {
+  width: 0.875rem;
+  height: 0.875rem;
+  font-size: 0.875rem;
+}
+
+.home-preview-tab-bar .tab-bar-badge {
+  min-width: 0.625rem;
+  height: 0.625rem;
+  font-size: 0.5rem;
+}
+
+.home-preview-tab-bar .tab-bar-badge:empty {
+  width: 0.3rem;
+  min-width: 0.3rem;
+  max-width: 0.3rem;
+  height: 0.3rem;
+}
+
 .home-preview-footer {
   padding-block: 0.25rem;
   padding-inline: 0;
@@ -2714,6 +2746,70 @@ html.is-dark .swatch-face--gray-extra-dark-a { border-color: var(--theme-border)
 
 #navbar .sample-box > .navbar {
   width: 100%;
+}
+
+#tab-bar .type-sample-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--spacing-m) var(--column-gap);
+}
+
+#tab-bar .type-sample-item {
+  display: flex;
+  flex-direction: column;
+  grid-column: auto;
+  width: max-content;
+  max-width: 100%;
+}
+
+#tab-bar .sample-box {
+  width: 21rem;
+  max-width: 100%;
+  min-width: 100%;
+  padding: 0;
+  overflow: hidden;
+}
+
+#tab-bar .sample-box--tab-bar-narrow {
+  width: 18rem;
+}
+
+#tab-bar .sample-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  width: 100%;
+}
+
+#tab-bar .tab-bar-preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  min-height: 4.75rem;
+  background: var(--theme-bg);
+  color: var(--theme-fg);
+}
+
+#tab-bar .tab-bar-preview--light {
+  color-scheme: light;
+  --theme-bg: var(--color-white);
+  --theme-fg: var(--color-black);
+  --theme-fg-secondary: var(--color-dark-gray);
+  --theme-border: var(--color-light-gray);
+  --theme-surface: var(--color-white);
+  --color-light-gray-a: #353E001D;
+}
+
+#tab-bar .tab-bar-preview--dark {
+  color-scheme: dark;
+  --theme-bg: var(--color-black);
+  --theme-fg: var(--color-white);
+  --theme-fg-secondary: var(--color-light-gray);
+  --theme-border: var(--color-dark-gray);
+  --theme-surface: var(--color-black);
+  --color-light-gray-a: #FDFEF7E7;
 }
 
 #footer .type-sample-item {
