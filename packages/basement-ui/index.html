@@ -4523,9 +4523,10 @@
 
       <div class="border-group">
         <h3 class="subsection-label">Radio</h3>
+        <p class="type-paragraph">Choose one option in a group. The default radio marks the choice with a dot. Use the check style when the selected option should show only a check.</p>
         <div class="type-sample-list type-sample-list--compact">
           <div class="type-sample-item">
-            <div class="box sample-box">
+            <div class="box sample-box sample-box--fit">
               <div class="component-stack">
                 <label class="control-row">
                   <input class="radio" type="radio" name="form-plan" value="free" checked>
@@ -4546,7 +4547,7 @@
             </div>
           </div>
           <div class="type-sample-item">
-            <div class="box sample-box">
+            <div class="box sample-box sample-box--fit">
               <label class="control-row">
                 <input class="radio" type="radio" name="form-disabled" disabled>
                 Disabled
@@ -4557,7 +4558,7 @@
             </div>
           </div>
           <div class="type-sample-item">
-            <div class="box sample-box">
+            <div class="box sample-box sample-box--fit">
               <label class="control-row">
                 <input class="radio" type="radio" name="form-shown" data-presentation-state="active">
                 Pressed
@@ -4565,6 +4566,51 @@
             </div>
             <div class="sample-meta">
               <span class="sample-meta-label">Shown</span>
+              <span class="sample-meta-detail">Pressed, before it is selected</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box sample-box--fit">
+              <form class="component-stack" id="form-check-plan">
+                <label class="control-row">
+                  <input class="radio radio--check" type="radio" name="form-check-plan" value="free" checked>
+                  Free
+                </label>
+                <label class="control-row">
+                  <input class="radio radio--check" type="radio" name="form-check-plan" value="pro">
+                  Pro
+                </label>
+                <label class="control-row">
+                  <input class="radio radio--check" type="radio" name="form-check-plan" value="team">
+                  Team
+                </label>
+              </form>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Check</span>
+              <span class="sample-meta-detail">The selected option shows a check</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box sample-box--fit">
+              <label class="control-row">
+                <input class="radio radio--check" type="radio" name="form-check-disabled" checked disabled>
+                Disabled
+              </label>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Check disabled</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box sample-box--fit">
+              <label class="control-row">
+                <input class="radio radio--check" type="radio" name="form-check-shown" data-presentation-state="active">
+                Pressed
+              </label>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Check shown</span>
               <span class="sample-meta-detail">Pressed, before it is selected</span>
             </div>
           </div>
