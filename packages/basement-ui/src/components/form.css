@@ -89,6 +89,24 @@
   opacity: 1;
 }
 
+/* Check style — same radio behavior; the selected control fills and shows the check icon. */
+.radio.radio--check::after {
+  inset: 0.125rem;
+  border-radius: 0;
+  background: var(--theme-bg);
+  -webkit-mask: url("../../vendor/solar/svg/check-bold.svg") center / contain no-repeat;
+  mask: url("../../vendor/solar/svg/check-bold.svg") center / contain no-repeat;
+}
+
+.radio.radio--check:checked {
+  border-color: var(--theme-fg);
+  background: var(--theme-fg);
+}
+
+.control-row:has(> .radio--check:checked) {
+  color: var(--theme-fg);
+}
+
 .checkbox:is(:hover, [data-presentation-state="hover"], :active, [data-presentation-state="active"]):not(:disabled):not(:checked),
 .radio:is(:hover, [data-presentation-state="hover"], :active, [data-presentation-state="active"]):not(:disabled):not(:checked) {
   border-color: var(--color-gray);
