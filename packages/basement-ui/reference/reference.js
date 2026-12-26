@@ -986,6 +986,7 @@ navigateToSection(initialSection, { replace: true });
       browsingPages = false;
       const child = pageMeta.children ? lastChild[page] || null : null;
       paint(page, child, { focus: true, history: true });
+      if (!pageMeta.children) window.BasementPanel?.close(root);
       return;
     }
     const childLink = event.target.closest('[data-sidebar-list="projects"] .sidebar-item[href]');
@@ -994,6 +995,7 @@ navigateToSection(initialSection, { replace: true });
       browsingPages = false;
       const child = paramFromHref(childLink, 'child');
       paint('projects', child, { focus: true, history: true });
+      window.BasementPanel?.close(root);
     }
   });
 

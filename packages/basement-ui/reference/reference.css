@@ -2725,6 +2725,7 @@ html.is-dark .swatch-face--gray-extra-dark-a { border-color: var(--theme-border)
 }
 
 #panel .panel-demo-bar {
+  --panel-toggle-gap: var(--spacing-s);
   display: flex;
   align-items: center;
   gap: var(--spacing-s);

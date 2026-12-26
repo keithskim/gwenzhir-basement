@@ -11,15 +11,16 @@
  *     <main>
  *       <button type="button" class="panel-toggle panel-toggle--left" data-panel-toggle="nav">…</button>
  *     </main>
- *
- * Add panel--collapsible to opt a docked panel into hide/show: panel-close
- * collapses, data-panel-toggle expands. Drawer mode is unchanged.
  *     <aside id="detail" class="panel panel--right panel--drawer panel--resizable">…</aside>
  *     <div class="panel-backdrop" aria-hidden="true"></div>
  *   </div>
  *
  * Add panel--drawer-full for a host-covering drawer (default is a defined slide-in width).
  * CSS decides docked or drawer and sets --panel-mode on the panel; this file reads it.
+ *
+ * Add panel--collapsible so the same two buttons also hide and show the panel while it is
+ * docked. The script adds is-collapsible to its .panel-toggle buttons, and is-tucked while
+ * the docked panel is showing and the button is not needed.
  */
 (function () {
   function hostFor(panel) {
@@ -72,27 +73,72 @@
     return Math.max(min, Math.min(max, widthPx));
   }
 
-  function isDockedCollapsible(panel) {
-    return !!(
-      panel &&
-      panel.classList.contains('panel--collapsible') &&
-      !isDrawer(panel)
-    );
+  function isCollapsible(panel) {
+    return panel.classList.contains('panel--collapsible');
   }
 
-  function syncToggleAria(panel) {
-    var id = panel.id;
-    if (!id) return;
-    var expanded = isDockedCollapsible(panel)
-      ? !panel.classList.contains('is-collapsed')
-      : panel.classList.contains('is-open');
-    document.querySelectorAll('[data-panel-toggle]').forEach(function (btn) {
-      var target = btn.getAttribute('data-panel-toggle') || btn.getAttribute('aria-controls');
-      if (!target) return;
-      target = target.replace(/^#/, '');
-      if (target !== id) return;
-      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+  function targetId(btn, attr) {
+    return (btn.getAttribute(attr) || (attr === 'data-panel-toggle' && btn.getAttribute('aria-controls')) || '')
+      .replace(/^#/, '');
+  }
+
+  /* Buttons outside or inside the panel that name it: data-panel-toggle, -collapse, or -expand. */
+  function controlsFor(panel, attr) {
+    return Array.prototype.filter.call(document.querySelectorAll('[' + attr + ']'), function (btn) {
+      var id = targetId(btn, attr);
+      return id ? document.getElementById(id) === panel : btn.closest('.panel') === panel;
     });
+  }
+
+  function hideButton(panel) {
+    return [panel.querySelector('.panel-close')]
+      .concat(controlsFor(panel, 'data-panel-collapse'))
+      .filter(isShown)[0];
+  }
+
+  function showButton(panel) {
+    return controlsFor(panel, 'data-panel-toggle')
+      .concat(controlsFor(panel, 'data-panel-expand'))
+      .filter(isShown)[0];
+  }
+
+  function isShown(el) {
+    return !!(el && el.getClientRects().length && !el.closest('[inert]'));
+  }
+
+  function focusOn(el) {
+    if (!el || typeof el.focus !== 'function') return;
+    try {
+      el.focus({ preventScroll: true });
+    } catch (err) {
+      el.focus();
+    }
+  }
+
+  function syncControls(panel) {
+    var hidden = isHidden(panel);
+    var tuck = isCollapsible(panel) && !isDrawer(panel) && !hidden;
+    var lostFocus = false;
+    controlsFor(panel, 'data-panel-toggle').forEach(function (btn) {
+      btn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+      if (!btn.classList.contains('panel-toggle')) return;
+      btn.classList.toggle('is-collapsible', isCollapsible(panel));
+      btn.classList.toggle('is-tucked', tuck);
+      if (tuck) {
+        if (btn === document.activeElement) lostFocus = true;
+        btn.setAttribute('inert', '');
+        btn.setAttribute('aria-hidden', 'true');
+      } else if (!btn.hasAttribute('data-basement-overlay-inert')) {
+        btn.removeAttribute('inert');
+        btn.removeAttribute('aria-hidden');
+      }
+    });
+    ['data-panel-collapse', 'data-panel-expand'].forEach(function (attr) {
+      controlsFor(panel, attr).forEach(function (btn) {
+        btn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+      });
+    });
+    if (lostFocus) focusOn(hideButton(panel));
   }
 
   function panelsForHost(host) {
@@ -126,7 +172,8 @@
     var keepers = openPanels.slice();
     host.querySelectorAll('.panel-toggle').forEach(function (btn) {
       if (getComputedStyle(btn).display === 'none') return;
-      keepers.push(btn);
+      var panel = document.getElementById(targetId(btn, 'data-panel-toggle'));
+      if (panel && hostFor(panel) === host) keepers.push(btn);
     });
     var backdrop = host.querySelector(':scope > .panel-backdrop');
     if (backdrop) keepers.push(backdrop);
@@ -172,13 +219,7 @@
         return el.classList && el.classList.contains('panel-toggle');
       })[0] ||
       panel;
-    if (next && typeof next.focus === 'function') {
-      try {
-        next.focus({ preventScroll: true });
-      } catch (err) {
-        next.focus();
-      }
-    }
+    focusOn(next);
   }
 
   function syncHostOpen(host) {
@@ -188,19 +229,6 @@
     });
     host.classList.toggle('is-panel-open', anyOpen);
     syncOverlayInert(host);
-  }
-
-  function toggleFor(panel) {
-    var id = panel && panel.id;
-    if (!id) return null;
-    var found = null;
-    document.querySelectorAll('[data-panel-toggle]').forEach(function (btn) {
-      var target = btn.getAttribute('data-panel-toggle') || btn.getAttribute('aria-controls');
-      if (!target) return;
-      target = target.replace(/^#/, '');
-      if (target === id) found = btn;
-    });
-    return found;
   }
 
   function syncInert(panel) {
@@ -214,128 +242,72 @@
     }
   }
 
-  function restoreFocusIfInside(panel) {
-    var active = document.activeElement;
-    if (!active || !panel.contains(active)) return;
-    var toggle = toggleFor(panel);
-    if (toggle && toggle.getClientRects().length) {
-      toggle.focus();
-      return;
-    }
-    if (typeof active.blur === 'function') active.blur();
+  /* One drawer at a time in a host. */
+  function closeOthers(panel) {
+    panelsForHost(hostFor(panel)).forEach(function (other) {
+      if (other !== panel && other.classList.contains('is-open') && isDrawer(other)) close(other);
+    });
   }
 
   function open(panel) {
     if (!panel) return;
+    if (isDrawer(panel)) closeOthers(panel);
     panel.classList.add('is-open');
     syncInert(panel);
-    syncToggleAria(panel);
+    syncControls(panel);
     syncHostOpen(hostFor(panel));
   }
 
   function close(panel) {
     if (!panel) return;
-    if (
-      panel.classList.contains('is-open') &&
-      isDrawer(panel)
-    ) {
-      restoreFocusIfInside(panel);
-    }
+    var leaving =
+      panel.classList.contains('is-open') && isDrawer(panel) && panel.contains(document.activeElement);
+    var active = document.activeElement;
     panel.classList.remove('is-open');
-    syncInert(panel);
-    syncToggleAria(panel);
+    syncControls(panel);
     syncHostOpen(hostFor(panel));
-  }
-
-  function collapseControl(panel, attr) {
-    if (!panel || !panel.id) return null;
-    var id = panel.id;
-    return document.querySelector('[' + attr + '="' + id + '"]');
-  }
-
-  function expandControl(panel) {
-    var expand = collapseControl(panel, 'data-panel-expand');
-    if (expand) return expand;
-    if (!panel || !panel.id || !panel.classList.contains('panel--collapsible')) return null;
-    return document.querySelector('[data-panel-toggle="' + panel.id + '"]');
-  }
-
-  function hideControl(panel) {
-    if (!panel) return null;
-    var collapse =
-      collapseControl(panel, 'data-panel-collapse') || panel.querySelector('[data-panel-collapse]');
-    if (collapse) return collapse;
-    if (panel.classList.contains('panel--collapsible')) return panel.querySelector('.panel-close');
-    return null;
-  }
-
-  function focusControl(el) {
-    if (!el || typeof el.focus !== 'function') return;
-    try {
-      el.focus({ preventScroll: true });
-    } catch (err) {
-      el.focus();
-    }
-  }
-
-  function syncCollapseAria(panel, collapsed) {
-    document.querySelectorAll('[data-panel-collapse], [data-panel-expand]').forEach(function (btn) {
-      var target = btn.getAttribute('data-panel-collapse') || btn.getAttribute('data-panel-expand') || '';
-      target = target.replace(/^#/, '');
-      if (panel.id && target !== panel.id) return;
-      if (!panel.id && btn.getAttribute('data-panel-collapse') !== '' && btn.getAttribute('data-panel-expand') !== '') return;
-      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-    });
-    if (panel.classList.contains('panel--collapsible')) {
-      var closeBtn = panel.querySelector('.panel-close');
-      if (closeBtn) closeBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-      syncToggleAria(panel);
-    }
-    var expand = expandControl(panel);
-    if (!expand) return;
-    if (collapsed) {
-      expand.removeAttribute('inert');
-      expand.removeAttribute('aria-hidden');
-    } else {
-      expand.setAttribute('inert', '');
-      expand.setAttribute('aria-hidden', 'true');
-    }
-  }
-
-  function applyCollapsed(panel, on) {
-    panel.classList.toggle('is-collapsed', !!on);
+    if (leaving) moveFocusOut(panel, active);
     syncInert(panel);
-    syncCollapseAria(panel, on);
+  }
+
+  function moveFocusOut(panel, active) {
+    var next = showButton(panel);
+    if (next) focusOn(next);
+    else if (typeof active.blur === 'function') active.blur();
   }
 
   function setCollapsed(panel, on) {
-    if (!panel) return;
-    if (isDrawer(panel)) return;
-    var want = !!on;
-    applyCollapsed(panel, want);
-    if (want) {
-      var active = document.activeElement;
-      var expand = expandControl(panel);
-      if (active && panel.contains(active)) {
-        if (expand) focusControl(expand);
-        else if (typeof active.blur === 'function') active.blur();
-      } else if (panel.classList.contains('sidebar')) {
-        focusControl(expand);
-      }
-    } else if (panel.classList.contains('sidebar')) {
-      focusControl(hideControl(panel));
-    }
+    var active = document.activeElement;
+    var leaving = on && panel.contains(active);
+    panel.classList.toggle('is-collapsed', on);
+    if (!on) syncInert(panel);
+    syncControls(panel);
+    if (leaving) moveFocusOut(panel, active);
+    if (on) syncInert(panel);
   }
 
-  function toggleCollapse(panel) {
+  /* Hide and show act on whichever mode the panel is in. */
+  function setHidden(panel, hide) {
     if (!panel) return;
-    setCollapsed(panel, !panel.classList.contains('is-collapsed'));
+    if (!isDrawer(panel)) setCollapsed(panel, hide);
+    else if (hide) close(panel);
+    else open(panel);
+  }
+
+  function toggleHidden(panel) {
+    if (panel) setHidden(panel, !isHidden(panel));
   }
 
   function toggle(panel) {
     if (!panel) return;
-    if (panel.classList.contains('is-open')) close(panel);
-    else open(panel);
+    if (isDrawer(panel) || isCollapsible(panel) || isHidden(panel)) toggleHidden(panel);
+  }
+
+  /* A click moves focus to the button that undoes it, even where clicks do not focus buttons. */
+  function followFocus(panel, btn) {
+    if (!isCollapsible(panel)) return;
+    if (isHidden(panel)) focusOn(showButton(panel));
+    else if (!isShown(btn) || isDrawer(panel)) focusOn(hideButton(panel));
   }
 
   function resizeLimits(panel) {
@@ -449,7 +421,7 @@
     panel.__basementPanelMode = mode;
     if (!changed) return;
     var backdrop = hostFor(panel).querySelector(':scope > .panel-backdrop');
-    var parts = backdrop ? [panel, backdrop] : [panel];
+    var parts = [panel].concat(backdrop || [], controlsFor(panel, 'data-panel-toggle'));
     parts.forEach(function (el) {
       el.classList.add('is-panel-instant');
     });
@@ -466,7 +438,6 @@
     }
     panel.__basementPanelDrawer = true;
     var host = hostFor(panel);
-    var id = panel.id;
 
     function syncWide() {
       settleMode(panel);
@@ -475,7 +446,7 @@
       if (!isDrawer(panel)) {
         panel.classList.remove('is-open');
         syncInert(panel);
-        syncToggleAria(panel);
+        syncControls(panel);
         syncHostOpen(hostFor(panel));
         if (focusInside && active && typeof active.focus === 'function') {
           try {
@@ -485,9 +456,12 @@
           }
         }
       } else {
-        if (focusInside) panel.classList.add('is-open');
+        if (focusInside) {
+          closeOthers(panel);
+          panel.classList.add('is-open');
+        }
         syncInert(panel);
-        syncToggleAria(panel);
+        syncControls(panel);
         syncHostOpen(hostFor(panel));
         if (focusInside && active && typeof active.focus === 'function' && panel.classList.contains('is-open')) {
           try {
@@ -506,42 +480,6 @@
       panel.__basementPanelOnResize = syncWide;
       window.addEventListener('resize', syncWide);
     }
-
-    if (id) {
-      document.querySelectorAll('[data-panel-toggle]').forEach(function (btn) {
-        var target = btn.getAttribute('data-panel-toggle') || btn.getAttribute('aria-controls');
-        if (!target) return;
-        target = target.replace(/^#/, '');
-        if (target !== id) return;
-        if (!btn.getAttribute('aria-controls')) btn.setAttribute('aria-controls', id);
-        if (btn.__basementPanelToggle === id) {
-          syncToggleAria(panel);
-          return;
-        }
-        btn.__basementPanelToggle = id;
-        btn.addEventListener('click', function () {
-          var live = document.getElementById(id);
-          if (live) toggle(live);
-        });
-        syncToggleAria(panel);
-      });
-    }
-
-    panel.querySelectorAll('.panel-close').forEach(function (btn) {
-      if (btn.__basementPanelClose) return;
-      btn.__basementPanelClose = true;
-      btn.addEventListener('click', function () {
-        close(panel);
-      });
-    });
-
-    panel.querySelectorAll('[data-panel-collapse]').forEach(function (btn) {
-      if (btn.__basementPanelCollapse) return;
-      btn.__basementPanelCollapse = true;
-      btn.addEventListener('click', function () {
-        toggleCollapse(panel);
-      });
-    });
 
     var backdrop = host.querySelector(':scope > .panel-backdrop');
     if (backdrop && !backdrop.__basementPanelBackdrop) {
@@ -562,59 +500,53 @@
     });
   }
 
-  function wireCollapse(panel) {
-    if (!panel) return;
-    var id = panel.id;
-    document.querySelectorAll('[data-panel-collapse]').forEach(function (btn) {
-      var target = (btn.getAttribute('data-panel-collapse') || '').replace(/^#/, '');
-      if (id && target && target !== id) return;
-      if (!id && target) return;
-      if (btn.__basementPanelCollapse) return;
-      btn.__basementPanelCollapse = true;
-      btn.addEventListener('click', function () {
-        var live = id ? document.getElementById(id) : panel;
-        if (live) toggleCollapse(live);
-      });
-    });
-  }
+  function wireControls(panel) {
+    var found = !panel.__basementPanelControls;
+    if (found && !panel.classList.contains('panel--drawer')) syncInert(panel);
+    panel.__basementPanelControls = true;
 
-  function wireCollapsible(panel) {
-    if (!panel || !panel.classList.contains('panel--collapsible')) return;
-    var id = panel.id;
+    function onClick(btn, act) {
+      if (btn.__basementPanelControl === panel) return;
+      btn.__basementPanelControl = panel;
+      found = true;
+      btn.addEventListener('click', function () {
+        if (btn.__basementPanelControl !== panel || !panel.isConnected) return;
+        act();
+        followFocus(panel, btn);
+      });
+    }
 
     panel.querySelectorAll('.panel-close').forEach(function (btn) {
-      if (btn.__basementPanelClose) return;
-      btn.__basementPanelClose = true;
-      btn.addEventListener('click', function () {
-        if (isDockedCollapsible(panel)) setCollapsed(panel, true);
-        else close(panel);
+      if (btn.closest('.panel') !== panel) return;
+      onClick(btn, function () {
+        setHidden(panel, true);
+      });
+    });
+    controlsFor(panel, 'data-panel-toggle').forEach(function (btn) {
+      if (!btn.getAttribute('aria-controls') && panel.id) btn.setAttribute('aria-controls', panel.id);
+      onClick(btn, function () {
+        toggle(panel);
+      });
+    });
+    controlsFor(panel, 'data-panel-collapse').forEach(function (btn) {
+      onClick(btn, function () {
+        toggleHidden(panel);
+      });
+    });
+    controlsFor(panel, 'data-panel-expand').forEach(function (btn) {
+      onClick(btn, function () {
+        setHidden(panel, false);
       });
     });
 
-    if (!id) return;
-    document.querySelectorAll('[data-panel-toggle]').forEach(function (btn) {
-      var target = btn.getAttribute('data-panel-toggle') || btn.getAttribute('aria-controls') || '';
-      target = target.replace(/^#/, '');
-      if (target !== id) return;
-      if (!btn.getAttribute('aria-controls')) btn.setAttribute('aria-controls', id);
-      if (btn.__basementPanelToggle === id) return;
-      btn.__basementPanelToggle = id;
-      btn.addEventListener('click', function () {
-        var live = document.getElementById(id);
-        if (!live) return;
-        if (isDockedCollapsible(live)) setCollapsed(live, false);
-        else toggle(live);
-      });
-    });
-    syncToggleAria(panel);
+    if (found) syncControls(panel);
   }
 
   function wire(panel) {
     if (!panel) return;
     wireResize(panel);
+    wireControls(panel);
     wireDrawer(panel);
-    wireCollapse(panel);
-    wireCollapsible(panel);
     wireNavFade(panel);
   }
 
@@ -664,18 +596,6 @@
     scope.querySelectorAll('.panel').forEach(function (panel) {
       wire(panel);
       track(panel);
-      if (panel.classList.contains('sidebar')) {
-        syncCollapseAria(panel, panel.classList.contains('is-collapsed'));
-      }
-    });
-    document.querySelectorAll('[data-panel-expand]').forEach(function (btn) {
-      if (btn.__basementPanelExpand) return;
-      btn.__basementPanelExpand = true;
-      btn.addEventListener('click', function () {
-        var id = (btn.getAttribute('data-panel-expand') || '').replace(/^#/, '');
-        var panel = id ? document.getElementById(id) : null;
-        if (panel) setCollapsed(panel, false);
-      });
     });
   }
 
@@ -696,12 +616,12 @@
     close: close,
     toggle: toggle,
     collapse: function (panel) {
-      setCollapsed(panel, true);
+      setHidden(panel, true);
     },
     expand: function (panel) {
-      setCollapsed(panel, false);
+      setHidden(panel, false);
     },
-    toggleCollapse: toggleCollapse,
+    toggleCollapse: toggleHidden,
   };
 
   function observeLateMounts() {

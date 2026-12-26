@@ -1,6 +1,6 @@
 /**
- * Multi-pane app frame — sheet layout helpers and exclusive panel drawers.
- * Left/right pane chrome (panel / drawer / resize) is owned by BasementPanel.
+ * Multi-pane app frame — sheet layout helpers.
+ * Left/right pane chrome (panel, drawer, one drawer at a time, resize) is owned by BasementPanel.
  */
 (function () {
   function panes(root) {
@@ -33,18 +33,6 @@
 
     var left = leftPanel(root);
     var right = rightPanel(root);
-
-    /* Opening one drawer closes the other */
-    [left, right].forEach(function (panel) {
-      if (!panel) return;
-      var observer = new MutationObserver(function () {
-        if (!panel.classList.contains('is-open')) return;
-        [left, right].forEach(function (other) {
-          if (other && other !== panel) closePanel(other);
-        });
-      });
-      observer.observe(panel, { attributes: true, attributeFilter: ['class'] });
-    });
 
     var rightBody = right && right.querySelector('.panel-body');
     if (rightBody && window.BasementEdgeFade) {
