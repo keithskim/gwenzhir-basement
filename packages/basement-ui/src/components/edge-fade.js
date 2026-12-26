@@ -23,20 +23,47 @@
     el.classList.add(axis === 'y' ? 'vedge-fade' : 'edge-fade');
     if (!el.__edgeFade) {
       el.__edgeFade = true;
+      el.__edgeFadeAxis = axis;
       el.addEventListener(
         'scroll',
         function () {
-          update(el, axis);
+          update(el, el.__edgeFadeAxis || axis);
         },
         { passive: true },
       );
       if (window.ResizeObserver) {
-        new ResizeObserver(function () {
-          update(el, axis);
-        }).observe(el);
+        el.__edgeFadeResize = new ResizeObserver(function () {
+          update(el, el.__edgeFadeAxis || axis);
+        });
+        el.__edgeFadeResize.observe(el);
+      }
+      if (typeof MutationObserver === 'function') {
+        el.__edgeFadeMut = new MutationObserver(function () {
+          update(el, el.__edgeFadeAxis || axis);
+        });
+        el.__edgeFadeMut.observe(el, { childList: true, subtree: true, characterData: true });
       }
     }
     update(el, axis);
+  }
+
+  function refresh(el, axis) {
+    if (!el) return;
+    axis = axis || el.__edgeFadeAxis || 'x';
+    update(el, axis);
+  }
+
+  function destroy(el) {
+    if (!el) return;
+    if (el.__edgeFadeResize) {
+      el.__edgeFadeResize.disconnect();
+      el.__edgeFadeResize = null;
+    }
+    if (el.__edgeFadeMut) {
+      el.__edgeFadeMut.disconnect();
+      el.__edgeFadeMut = null;
+    }
+    el.__edgeFade = false;
   }
 
   function wireHeader(scroller, target) {
@@ -50,25 +77,44 @@
     sync();
   }
 
-  function init() {
-    document.querySelectorAll('.sidebar-nav').forEach(function (nav) {
+  function init(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    scope.querySelectorAll('.sidebar-nav').forEach(function (nav) {
       wire(nav, 'y');
     });
-    document.querySelectorAll('.chat-attachment-rail').forEach(function (rail) {
+    scope.querySelectorAll('.chat-attachment-rail, .chat-suggestions--rail').forEach(function (rail) {
       wire(rail, 'x');
+    });
+    scope.querySelectorAll('.edge-fade, .vedge-fade').forEach(function (el) {
+      refresh(el);
     });
   }
 
   window.BasementEdgeFade = {
     wire: wire,
     update: update,
+    refresh: refresh,
+    destroy: destroy,
     wireHeader: wireHeader,
     init: init,
   };
 
+  function observeLateMounts() {
+    if (window.__basementEdgeFadeObserve || typeof MutationObserver !== 'function') return;
+    window.__basementEdgeFadeObserve = true;
+    var observer = new MutationObserver(function () {
+      init(document);
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+    document.addEventListener('DOMContentLoaded', function () {
+      init(document);
+      observeLateMounts();
+    });
   } else {
-    init();
+    init(document);
+    observeLateMounts();
   }
 })();

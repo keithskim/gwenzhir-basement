@@ -12,7 +12,9 @@
  *   </div>
  *
  * Placement: `dropdown--end` / `dropdown--center`, or `data-dropdown-align="end|center"`.
- * Side flyout: `dropdown--side` or `data-dropdown-placement="end|start"` (sidebar items default to end).
+ * Side flyout: `dropdown--side` or `data-dropdown-placement="end|start|top"` (sidebar items default to end).
+ * `data-dropdown-placement="top"` prefers a menu above a bottom-edge trigger.
+ * A popover uses `data-dropdown-kind="popover"` and a `.popover-panel` (`role="dialog"`): Tab moves through its links.
  * Opt out of auto-init with `data-dropdown="off"`. Tabs overflow owns its own control.
  * Uses BasementFloat when present (boundary via data-float-boundary).
  * Choosing an item writes data-value on the root. getValue() reads it after a re-render.
@@ -22,6 +24,7 @@
   var ITEM_SEL = '.menu-item, [role="menuitem"]';
   var uid = 0;
   var openRoots = new Set();
+  var wiredRoots = new Set();
 
   function useFloat() {
     return Boolean(window.BasementFloat);
@@ -39,7 +42,26 @@
     return (
       root._dropdownPanel ||
       root.querySelector(':scope > .menu') ||
-      root.querySelector('.menu')
+      root.querySelector(':scope > .popover-panel') ||
+      root.querySelector('.menu') ||
+      root.querySelector('.popover-panel')
+    );
+  }
+
+  function isPopover(root) {
+    if (!root) return false;
+    if (root.getAttribute('data-dropdown-kind') === 'popover') return true;
+    var panel = getPanel(root);
+    return !!(panel && panel.classList.contains('popover-panel'));
+  }
+
+  function popoverFocusables(panel) {
+    if (!panel) return [];
+    return Array.prototype.filter.call(
+      panel.querySelectorAll('a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])'),
+      function (el) {
+        return !el.disabled && !el.hidden && el.getClientRects().length;
+      },
     );
   }
 
@@ -62,14 +84,14 @@
 
   function placementOf(root) {
     var data = root.getAttribute('data-dropdown-placement');
-    if (data === 'end' || data === 'start' || data === 'bottom') return data;
+    if (data === 'end' || data === 'start' || data === 'bottom' || data === 'top') return data;
     if (root.classList.contains('dropdown--side')) return 'end';
     if (root.closest('.sidebar-nav, .sidebar, .sidebar-demo')) return 'end';
     return 'bottom';
   }
 
-  function popupType() {
-    return 'menu';
+  function popupType(root) {
+    return isPopover(root) ? 'dialog' : 'menu';
   }
 
   function ensureIds(root, trigger, panel) {
@@ -186,7 +208,7 @@
 
     ensureIds(root, trigger, panel);
     if (!trigger.getAttribute('aria-haspopup')) {
-      trigger.setAttribute('aria-haspopup', popupType());
+      trigger.setAttribute('aria-haspopup', popupType(root));
     }
 
     root.classList.add('is-open');
@@ -210,6 +232,15 @@
       });
     }
 
+    if (isPopover(root)) {
+      var firstLink = popoverFocusables(panel)[0];
+      if (opts.focus !== false && firstLink && typeof firstLink.focus === 'function') {
+        requestAnimationFrame(function () {
+          if (isOpen(root)) firstLink.focus();
+        });
+      }
+      return;
+    }
     if (opts.focus === 'first') focusItem(items(panel), 0);
     if (opts.focus === 'last') {
       var last = items(panel);
@@ -224,6 +255,30 @@
 
   function onPanelKeydown(root, event) {
     var panel = getPanel(root);
+    if (isPopover(root)) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        close(root, { restoreFocus: true });
+        return;
+      }
+      if (event.key === 'Tab') {
+        var popItems = popoverFocusables(panel);
+        if (!popItems.length) return;
+        var firstPop = popItems[0];
+        var lastPop = popItems[popItems.length - 1];
+        if (!event.shiftKey && event.target === lastPop) {
+          event.preventDefault();
+          close(root, { restoreFocus: true });
+        } else if (event.shiftKey && event.target === firstPop) {
+          var popTrigger = getTrigger(root);
+          if (popTrigger) {
+            event.preventDefault();
+            popTrigger.focus();
+          }
+        }
+      }
+      return;
+    }
     var list = items(panel);
     if (!list.length) return;
     var current = event.target.closest(ITEM_SEL);
@@ -280,12 +335,20 @@
       return;
     }
     if (event.key === 'Tab' && isOpen(root) && !event.shiftKey) {
+      if (isPopover(root)) {
+        var popTab = popoverFocusables(getPanel(root));
+        if (!popTab.length) return;
+        event.preventDefault();
+        popTab[0].focus();
+        return;
+      }
       var tabItems = items(getPanel(root));
       if (!tabItems.length) return;
       event.preventDefault();
       tabItems[0].focus();
       return;
     }
+    if (isPopover(root)) return;
     if (event.key === 'ArrowDown') {
       event.preventDefault();
       open(root, { focus: 'first' });
@@ -342,7 +405,11 @@
     root._dropdownObserver = new MutationObserver(function () {
       if (root.dataset.basementDropdownSilent === '1') return;
       restoreChoice(root);
-      var panel = root.querySelector(':scope > .menu') || root.querySelector('.menu');
+        var panel =
+          root.querySelector(':scope > .menu') ||
+          root.querySelector(':scope > .popover-panel') ||
+          root.querySelector('.menu') ||
+          root.querySelector('.popover-panel');
       if (panel && panel !== root._dropdownPanel && !panel.classList.contains('is-float-open')) {
         root.dataset.basementDropdown = '';
         delete root.dataset.basementDropdown;
@@ -370,6 +437,7 @@
     if (!trigger || !panel) return;
 
     root.dataset.basementDropdown = '1';
+    wiredRoots.add(root);
     root._dropdownPanel = panel;
     if (root._dropdownChoice == null && root.hasAttribute('data-value')) {
       root._dropdownChoice = root.getAttribute('data-value') || '';
@@ -381,7 +449,7 @@
       trigger.setAttribute('aria-expanded', 'false');
     }
     if (!trigger.getAttribute('aria-haspopup')) {
-      trigger.setAttribute('aria-haspopup', popupType());
+      trigger.setAttribute('aria-haspopup', popupType(root));
     }
     if (!panel.hasAttribute('hidden') && !isOpen(root)) {
       panel.hidden = true;
@@ -401,6 +469,7 @@
     });
 
     panel.addEventListener('click', function (event) {
+      if (isPopover(root)) return;
       var item = event.target.closest(ITEM_SEL);
       if (!item || !panel.contains(item)) return;
       if (item.closest('[data-dropdown-keep-open]')) return;
@@ -424,8 +493,44 @@
     });
   }
 
+  function refresh(root) {
+    if (!root) return;
+    restoreChoice(root);
+    var panel = getPanel(root);
+    if (panel) root._dropdownPanel = panel;
+  }
+
+  function destroy(root) {
+    if (!root) return;
+    var panel = getPanel(root);
+    if (isOpen(root) || (panel && panel.classList.contains('is-float-open'))) {
+      close(root, { restoreFocus: false });
+    }
+    if (panel && window.BasementFloat && panel.classList.contains('is-float-open')) {
+      window.BasementFloat.close(panel);
+    }
+    if (root._dropdownObserver) {
+      root._dropdownObserver.disconnect();
+      root._dropdownObserver = null;
+    }
+    openRoots.delete(root);
+    wiredRoots.delete(root);
+    delete root.dataset.basementDropdown;
+    root._dropdownPanel = null;
+  }
+
+  function sweepDisconnected() {
+    Array.from(wiredRoots).forEach(function (root) {
+      if (!root.isConnected) destroy(root);
+    });
+    Array.from(openRoots).forEach(function (root) {
+      if (!root.isConnected) destroy(root);
+    });
+  }
+
   function init(root) {
     var scope = root && root.querySelectorAll ? root : document;
+    sweepDisconnected();
     scope.querySelectorAll('.dropdown, .dropdown-demo').forEach(wire);
   }
 
@@ -452,6 +557,8 @@
   window.BasementDropdown = {
     init: init,
     wire: wire,
+    refresh: refresh,
+    destroy: destroy,
     open: open,
     close: close,
     closeAll: closeAll,
@@ -463,6 +570,7 @@
     if (window.__basementDropdownObserve || typeof MutationObserver !== 'function') return;
     window.__basementDropdownObserve = true;
     var observer = new MutationObserver(function () {
+      sweepDisconnected();
       init(document);
     });
     observer.observe(document.documentElement, { childList: true, subtree: true });

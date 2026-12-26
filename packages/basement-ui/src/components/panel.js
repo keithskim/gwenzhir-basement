@@ -250,6 +250,35 @@
     syncHostOpen(hostFor(panel));
   }
 
+  function setCollapsed(panel, on) {
+    if (!panel) return;
+    if (panel.classList.contains('panel--drawer') && isDrawerWidth(panel)) return;
+    panel.classList.toggle('is-collapsed', !!on);
+    if (on) {
+      panel.setAttribute('inert', '');
+      var active = document.activeElement;
+      if (active && panel.contains(active)) {
+        var expandBtn = document.querySelector('[data-panel-expand="' + (panel.id || '') + '"]');
+        if (expandBtn) expandBtn.focus();
+        else if (typeof active.blur === 'function') active.blur();
+      }
+    } else {
+      panel.removeAttribute('inert');
+    }
+    document.querySelectorAll('[data-panel-collapse], [data-panel-expand]').forEach(function (btn) {
+      var target = btn.getAttribute('data-panel-collapse') || btn.getAttribute('data-panel-expand') || '';
+      target = target.replace(/^#/, '');
+      if (panel.id && target !== panel.id) return;
+      if (!panel.id && btn.getAttribute('data-panel-collapse') !== '' && btn.getAttribute('data-panel-expand') !== '') return;
+      btn.setAttribute('aria-expanded', on ? 'false' : 'true');
+    });
+  }
+
+  function toggleCollapse(panel) {
+    if (!panel) return;
+    setCollapsed(panel, !panel.classList.contains('is-collapsed'));
+  }
+
   function toggle(panel) {
     if (!panel) return;
     if (panel.classList.contains('is-open')) close(panel);
@@ -368,13 +397,40 @@
     var id = panel.id;
 
     function syncWide() {
-      if (!isDrawerWidth(panel)) close(panel);
-      else syncDrawerInert(panel);
+      var active = document.activeElement;
+      var focusInside = !!(active && panel.contains(active));
+      if (!isDrawerWidth(panel)) {
+        panel.classList.remove('is-open');
+        syncDrawerInert(panel);
+        syncToggleAria(panel);
+        syncHostOpen(hostFor(panel));
+        if (focusInside && active && typeof active.focus === 'function') {
+          try {
+            active.focus({ preventScroll: true });
+          } catch (err) {
+            active.focus();
+          }
+        }
+      } else {
+        if (focusInside) panel.classList.add('is-open');
+        syncDrawerInert(panel);
+        syncToggleAria(panel);
+        syncHostOpen(hostFor(panel));
+        if (focusInside && active && typeof active.focus === 'function' && panel.classList.contains('is-open')) {
+          try {
+            active.focus({ preventScroll: true });
+          } catch (err) {
+            active.focus();
+          }
+        }
+      }
     }
 
     if (typeof ResizeObserver !== 'undefined') {
-      new ResizeObserver(syncWide).observe(host);
+      panel.__basementPanelResizeObs = new ResizeObserver(syncWide);
+      panel.__basementPanelResizeObs.observe(host);
     } else {
+      panel.__basementPanelOnResize = syncWide;
       window.addEventListener('resize', syncWide);
     }
 
@@ -385,16 +441,32 @@
         target = target.replace(/^#/, '');
         if (target !== id) return;
         if (!btn.getAttribute('aria-controls')) btn.setAttribute('aria-controls', id);
+        if (btn.__basementPanelToggle === id) {
+          syncToggleAria(panel);
+          return;
+        }
+        btn.__basementPanelToggle = id;
         btn.addEventListener('click', function () {
-          toggle(panel);
+          var live = document.getElementById(id);
+          if (live) toggle(live);
         });
         syncToggleAria(panel);
       });
     }
 
     panel.querySelectorAll('.panel-close').forEach(function (btn) {
+      if (btn.__basementPanelClose) return;
+      btn.__basementPanelClose = true;
       btn.addEventListener('click', function () {
         close(panel);
+      });
+    });
+
+    panel.querySelectorAll('[data-panel-collapse]').forEach(function (btn) {
+      if (btn.__basementPanelCollapse) return;
+      btn.__basementPanelCollapse = true;
+      btn.addEventListener('click', function () {
+        toggleCollapse(panel);
       });
     });
 
@@ -417,36 +489,129 @@
     });
   }
 
+  function wireCollapse(panel) {
+    if (!panel) return;
+    var id = panel.id;
+    document.querySelectorAll('[data-panel-collapse]').forEach(function (btn) {
+      var target = (btn.getAttribute('data-panel-collapse') || '').replace(/^#/, '');
+      if (id && target && target !== id) return;
+      if (!id && target) return;
+      if (btn.__basementPanelCollapse) return;
+      btn.__basementPanelCollapse = true;
+      btn.addEventListener('click', function () {
+        var live = id ? document.getElementById(id) : panel;
+        if (live) toggleCollapse(live);
+      });
+    });
+  }
+
   function wire(panel) {
     if (!panel) return;
     wireResize(panel);
     wireDrawer(panel);
+    wireCollapse(panel);
     wireNavFade(panel);
+  }
+
+  function refresh(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    if (root && root.classList && root.classList.contains('panel')) wireNavFade(root);
+    scope.querySelectorAll('.panel').forEach(wireNavFade);
+    scope.querySelectorAll('.sidebar-nav').forEach(function (nav) {
+      if (window.BasementEdgeFade) window.BasementEdgeFade.wire(nav, 'y');
+      if (window.BasementEdgeFade) window.BasementEdgeFade.update(nav, 'y');
+    });
+  }
+
+  function destroy(panel) {
+    if (!panel) return;
+    if (panel.classList.contains('is-open')) close(panel);
+    if (panel.__basementPanelResizeObs) {
+      panel.__basementPanelResizeObs.disconnect();
+      panel.__basementPanelResizeObs = null;
+    }
+    if (panel.__basementPanelOnResize) {
+      window.removeEventListener('resize', panel.__basementPanelOnResize);
+      panel.__basementPanelOnResize = null;
+    }
+    panel.__basementPanelDrawer = false;
+    panel.__basementPanelResize = false;
+  }
+
+  var livePanels = new Set();
+
+  function track(panel) {
+    if (panel) livePanels.add(panel);
+  }
+
+  function sweepDisconnected() {
+    Array.from(livePanels).forEach(function (panel) {
+      if (!panel.isConnected) {
+        destroy(panel);
+        livePanels.delete(panel);
+      }
+    });
   }
 
   function init(root) {
     var scope = root && root.querySelectorAll ? root : document;
-    scope.querySelectorAll('.panel').forEach(wire);
+    sweepDisconnected();
+    scope.querySelectorAll('.panel').forEach(function (panel) {
+      wire(panel);
+      track(panel);
+    });
+    document.querySelectorAll('[data-panel-expand]').forEach(function (btn) {
+      if (btn.__basementPanelExpand) return;
+      btn.__basementPanelExpand = true;
+      btn.addEventListener('click', function () {
+        var id = (btn.getAttribute('data-panel-expand') || '').replace(/^#/, '');
+        var panel = id ? document.getElementById(id) : null;
+        if (panel) setCollapsed(panel, false);
+      });
+    });
   }
 
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    document.querySelectorAll('.panel--drawer.is-open').forEach(close);
-  });
+  if (!window.__basementPanelEsc) {
+    window.__basementPanelEsc = true;
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      document.querySelectorAll('.panel--drawer.is-open').forEach(close);
+    });
+  }
 
   window.BasementPanel = {
     init: init,
     wire: wire,
+    refresh: refresh,
+    destroy: destroy,
     open: open,
     close: close,
     toggle: toggle,
+    collapse: function (panel) {
+      setCollapsed(panel, true);
+    },
+    expand: function (panel) {
+      setCollapsed(panel, false);
+    },
+    toggleCollapse: toggleCollapse,
   };
+
+  function observeLateMounts() {
+    if (window.__basementPanelObserve || typeof MutationObserver !== 'function') return;
+    window.__basementPanelObserve = true;
+    var observer = new MutationObserver(function () {
+      init(document);
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       init(document);
+      observeLateMounts();
     });
   } else {
     init(document);
+    observeLateMounts();
   }
 })();

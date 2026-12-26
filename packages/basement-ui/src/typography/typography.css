@@ -40,6 +40,38 @@
   color: var(--theme-fg);
 }
 
+/* Document lists after the reset zeros native markers. */
+.type-paragraph + ul,
+.type-paragraph + ol,
+.table--document ul,
+.table--document ol {
+  padding-inline-start: 1.25rem;
+}
+
+.table--document ul,
+.type-list:not(ol) {
+  list-style: disc;
+}
+
+.table--document ol,
+ol.type-list {
+  list-style: decimal;
+}
+
+.table--document ul,
+.table--document ol,
+.type-list {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+}
+
+.type-list li + li,
+.table--document li + li {
+  margin-block-start: 0.25rem;
+}}
+
 /* ── Body types ── */
 .type-paragraph {
   font-size: var(--font-size-xs);

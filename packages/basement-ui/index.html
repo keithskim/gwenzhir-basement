@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <title>Basement UI</title>
   <script src="src/components/theme.js"></script>
   <link rel="preload" as="font" type="font/woff2" crossorigin
@@ -2232,6 +2232,93 @@
               <button type="button" class="btn btn--xs btn--accent">New</button>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Page header</h3>
+        <p class="type-paragraph">Document and list pages share this header. A long title wraps and stays clear of the actions.</p>
+        <div class="box sample-box stack">
+          <header class="page-header">
+            <nav class="page-header-crumb" aria-label="Breadcrumb">
+              <a href="#layout">Library</a>
+              <span aria-hidden="true">/</span>
+              <span>Notes</span>
+            </nav>
+            <div class="page-header-row">
+              <div class="page-header-copy">
+                <h2 class="page-header-title">Quarterly facilities review for the north studio and the shared workshop</h2>
+                <p class="page-header-desc">A document page with a description under the title.</p>
+              </div>
+              <div class="page-header-actions">
+                <button type="button" class="btn btn--xs btn--default">Share</button>
+                <button type="button" class="btn btn--xs btn--accent">Edit</button>
+              </div>
+            </div>
+          </header>
+          <header class="page-header">
+            <div class="page-header-row">
+              <div class="page-header-copy">
+                <h2 class="page-header-title">Open requests</h2>
+                <p class="page-header-desc">A list page using the same header markup.</p>
+              </div>
+              <div class="page-header-actions">
+                <button type="button" class="btn btn--xs btn--accent">New request</button>
+              </div>
+            </div>
+          </header>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Content rows</h3>
+        <div class="box sample-box stack" style="max-width: 24rem;">
+          <div class="content-row">
+            <a class="content-row-main" href="#layout">
+              <span class="avatar avatar--m content-row-media" aria-hidden="true"><span class="avatar-fallback">N</span></span>
+              <span class="content-row-copy">
+                <span class="content-row-title">North studio directory listing with a long wrapping label</span>
+                <span class="content-row-meta">Opens the record</span>
+              </span>
+            </a>
+            <button type="button" class="btn btn--xs btn--ghost content-row-action" aria-label="More for North studio">More</button>
+          </div>
+          <div class="content-row">
+            <label class="content-row-main">
+              <input class="radio" type="radio" name="content-row-plan" checked>
+              <span class="content-row-copy">
+                <span class="content-row-title">Studio plan</span>
+                <span class="content-row-meta">One seat</span>
+              </span>
+            </label>
+          </div>
+          <div class="content-row">
+            <label class="content-row-main">
+              <input class="checkbox" type="checkbox">
+              <span class="content-row-copy">
+                <span class="content-row-title">Send a weekly digest</span>
+                <span class="content-row-meta">Optional notice</span>
+              </span>
+            </label>
+          </div>
+          <div class="content-row is-disabled">
+            <label class="content-row-main">
+              <input class="checkbox" type="checkbox" disabled>
+              <span class="content-row-copy">
+                <span class="content-row-title">Archived channel</span>
+                <span class="content-row-meta">Disabled</span>
+              </span>
+            </label>
+          </div>
+          <details class="content-row-disclose">
+            <summary class="content-row-main">
+              <span class="content-row-copy">
+                <span class="content-row-title">Disclosure row</span>
+                <span class="content-row-meta">Native summary keyboard</span>
+              </span>
+            </summary>
+            <p class="type-paragraph">Hidden detail stays in the document until the row expands.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -6139,6 +6226,19 @@ console.log(label);</code></pre>
           </div>
         </div>
       </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Dynamic lifecycle</h3>
+        <p class="type-paragraph">Mount, remove, and remount a menu. One key press opens it once. Removing an open menu returns the portaled panel and drops its listeners. Load Float before Dropdown.</p>
+        <div class="box sample-box">
+          <div class="cluster">
+            <button type="button" class="btn btn--xs btn--default" id="lifecycleMountMenu">Mount menu</button>
+            <button type="button" class="btn btn--xs btn--default" id="lifecycleRemoveMenu">Remove menu</button>
+            <span class="type-caption" id="lifecycleMenuCount">Opens: 0</span>
+          </div>
+          <div id="lifecycleMenuHost" style="margin-top: 0.75rem;"></div>
+        </div>
+      </div>
     </section>
 
     <!-- ── Nav bar ── -->
@@ -8209,6 +8309,94 @@ console.log(label);</code></pre>
         </div>
       </div>
 
+      <div class="border-group">
+        <h3 class="subsection-label">Document table</h3>
+        <div class="box sample-box">
+        <div class="table-wrap">
+          <table class="table table--document">
+            <thead>
+              <tr>
+                <th scope="col">Topic</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">서울 스튜디오 임대 갱신</th>
+                <td>
+                  Long multilingual copy stays in the cell. Linked bullets:
+                  <ul class="type-list">
+                    <li><a class="link" href="#table">Countersignature</a></li>
+                    <li><a class="link" href="#table">Insurance certificate</a></li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Workshop inventory</th>
+                <td>
+                  Damaged SKUs stay readable without stretching the page.
+                  <figure class="stack stack--xs">
+                    <div class="img-placeholder" role="img" aria-label="Workshop shelf" style="height: 5rem; background: var(--color-light-gray); border: var(--hairline) solid var(--theme-border);"></div>
+                    <figcaption class="type-caption">Workshop shelf after the count.</figcaption>
+                  </figure>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">List and detail</h3>
+        <p class="type-paragraph">The app owns the selected row. Resize keeps that selection, the focused control, and the list scroll. At a narrow width the detail replaces the list; Back returns to the row.</p>
+        <div class="box sample-box">
+        <div class="workspace" id="directoryWorkspace" style="height: 16rem;">
+          <div class="workspace-list" role="list">
+            <button type="button" class="content-row-main workspace-row" data-workspace-row role="listitem">
+              <span class="content-row-copy"><span class="content-row-title">North studio</span><span class="content-row-meta">Open</span></span>
+            </button>
+            <button type="button" class="content-row-main workspace-row" data-workspace-row role="listitem">
+              <span class="content-row-copy"><span class="content-row-title">East warehouse</span><span class="content-row-meta">Hold</span></span>
+            </button>
+            <button type="button" class="content-row-main workspace-row" data-workspace-row role="listitem">
+              <span class="content-row-copy"><span class="content-row-title">West annex</span><span class="content-row-meta">Closed</span></span>
+            </button>
+            <button type="button" class="content-row-main workspace-row" data-workspace-row role="listitem">
+              <span class="content-row-copy"><span class="content-row-title">South yard</span><span class="content-row-meta">Open</span></span>
+            </button>
+            <button type="button" class="content-row-main workspace-row" data-workspace-row role="listitem">
+              <span class="content-row-copy"><span class="content-row-title">River dock</span><span class="content-row-meta">Hold</span></span>
+            </button>
+            <button type="button" class="content-row-main workspace-row" data-workspace-row role="listitem">
+              <span class="content-row-copy"><span class="content-row-title">Hill store</span><span class="content-row-meta">Open</span></span>
+            </button>
+          </div>
+          <div class="workspace-detail">
+            <button type="button" class="btn btn--xs btn--default workspace-back" data-workspace-back>Back</button>
+            <h2 class="type-h4" data-workspace-focus tabindex="-1">North studio</h2>
+            <p class="type-paragraph">Inspector detail for the selected record.</p>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Comparison</h3>
+        <div class="box sample-box">
+        <div class="workspace workspace--compare">
+          <div class="workspace-list">
+            <h2 class="type-h4">Current</h2>
+            <p class="type-paragraph">Gray D on chips, compact table, shared columns.</p>
+          </div>
+          <div class="workspace-detail">
+            <h2 class="type-h4">Proposed</h2>
+            <p class="type-paragraph">Darker chip gray, same columns, list rows in the sheet.</p>
+          </div>
+        </div>
+        </div>
+      </div>
+
     </section>
 
     <!-- ── Timeline ── -->
@@ -9384,6 +9572,46 @@ console.log(label);</code></pre>
           </div>
         </div>
       </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Collapse and drill-in</h3>
+        <p class="type-paragraph">On a wide host, collapse gives the panel width to the main content. A child list hides the parent items from the tab order. Back restores focus to the item that opened it. The app owns the route and the selected item.</p>
+        <div class="box box--resizable pattern-stage pattern-stage--panel" data-box-min-width="16rem" data-box-max-width="100%" style="width: 100%;">
+          <div class="cluster" style="margin-bottom: 0.5rem;">
+            <button type="button" class="btn btn--xs btn--default" data-panel-collapse="panelCollapseDemo" aria-expanded="true" aria-controls="panelCollapseDemo">Collapse panel</button>
+            <button type="button" class="btn btn--xs btn--default" data-panel-expand="panelCollapseDemo">Show panel</button>
+            <button type="button" class="btn btn--xs btn--default" id="lifecycleMountDrawer">Mount drawer</button>
+            <button type="button" class="btn btn--xs btn--default" id="lifecycleRemoveDrawer">Remove drawer</button>
+            <span class="type-caption" id="lifecycleDrawerCount">Toggles: 0</span>
+          </div>
+          <div class="panel-host panel-host--demo" id="panelCollapseHost">
+            <aside class="panel panel--left" id="panelCollapseDemo" style="--panel-width: 12rem;">
+              <div class="panel-title-row">
+                <h1 class="sidebar-title">Mail</h1>
+              </div>
+              <nav class="sidebar-nav sidebar-nav--flush sidebar-stack" data-sidebar-stack>
+                <div class="sidebar-stack-pane" data-stack-pane="root">
+                  <button type="button" class="sidebar-item is-active">Inbox</button>
+                  <button type="button" class="sidebar-item" data-sidebar-drill="archive">Archive</button>
+                  <button type="button" class="sidebar-item">Drafts</button>
+                </div>
+                <div class="sidebar-stack-pane" data-stack-pane="archive" hidden>
+                  <button type="button" class="sidebar-item" data-sidebar-back>Back to mail</button>
+                  <button type="button" class="sidebar-item">This month</button>
+                  <button type="button" class="sidebar-item">Last quarter</button>
+                </div>
+              </nav>
+            </aside>
+            <div class="panel-host-main">
+              <p class="type-paragraph" style="margin: 0;">Main content takes the collapsed width.</p>
+            </div>
+          </div>
+          <button type="button" class="box-resize-handle" aria-label="Resize example"></button>
+        </div>
+        <div class="box pattern-stage pattern-stage--panel" style="width: 100%; margin-top: 0.75rem;">
+          <div class="panel-host panel-host--demo" id="lifecycleDrawerHost"></div>
+        </div>
+      </div>
     </section>
 
     <!-- ── Dialog ── -->
@@ -10150,6 +10378,39 @@ console.log(label);</code></pre>
           </div>
           <div class="sheet-actions">
             <button type="button" class="btn btn--xs btn--default" data-sheet-close>Close</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cluster">
+        <button type="button" class="btn btn--xs btn--default" data-sheet-open="sheetSteps">Sheet steps</button>
+      </div>
+      <div class="sheet-host" id="sheetSteps" data-overlay-dismiss="escape">
+        <div class="sheet-backdrop" data-sheet-close></div>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetStepsTitle">
+          <div class="sheet-heading">
+            <button type="button" class="btn btn--ghost btn--xs btn--icon sheet-back" data-sheet-back hidden aria-label="Back">
+              <i class="ph ph-caret-left" aria-hidden="true"></i>
+            </button>
+            <div class="sheet-heading-copy">
+              <h2 class="sheet-title" id="sheetStepsTitle" tabindex="-1">Choose a plan</h2>
+              <p class="sheet-subtitle">Step 1 of 2</p>
+            </div>
+            <button type="button" class="btn btn--ghost btn--xs btn--icon" data-sheet-close aria-label="Close">
+              <i class="ph ph-x" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="sheet-body" data-sheet-step="plan">
+            <p class="type-paragraph">Pick a plan. Continue moves focus to the confirmation heading.</p>
+            <label class="control-row"><input class="radio" type="radio" name="sheet-plan" checked> Studio</label>
+            <label class="control-row"><input class="radio" type="radio" name="sheet-plan"> Team</label>
+          </div>
+          <div class="sheet-body" data-sheet-step="confirm" hidden>
+            <p class="type-paragraph">Confirm the plan. Back returns to the first step and restores that heading.</p>
+          </div>
+          <p class="sheet-note">You can change this later in settings.</p>
+          <div class="sheet-actions">
+            <button type="button" class="btn btn--xs btn--accent" id="sheetStepsNext">Continue</button>
           </div>
         </div>
       </div>
@@ -11417,6 +11678,60 @@ console.log(label);</code></pre>
           </div>
         </div>
       </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Grouped messages</h3>
+        <p class="type-paragraph">A follow row can omit the avatar. The gutter stays. Incoming and outgoing notes can put the time inline or under the content. The sender stays available to assistive tech; a missing portrait is not announced.</p>
+        <div class="box sample-box" style="max-width: 22rem;">
+          <section class="chat chat--bubble" aria-label="Grouped thread">
+            <header class="chat-header">
+              <div class="chat-header-body">
+                <p class="chat-title">Mina</p>
+              </div>
+            </header>
+            <div class="chat-log">
+              <article class="chat-message">
+                <span class="avatar avatar--m" aria-hidden="true"><span class="avatar-fallback">M</span></span>
+                <div class="chat-message-body">
+                  <div class="chat-message-meta">
+                    <span class="chat-message-name">Mina</span>
+                    <time class="chat-message-time tnum" datetime="2026-09-16T14:02">14:02</time>
+                  </div>
+                  <p class="chat-message-text">Can you check the long wrapping note on a narrow phone width before we send the files?</p>
+                </div>
+              </article>
+              <article class="chat-message chat-message--follow">
+                <div class="chat-message-body">
+                  <p class="visually-hidden">Mina</p>
+                  <div class="chat-attachment-rail" aria-label="Attachments">
+                    <article class="chat-card chat-card--compact">
+                      <div class="chat-card-body">
+                        <h3 class="chat-card-title">notes.pdf</h3>
+                      </div>
+                    </article>
+                  </div>
+                  <time class="chat-message-time chat-message-time--below tnum" datetime="2026-09-16T14:03">14:03</time>
+                </div>
+              </article>
+              <article class="chat-message chat-message--self chat-message--meta-inline">
+                <div class="chat-message-body">
+                  <div class="chat-message-row">
+                    <p class="chat-message-text">Looks aligned.</p>
+                    <time class="chat-message-time tnum" datetime="2026-09-16T14:05">14:05</time>
+                  </div>
+                </div>
+              </article>
+              <article class="chat-message chat-message--self chat-message--follow chat-message--meta-below">
+                <div class="chat-message-body">
+                  <p class="visually-hidden">You</p>
+                  <p class="chat-message-text">I’ll send the rest after lunch, including the longer Korean line 서울 스튜디오 임대 갱신 서류.</p>
+                  <time class="chat-message-time tnum" datetime="2026-09-16T14:06">14:06</time>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
     </section>
 
 
@@ -11619,6 +11934,102 @@ console.log(label);</code></pre>
               <span class="sample-meta-detail">List beside a thread · Select a room</span>
             </div>
           </div>
+          <div class="type-sample-item">
+            <div class="box sample-box" style="max-width: 22rem; height: 24rem;">
+              <section class="chat" aria-label="Support" data-follow-latest>
+                <header class="chat-header">
+                  <div class="chat-header-body">
+                    <p class="chat-title">Support</p>
+                    <p class="chat-subtitle">Follow latest</p>
+                  </div>
+                </header>
+                <div class="chat-log" data-follow-latest id="followLatestLog">
+                  <article class="chat-message">
+                    <span class="avatar avatar--m" aria-hidden="true"><span class="avatar-fallback">A</span></span>
+                    <div class="chat-message-body">
+                      <div class="chat-message-meta">
+                        <span class="chat-message-name">Alex</span>
+                        <time class="chat-message-time tnum" datetime="2026-09-16T08:40">08:40</time>
+                      </div>
+                      <p class="chat-message-text">Morning queue is longer than usual.</p>
+                    </div>
+                  </article>
+                  <article class="chat-message chat-message--follow">
+                    <div class="chat-message-body">
+                      <p class="chat-message-text">Two tickets still need a reply before noon.</p>
+                    </div>
+                  </article>
+                  <article class="chat-message chat-message--follow">
+                    <div class="chat-message-body">
+                      <p class="chat-message-text">The north studio asked for the signed copy again.</p>
+                    </div>
+                  </article>
+                  <article class="chat-message chat-message--follow">
+                    <div class="chat-message-body">
+                      <p class="chat-message-text">I left the earlier notes above so you can scroll back.</p>
+                    </div>
+                  </article>
+                  <article class="chat-message">
+                    <span class="avatar avatar--m" aria-hidden="true"><span class="avatar-fallback">A</span></span>
+                    <div class="chat-message-body">
+                      <div class="chat-message-meta">
+                        <span class="chat-message-name">Alex</span>
+                        <time class="chat-message-time tnum" datetime="2026-09-16T09:00">09:00</time>
+                      </div>
+                      <p class="chat-message-text">The last ticket is still open.</p>
+                    </div>
+                  </article>
+                  <article class="chat-message chat-message--follow">
+                    <div class="chat-message-body">
+                      <p class="chat-message-text">Can you check the attachment from this morning as well?</p>
+                    </div>
+                  </article>
+                </div>
+                <div class="chat-composer">
+                  <div class="chat-suggestions chat-suggestions--rail" aria-label="Quick replies">
+                    <button type="button" class="btn btn--2xs btn--subtle">I’ll check</button>
+                    <button type="button" class="btn btn--2xs btn--subtle">Send the file</button>
+                    <button type="button" class="btn btn--2xs btn--subtle">Need more time</button>
+                    <button type="button" class="btn btn--2xs btn--subtle">Closing this</button>
+                  </div>
+                  <div class="chat-composer-bar">
+                    <div class="chat-composer-start">
+                      <button type="button" class="btn btn--xs btn--ghost btn--icon" aria-label="Attach"><i class="ph ph-paperclip" aria-hidden="true"></i></button>
+                    </div>
+                    <textarea class="input" rows="1" placeholder="Message" aria-label="Message"></textarea>
+                    <div class="chat-composer-end">
+                      <button type="button" class="btn btn--xs btn--default" id="followLatestSend">Send</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Mobile composer</span>
+              <span class="sample-meta-detail">Leading attach · Trailing send · Single-line replies · Follow latest</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Screen frame</h3>
+        <p class="type-paragraph">The same header, scrolling body, and bottom bar holds a settings form. The last field and Save stay reachable when the visual viewport shrinks.</p>
+        <div class="box sample-box" style="max-width: 22rem; height: min(32rem, var(--visual-viewport-height, 32rem));">
+          <form class="screen" id="settingsScreen">
+            <div class="toolbar toolbar--bar screen-header">
+              <h3 class="toolbar-title">Account</h3>
+            </div>
+            <div class="screen-body stack">
+              <label class="field"><span class="field-label">Name</span><input class="input" type="text" value="Jordan Lee"></label>
+              <label class="field"><span class="field-label">Email</span><input class="input" type="email" value="jordan@example.com"></label>
+              <label class="field"><span class="field-label">City</span><input class="input" type="text" value="Seoul"></label>
+              <label class="field"><span class="field-label">Note</span><textarea class="input" rows="3">Keep the last field above the bar.</textarea></label>
+            </div>
+            <div class="screen-bar">
+              <button type="submit" class="btn btn--xs btn--accent">Save</button>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -12721,6 +13132,47 @@ console.log(label);</code></pre>
           </div>
         </div>
       </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Bottom edge and popover</h3>
+        <p class="type-paragraph">A menu prefers the space above a bottom-edge trigger. Arrow keys move through items; Escape restores the trigger. A popover with prose and links uses ordinary Tab. If the anchor leaves the pane, the panel closes.</p>
+        <div class="box box--resizable pattern-float-window" data-float-boundary data-box-min-width="16rem" data-box-max-width="100%" style="width: 100%;">
+          <div class="pattern-panel--float pattern-float-box" style="min-height: 16rem;">
+            <p class="type-paragraph">Scroll so the trigger sits on the bottom edge, then open the menu.</p>
+            <p class="type-paragraph">More copy keeps the pane scrolling.</p>
+            <p class="type-paragraph">Keep going until the controls meet the lower edge.</p>
+            <div class="cluster">
+              <div class="dropdown" data-dropdown-placement="top">
+                <button type="button" class="btn btn--xs btn--default dropdown-trigger" aria-expanded="false" aria-haspopup="menu">
+                  Actions
+                  <i class="ph ph-caret-up dropdown-caret dropdown-caret--down" aria-hidden="true"></i>
+                  <i class="ph ph-caret-down dropdown-caret dropdown-caret--up" aria-hidden="true"></i>
+                </button>
+                <div class="menu" role="menu" hidden>
+                  <button type="button" class="menu-item" role="menuitem">Rename</button>
+                  <button type="button" class="menu-item" role="menuitem">Duplicate</button>
+                  <button type="button" class="menu-item" role="menuitem">Move</button>
+                  <button type="button" class="menu-item" role="menuitem">Archive</button>
+                  <button type="button" class="menu-item" role="menuitem">Delete</button>
+                </div>
+              </div>
+              <div class="dropdown" data-dropdown-kind="popover" data-dropdown-placement="top">
+                <button type="button" class="btn btn--xs btn--default dropdown-trigger" aria-expanded="false" aria-haspopup="dialog">
+                  About this pane
+                </button>
+                <div class="popover-panel" role="dialog" aria-label="About this pane" hidden>
+                  <p class="type-paragraph">This pane keeps floated panels inside its border. Read the <a class="link" href="#float">Float notes</a> or the <a class="link" href="#dropdown">Dropdown notes</a>.</p>
+                </div>
+              </div>
+            </div>
+            <p class="type-paragraph">Copy below the triggers lets the anchor scroll out of view. The open panel then closes.</p>
+            <p class="type-paragraph">Final spacer so the scroller still moves after the controls leave the fold.</p>
+          </div>
+          <button type="button" class="box-resize-handle" aria-label="Resize example"></button>
+        </div>
+        <p class="type-paragraph">Keep scrolling the page. Nested pane scroll stays locked while the panel is open. The panel re-places with the trigger. If the trigger leaves the pane or the viewport, the panel closes.</p>
+        <div class="pattern-float-leave" aria-hidden="true" style="min-height: 56rem;"></div>
+      </div>
     </section>
 
     <section class="section section--component" id="keyboard">
@@ -12761,7 +13213,9 @@ console.log(label);</code></pre>
   <script src="src/components/box-resize.js" defer></script>
   <script src="src/components/edge-fade.js" defer></script>
   <script src="src/components/composer.js" defer></script>
+  <script src="src/components/messages.js" defer></script>
   <script src="src/components/panel.js" defer></script>
+  <script src="src/components/sidebar-stack.js" defer></script>
   <script src="src/components/dialog.js" defer></script>
   <script src="src/components/sheet.js" defer></script>
   <script src="src/components/toast.js" defer></script>
@@ -12772,6 +13226,7 @@ console.log(label);</code></pre>
   <script src="src/components/tooltip.js" defer></script>
   <script src="src/components/tabs-collapse.js" defer></script>
   <script src="src/patterns/app-frame.js" defer></script>
+  <script src="src/patterns/workspace.js" defer></script>
   <script src="src/components/timeline-axis.js" defer></script>
   <script src="src/components/graph-density.js" defer></script>
   <script src="src/components/calendar.js" defer></script>

@@ -120,19 +120,37 @@
     ensureTableFocusRing(t);
   }
 
-  function init() {
-    if (wired) return;
-    wired = true;
-    document.addEventListener('keydown', onKeydown);
-    document.addEventListener('focusin', onFocusIn);
-    wireTableWraps(document);
+  function refresh(root) {
+    wireTableWraps(root || document);
   }
 
-  window.BasementKeyboard = { init: init };
+  function init(root) {
+    if (!wired) {
+      wired = true;
+      document.addEventListener('keydown', onKeydown);
+      document.addEventListener('focusin', onFocusIn);
+    }
+    wireTableWraps(root || document);
+  }
+
+  window.BasementKeyboard = { init: init, refresh: refresh };
+
+  function observeLateMounts() {
+    if (window.__basementKeyboardObserve || typeof MutationObserver !== 'function') return;
+    window.__basementKeyboardObserve = true;
+    var observer = new MutationObserver(function () {
+      refresh(document);
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+    document.addEventListener('DOMContentLoaded', function () {
+      init(document);
+      observeLateMounts();
+    });
   } else {
-    init();
+    init(document);
+    observeLateMounts();
   }
 })();
