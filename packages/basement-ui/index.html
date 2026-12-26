@@ -6893,7 +6893,7 @@ console.log(label);</code></pre>
     <!-- ── Avatar ── -->
     <section class="section section--component" id="avatar">
       <h2 class="section-label">Avatar</h2>
-      <p class="type-paragraph">A person or group in a list, chat, or profile. Use a photo when you have one, initials when you know the name, and the icon when you have neither. The markup sets the initials, one letter or two, and the same letters stay at every size. Circle is the default; squircle suits a mark that sits with app icons. XL and 2XL are for a profile header.</p>
+      <p class="type-paragraph">A person or group in a list, chat, or profile. Use a photo when you have one, initials when you know the name, and the icon when you have neither. The markup sets the initials, one letter or two, and the same letters stay at every size. Circle is the default; squircle is a superellipse for a mark that sits with app icons. XL and 2XL are for a profile header. A role badge holds an icon; a notice is a dot, or a count when there is a number. The image sample uses the reference dither; apps can use a plain photo.</p>
 
       <div class="border-group">
         <h3 class="subsection-label">Shapes</h3>
@@ -6913,7 +6913,7 @@ console.log(label);</code></pre>
             </div>
             <div class="sample-meta">
               <span class="sample-meta-label">Squircle</span>
-              <span class="sample-meta-detail">Rounded square · Beside app icons</span>
+              <span class="sample-meta-detail">Superellipse · Beside app icons</span>
             </div>
           </div>
         </div>
@@ -6924,14 +6924,14 @@ console.log(label);</code></pre>
         <div class="type-sample-list">
           <div class="type-sample-item">
             <div class="box sample-box sample-box--fit">
-              <span class="avatar avatar--l" role="img" aria-label="Hills above a road">
+              <span class="avatar avatar--l img-placeholder img-placeholder--dither" role="img" aria-label="Hills above a road">
                 <img class="avatar-image" src="reference/photos/hills.jpg" alt="">
                 <span class="avatar-fallback" aria-hidden="true">G</span>
               </span>
             </div>
             <div class="sample-meta">
               <span class="sample-meta-label">Image</span>
-              <span class="sample-meta-detail">Photo cropped to fill · Stays centered</span>
+              <span class="sample-meta-detail">Dithered sample · Cropped to fill</span>
             </div>
           </div>
           <div class="type-sample-item">
@@ -7104,6 +7104,60 @@ console.log(label);</code></pre>
             </div>
             <div class="sample-meta">
               <span class="sample-meta-label">2XL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-group">
+        <h3 class="subsection-label">Status</h3>
+        <div class="type-sample-list">
+          <div class="type-sample-item">
+            <div class="box sample-box sample-box--fit">
+              <span class="avatar avatar--l" role="img" aria-label="Gwenzhir, admin">
+                <span class="avatar-fallback" aria-hidden="true">G</span>
+                <span class="avatar-badge" aria-hidden="true"><i class="ph ph-shield"></i></span>
+              </span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Role</span>
+              <span class="sample-meta-detail">Icon badge · Admin or owner</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box sample-box--fit">
+              <span class="avatar avatar--l avatar--squircle" role="img" aria-label="Gwenzhir, owner">
+                <span class="avatar-fallback" aria-hidden="true">G</span>
+                <span class="avatar-badge" aria-hidden="true"><i class="ph ph-shield"></i></span>
+              </span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Role, squircle</span>
+              <span class="sample-meta-detail">Same badge · Superellipse</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box sample-box--fit">
+              <span class="avatar avatar--l" role="img" aria-label="Gwenzhir, unread">
+                <span class="avatar-fallback" aria-hidden="true">G</span>
+                <span class="avatar-notice" aria-hidden="true"></span>
+              </span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Notice</span>
+              <span class="sample-meta-detail">Dot · Something new</span>
+            </div>
+          </div>
+          <div class="type-sample-item">
+            <div class="box sample-box sample-box--fit">
+              <span class="avatar avatar--2xl avatar--squircle" role="img" aria-label="Gwenzhir, 3 notices">
+                <span class="avatar-fallback" aria-hidden="true">G</span>
+                <span class="avatar-notice" aria-hidden="true">3</span>
+              </span>
+            </div>
+            <div class="sample-meta">
+              <span class="sample-meta-label">Count</span>
+              <span class="sample-meta-detail">Number badge · Scales with size</span>
             </div>
           </div>
         </div>
