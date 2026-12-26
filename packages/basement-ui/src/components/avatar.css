@@ -144,9 +144,7 @@
     pointer-events: none;
   }
 
-  .avatar--squircle > .avatar-fallback,
-  .avatar--squircle > .ph,
-  .avatar--squircle > .ph-fill {
+  .avatar--squircle > .avatar-fallback {
     position: absolute;
     inset: 0;
     z-index: 1;
@@ -159,6 +157,14 @@
     mask-size: 100% 100%;
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
+  }
+
+  /* Solar draws the glyph with its own mask. Leave that mask alone;
+     the portrait mask, or the centered icon size, keeps it inside. */
+  .avatar--squircle > .ph,
+  .avatar--squircle > .ph-fill {
+    position: relative;
+    z-index: 1;
   }
 
   .avatar--squircle > img,
@@ -321,6 +327,17 @@
 .avatar--2xl .ph,
 .avatar--2xl .ph-fill {
   font-size: 2.25rem;
+}
+
+@supports ((mask-image: url("#")) or (-webkit-mask-image: url("#"))) {
+  .avatar--squircle,
+  .avatar--s.avatar--squircle,
+  .avatar--m.avatar--squircle,
+  .avatar--l.avatar--squircle,
+  .avatar--xl.avatar--squircle,
+  .avatar--2xl.avatar--squircle {
+    border-radius: 0;
+  }
 }
 
 /* Circle clips the photo to the circle. Overflow stays visible when a badge hangs off the corner. */
