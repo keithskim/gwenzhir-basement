@@ -47,16 +47,33 @@ narrowMedia.addEventListener('change', () => {
 });
 syncSidebarLock();
 
-function sectionHash(sectionId) {
-  return sectionId === DEFAULT_SECTION ? '#home' : `#${sectionId}`;
+function sectionPath(sectionId) {
+  return sectionId === DEFAULT_SECTION ? '/' : `/${sectionId}`;
 }
 
-function sectionFromHash() {
-  const id = window.location.hash.slice(1);
-  const resolved = resolveSectionId(id);
-  if (resolved && document.getElementById(resolved)) return resolved;
-  if (!window.location.hash) return DEFAULT_SECTION;
+function sectionFromLocation() {
+  const hash = window.location.hash.replace(/^#/, '');
+  if (hash) {
+    const fromHash = resolveSectionId(hash);
+    if (fromHash && document.getElementById(fromHash)) return fromHash;
+  }
+  const raw = (window.location.pathname.replace(/\/+$/, '') || '/');
+  if (raw === '/' || raw === '/index.html' || raw === '/home') return DEFAULT_SECTION;
+  const fromPath = resolveSectionId(decodeURIComponent(raw.slice(1)));
+  if (fromPath && document.getElementById(fromPath)) return fromPath;
   return null;
+}
+
+function sectionLabel(sectionId) {
+  if (sectionId === DEFAULT_SECTION) return 'Basement UI';
+  const heading = document.querySelector(`#${CSS.escape(sectionId)} > .section-label`);
+  return heading ? heading.textContent.trim() : sectionId;
+}
+
+function syncDocumentTitle(sectionId) {
+  document.title = sectionId === DEFAULT_SECTION
+    ? 'Basement UI'
+    : `${sectionLabel(sectionId)} · Basement UI`;
 }
 
 const SECTION_ALIASES = {
@@ -95,42 +112,53 @@ function activateSection(sectionId) {
   return true;
 }
 
+function isModifiedClick(event) {
+  return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
+}
+
 function navigateToSection(sectionId, { replace = false } = {}) {
   sectionId = resolveSectionId(sectionId);
   if (!activateSection(sectionId)) return;
   closeSidebar();
-  const hash = sectionHash(sectionId);
+  const path = sectionPath(sectionId);
   localStorage.setItem(SECTION_STORAGE_KEY, sectionId);
-  if (window.location.hash === hash) return;
+  syncDocumentTitle(sectionId);
+  const current = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (current === path && !window.location.hash) return;
   const method = replace ? 'replaceState' : 'pushState';
-  history[method](null, '', hash);
+  history[method](null, '', path);
 }
 
 navItems.forEach(item => {
-  item.addEventListener('click', () => {
+  item.addEventListener('click', event => {
+    if (item.tagName === 'A' && isModifiedClick(event)) return;
+    event.preventDefault();
     navigateToSection(item.dataset.section);
   });
 });
 
 document.querySelectorAll('.home-card[data-section]').forEach(card => {
-  card.addEventListener('click', () => {
+  card.addEventListener('click', event => {
+    if (card.tagName === 'A' && isModifiedClick(event)) return;
+    event.preventDefault();
     navigateToSection(card.dataset.section);
   });
 });
 
 if (sidebarHomeBtn) {
-  sidebarHomeBtn.addEventListener('click', () => {
+  sidebarHomeBtn.addEventListener('click', event => {
+    if (sidebarHomeBtn.tagName === 'A' && isModifiedClick(event)) return;
+    event.preventDefault();
     navigateToSection(DEFAULT_SECTION);
   });
 }
 
-window.addEventListener('hashchange', () => {
-  const sectionId = sectionFromHash();
-  if (sectionId) {
-    activateSection(sectionId);
-    closeSidebar();
-    localStorage.setItem(SECTION_STORAGE_KEY, sectionId);
-  }
+window.addEventListener('popstate', () => {
+  const sectionId = sectionFromLocation() || DEFAULT_SECTION;
+  activateSection(sectionId);
+  closeSidebar();
+  localStorage.setItem(SECTION_STORAGE_KEY, sectionId);
+  syncDocumentTitle(sectionId);
 });
 
 // ── Tabs demos ──
@@ -842,7 +870,7 @@ function initAppIconBuilder() {
 
 initAppIconBuilder();
 
-const initialSection = sectionFromHash()
+const initialSection = sectionFromLocation()
   || localStorage.getItem(SECTION_STORAGE_KEY)
   || DEFAULT_SECTION;
 navigateToSection(initialSection, { replace: true });

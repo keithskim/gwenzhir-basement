@@ -214,6 +214,8 @@ html.is-sidebar-locked {
   border: 1px solid var(--theme-border);
   border-radius: var(--border-radius-s);
   background: var(--theme-bg);
+  color: inherit;
+  text-decoration: none;
   cursor: pointer;
   min-width: 0;
   text-align: left;
@@ -1781,6 +1783,56 @@ html.is-dark .swatch-face--gray-extra-dark-a { border-color: var(--theme-border)
   grid-column: 1 / -1;
 }
 
+.sample-box--fit {
+  grid-column: 1 / -1;
+  display: flex;
+  width: max-content;
+  min-width: min-content;
+  max-width: 100%;
+  height: auto;
+  align-self: start;
+  justify-self: start;
+  padding-block: var(--spacing-s);
+  padding-inline: var(--spacing-s);
+  overflow: visible;
+}
+
+.type-sample-list > .type-sample-item > .sample-box--fit {
+  height: auto;
+  align-self: start;
+}
+
+.sample-box--fit .tabs-demo {
+  width: auto;
+}
+
+/* Hug the control, then grow so the box is at least as wide as the caption. */
+.type-sample-item:has(> .sample-box--fit) {
+  display: grid;
+  grid-template-columns: max-content;
+  justify-self: start;
+  width: max-content;
+  max-width: 100%;
+}
+
+.type-sample-item:has(> .sample-box--fit) > .sample-box--fit,
+.type-sample-item:has(> .sample-box--fit) > .sample-meta {
+  grid-column: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.type-sample-item:has(> .sample-box--fit) > .sample-meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--spacing-s);
+  row-gap: var(--spacing-xs);
+}
+
+.tabs-demo .tabs {
+  align-self: center;
+}
+
 #tabs .sample-box > :not(.box-resize-handle) {
   display: flex;
   justify-content: center;
@@ -1789,8 +1841,10 @@ html.is-dark .swatch-face--gray-extra-dark-a { border-color: var(--theme-border)
 }
 
 .tabs-demo {
+  display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 0;
   width: 100%;
   min-width: 0;
 }
@@ -1804,20 +1858,12 @@ html.is-dark .swatch-face--gray-extra-dark-a { border-color: var(--theme-border)
   overflow: visible;
 }
 
-.tabs-demo:has(.tabs--icon) {
+#tabs .tabs-demo:has(.tabs--icon) {
   width: 22.5rem;
   max-width: 100%;
   min-width: 0;
 }
 
-.tabs-demo-panel {
-  padding-top: var(--spacing-s);
-  color: var(--theme-fg-body);
-  font-size: var(--font-size-xs);
-  line-height: var(--line-height-xs);
-  text-align: center;
-  width: 100%;
-}
 
 #toggle .sample-box {
   min-height: 5rem;

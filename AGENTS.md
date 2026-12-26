@@ -14,7 +14,8 @@ vendored Solar icon CSS. Node dependencies are only needed for the palette
 audit script and icon regeneration.
 
 - Run dev server: `npm run dev` (serves the reference page at
-  http://localhost:5173 via `npx serve`). This is the primary "app".
+  http://localhost:5173 via `npx serve --single`, so paths like `/icons`
+  load the same page). This is the primary "app".
 - Lint/check: `npm run audit:colors` (WCAG/APCA/OKLCH palette audit). This is
   the closest thing to a lint step. Running it rewrites
   `scripts/palette-audit-report.md` with the current date — that regeneration is

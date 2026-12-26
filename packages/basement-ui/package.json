@@ -30,7 +30,7 @@
     "README.md"
   ],
   "scripts": {
-    "dev": "npx --yes serve . -p 5173",
+    "dev": "npx --yes serve . -p 5173 -s",
     "reference": "open index.html",
     "audit:colors": "node scripts/audit-palette.mjs",
     "audit:colors:fix": "node scripts/audit-palette.mjs --fix",
