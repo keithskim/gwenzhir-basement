@@ -67,6 +67,10 @@
   flex-shrink: 0;
 }
 
+.panel-title-row--top {
+  align-items: flex-start;
+}
+
 .panel--right > .panel-title-row,
 .panel--right .panel-body > .panel-title-row {
   margin: 0 calc(var(--spacing-m) * -1);
